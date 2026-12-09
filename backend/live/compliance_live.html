@@ -1,0 +1,215 @@
+<section id="project-settings" aria-labelledby="ps-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="ps-h" style="margin: 0; font-size: 16px; font-weight: 600">Project settings</h2>
+<span style="font-size: 13px; color: #475467">Each project sets where its data sits. AI features run on a project only when it is AI compliant.</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #475467; font-weight: 600">Project
+<select data-ps-project style="min-height: 40px; min-width: 220px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 14px; color: #101828; background: #FFFFFF; font-weight: 400"></select>
+</label>
+</div>
+<p data-ps-msg aria-live="polite" style="margin: 0; font-size: 13px; color: #344054">Loading…</p>
+<div data-ps-form style="display: none; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span data-ps-badge style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; white-space: nowrap"></span>
+<span data-ps-changed hidden style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; background: #E0F2FE; color: #075985">Changed here, not saved</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Storage service
+<select data-ps="storage.service" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400; background: #FFFFFF"></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Storage country
+<select data-ps="storage.country" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400; background: #FFFFFF"></select>
+<span data-ps-hint style="font-size: 12px; font-weight: 400; color: #475467"></span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Data tier
+<select data-ps="data_tier.tier" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400; background: #FFFFFF"></select>
+<input data-ps="data_tier.note" type="text" maxlength="160" placeholder="Note, e.g. redacted, no identifiable individuals" style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400">
+</label>
+</div>
+<fieldset style="margin: 0; padding: 12px; border: 1px solid #E3E6EB; border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0 4px; font-size: 13px; font-weight: 600">Countries the buyer's people sign in from</legend>
+<div data-ps-users style="display: flex; flex-wrap: wrap; gap: 6px"></div>
+<label style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; font-weight: 600">Add a country
+<select data-ps-add style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; background: #FFFFFF; font-weight: 400"></select>
+</label>
+</fieldset>
+<fieldset style="margin: 0; padding: 12px; border: 1px solid #E3E6EB; border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0 4px; font-size: 13px; font-weight: 600">Personal information</legend>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600"><input type="radio" name="ps-pi" value="held" data-ps-pi> The project holds personal information (assumed unless someone attests otherwise)</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600"><input type="radio" name="ps-pi" value="none" data-ps-pi> It holds none, attested by</label>
+<div data-ps-pi-who style="display: none; flex-wrap: wrap; gap: 8px; padding-left: 24px">
+<input data-ps="no_personal_information.attested_by" type="text" maxlength="80" placeholder="Name" aria-label="Attested by" style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400">
+<input data-ps="no_personal_information.on" type="date" aria-label="Attested on" style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400">
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 12px; border: 1px solid #E3E6EB; border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0 4px; font-size: 13px; font-weight: 600">Privacy impact assessment</legend>
+<span style="font-size: 12px; color: #475467">Needed when part of the data is handled outside Quebec and the project holds personal information. The app keeps the acknowledgement, not the assessment.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px">Acknowledged by
+<input data-ps="pia.acknowledged_by" type="text" maxlength="80" placeholder="Name" aria-label="Acknowledged by" style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400">
+on <input data-ps="pia.on" type="date" aria-label="Acknowledged on" style="min-height: 36px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-weight: 400">
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600">Where this project's data goes</h3>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px"><thead><tr style="color: #475467; text-align: left"><th scope="col" style="padding: 8px; font-weight: 600">Place</th><th scope="col" style="padding: 8px; font-weight: 600">Service</th><th scope="col" style="padding: 8px; font-weight: 600">Country</th></tr></thead><tbody data-ps-places></tbody></table></div>
+<span style="font-size: 12px; color: #475467">The AI model and app hosting rows are the same for every project: the app works them out from how it is deployed.</span>
+<ul data-ps-needs style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.5; color: #7A2E0E"></ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-ps-propose style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Propose this change</button>
+<button type="button" data-ps-reset style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; color: #344054; font: inherit; font-weight: 600; cursor: pointer">Undo my changes</button>
+</div>
+<div data-ps-out style="display: none; flex-direction: column; gap: 8px; padding: 12px; border-radius: 8px; background: #F6F7F9; border: 1px solid #E3E6EB">
+<p data-ps-out-msg style="margin: 0; font-size: 13px; line-height: 1.5"></p>
+<textarea data-ps-file readonly rows="10" aria-label="Proposed declarations file" style="width: 100%; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 12px; border: 1px solid #D0D5DD; border-radius: 6px; padding: 8px"></textarea>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Until gate P1 closes the app does not save settings. A change takes effect when a co-owner merges its pull request, so the change history shows who changed what and when. What you pick here is used only to work out the result on this page.</p>
+</div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('project-settings');
+  if (!box) return;
+  function q(s) { return box.querySelector(s); }
+  function qa(s) { return Array.prototype.slice.call(box.querySelectorAll(s)); }
+  function el(tag, text, style) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (style) n.setAttribute('style', style); return n; }
+  var msg = q('[data-ps-msg]'), form = q('[data-ps-form]'), pick = q('[data-ps-project]');
+  var meta = null, saved = {}, cur = {}, deal = '', timer = null, seq = 0;
+  var TD = 'padding: 8px; border-top: 1px solid #EAECF0; vertical-align: top';
+
+  function show(n, on) { n.style.display = on ? 'flex' : 'none'; }
+  function copy(o) { return JSON.parse(JSON.stringify(o || {})); }
+  function get(o, path) { var p = path.split('.'); return (o[p[0]] || {})[p[1]]; }
+  function set(o, path, v) {
+    var p = path.split('.'); o[p[0]] = o[p[0]] || {};
+    if (v === '' || v == null) delete o[p[0]][p[1]]; else o[p[0]][p[1]] = v;
+    if (!Object.keys(o[p[0]]).length && p[0] !== 'no_personal_information') delete o[p[0]];
+  }
+  function options(sel, map, blank, ruled) {
+    sel.textContent = '';
+    if (blank) sel.appendChild(new Option(blank, ''));
+    if (!ruled) { Object.keys(map).forEach(function (k) { sel.appendChild(new Option(map[k], k)); }); return; }
+    var a = el('optgroup'), b = el('optgroup');
+    a.label = 'Covered by the rule'; b.label = 'Ask counsel first';
+    Object.keys(map).forEach(function (k) { (ruled.indexOf(k) >= 0 ? a : b).appendChild(new Option(map[k], k)); });
+    sel.appendChild(a); sel.appendChild(b);
+  }
+  function badge(ok) {
+    var b = q('[data-ps-badge]');
+    b.textContent = ok ? 'AI compliant' : 'Not compliant';
+    b.style.background = ok ? '#DCFCE7' : '#FFF4E5'; b.style.color = ok ? '#166534' : '#9A3412';
+  }
+  function showStatus(s) {
+    badge(s.compliant);
+    var tb = q('[data-ps-places]'); tb.textContent = '';
+    (s.places || []).forEach(function (p) {
+      var tr = el('tr');
+      [p.place, p.service || '', p.country ? (meta.countries[p.country] || p.country) : 'Not declared'].forEach(function (t) { tr.appendChild(el('td', t, TD)); });
+      tb.appendChild(tr);
+    });
+    var ul = q('[data-ps-needs]'); ul.textContent = '';
+    (s.needs || []).forEach(function (n) { ul.appendChild(el('li', n)); });
+  }
+  function fill() {
+    qa('[data-ps]').forEach(function (f) { f.value = get(cur, f.getAttribute('data-ps')) || ''; });
+    var none = !!cur.no_personal_information;
+    qa('[data-ps-pi]').forEach(function (r) { r.checked = (r.value === 'none') === none; });
+    show(q('[data-ps-pi-who]'), none);
+    var users = (cur.users || {}).countries || [], wrap = q('[data-ps-users]');
+    wrap.textContent = '';
+    if (!users.length) wrap.appendChild(el('span', 'None declared', 'font-size: 13px; color: #7A2E0E'));
+    users.forEach(function (c) {
+      var chip = el('span', null, 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px; background: #EEF0F3; font-size: 13px');
+      chip.appendChild(el('span', meta.countries[c] || c));
+      var x = el('button', 'Remove', 'border: 0; background: #FFFFFF; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 12px; cursor: pointer');
+      x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + (meta.countries[c] || c));
+      x.addEventListener('click', function () {
+        var left = users.filter(function (u) { return u !== c; });
+        if (left.length) cur.users = { countries: left }; else delete cur.users;
+        changed();
+      });
+      chip.appendChild(x); wrap.appendChild(chip);
+    });
+    var add = q('[data-ps-add]'), rest = {};
+    Object.keys(meta.countries).forEach(function (k) { if (users.indexOf(k) < 0) rest[k] = meta.countries[k]; });
+    options(add, rest, 'Choose a country…', meta.ruled);
+    var sc = get(cur, 'storage.country'), sv = get(cur, 'storage.service');
+    q('[data-ps-hint]').textContent = sv === 'google-workspace' && sc && sc.indexOf('CA') === 0 ?
+      'Google Workspace stores data in the United States or Europe only. Canadian storage means Microsoft 365 with a Canadian data location.' : '';
+  }
+  function preview() {
+    var n = ++seq;
+    fetch('/api/compliance/preview?project=' + encodeURIComponent(deal) + '&d=' + encodeURIComponent(JSON.stringify(cur)), { credentials: 'same-origin' })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (res) {
+        if (n !== seq) return;
+        if (!res.ok) { msg.textContent = res.body.error || res.body.detail || 'Could not work out the result.'; return; }
+        showStatus(res.body.status);
+        q('[data-ps-changed]').hidden = !res.body.changed;
+        q('[data-ps-file]').value = res.body.file_text;
+        box.setAttribute('data-ps-is-changed', res.body.changed ? '1' : '');
+      }).catch(function (e) { if (n === seq) msg.textContent = 'Could not work out the result (' + e.message + ').'; });
+  }
+  function changed() { fill(); show(q('[data-ps-out]'), false); clearTimeout(timer); timer = setTimeout(preview, 250); }
+  function load(d) {
+    deal = d; pick.value = d;
+    var s = meta.deals.filter(function (x) { return x.deal === d; })[0];
+    saved = copy(s.declared); cur = copy(saved);
+    fill(); showStatus(s); q('[data-ps-changed]').hidden = true; show(q('[data-ps-out]'), false);
+    if (history.replaceState) history.replaceState(null, '', '#project=' + d);
+  }
+
+  qa('[data-ps]').forEach(function (f) {
+    f.addEventListener(f.tagName === 'SELECT' ? 'change' : 'input', function () {
+      set(cur, f.getAttribute('data-ps'), f.value.trim ? f.value.trim() : f.value);
+      if (f.getAttribute('data-ps') === 'data_tier.note' && !get(cur, 'data_tier.tier')) delete cur.data_tier;
+      if (f.tagName === 'SELECT') changed(); else { show(q('[data-ps-out]'), false); clearTimeout(timer); timer = setTimeout(preview, 400); }
+    });
+  });
+  qa('[data-ps-pi]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (r.value === 'none') cur.no_personal_information = copy(saved.no_personal_information) || {}; else delete cur.no_personal_information;
+      if (cur.no_personal_information && !Object.keys(cur.no_personal_information).length) cur.no_personal_information = { attested_by: '', on: '' };
+      changed();
+    });
+  });
+  q('[data-ps-add]').addEventListener('change', function (e) {
+    var v = e.target.value; if (!v) return;
+    cur.users = { countries: ((cur.users || {}).countries || []).concat([v]) };
+    changed();
+  });
+  pick.addEventListener('change', function () { load(pick.value); });
+  q('[data-ps-reset]').addEventListener('click', function () { load(deal); });
+  q('[data-ps-propose]').addEventListener('click', function () {
+    var out = q('[data-ps-out]'), m = q('[data-ps-out-msg]'), text = q('[data-ps-file]').value;
+    show(out, true);
+    if (!box.getAttribute('data-ps-is-changed')) { m.textContent = 'Nothing has changed for this project yet.'; return; }
+    m.textContent = '';
+    m.appendChild(document.createTextNode('The new ' + meta.file + ' is below. On GitHub: select all the text in the file, paste this in, and choose "Create a new branch for this commit and start a pull request". Any co-owner can approve and merge it; the setting takes effect then. '));
+    var a = el('a', 'Open the file on GitHub'); a.href = meta.edit_url; a.target = '_blank'; a.rel = 'noopener';
+    m.appendChild(a);
+    var done = function (ok) { m.insertBefore(document.createTextNode(ok ? 'Copied to your clipboard. ' : 'Copy the text below. '), m.firstChild); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  fetch('/api/compliance/status', { credentials: 'same-origin' }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (res) {
+    if (!res.ok) { msg.textContent = res.body.error || res.body.detail || 'Could not read the project settings.'; return; }
+    meta = res.body;
+    var inf = meta.inference || {};
+    msg.textContent = inf.enabled ? 'AI model for every project: ' + inf.provider + ', region ' + inf.region + ' (' + inf.jurisdiction + ').' : 'AI model for every project: ' + (inf.reason || 'AI is off.');
+    pick.textContent = '';
+    meta.deals.forEach(function (d) { pick.appendChild(new Option(d.name, d.deal)); });
+    options(q('[data-ps="storage.service"]'), meta.services, 'Not declared');
+    options(q('[data-ps="storage.country"]'), meta.countries, 'Not declared', meta.ruled);
+    options(q('[data-ps="data_tier.tier"]'), meta.tiers, 'Not declared');
+    var want = (location.hash.match(/project=([a-z0-9-]+)/) || [])[1] || document.body.getAttribute('data-project');
+    show(form, true);
+    load(meta.deals.some(function (d) { return d.deal === want; }) ? want : meta.deals[0].deal);
+  }).catch(function (err) { msg.textContent = 'Could not read the project settings (' + err.message + ').'; });
+})();
+</script>

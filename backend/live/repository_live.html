@@ -1,0 +1,146 @@
+<section id="live-repo" data-no-source aria-labelledby="live-repo-h" style="background: #FFFFFF; border: 1px solid #C7D7FE; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<h2 id="live-repo-h" style="margin: 0; font-size: 16px; font-weight: 600">Live comparison</h2>
+<button type="button" data-repo-refresh style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-size: 13px; color: #344054; cursor: pointer">Re-read the repository</button>
+</div>
+<p data-repo-status style="margin: 0; font-size: 13px; color: #475467">Reading the repository workbook…</p>
+<div data-ai style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px dashed #C7D7FE; border-radius: 8px; background: #F8FAFF">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between"><h3 style="margin: 0; font-size: 14px; font-weight: 600">Plain-English summary (AI)</h3><button type="button" data-ai-run disabled style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #1D4ED8; background: #1D4ED8; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">Write summary</button></div>
+<p data-ai-status style="margin: 0; font-size: 12px; color: #475467">Checking the model setting…</p>
+<div data-ai-out></div>
+</div>
+<div data-repo-body style="display: flex; flex-direction: column; gap: 18px"></div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('live-repo');
+  if (!box) return;
+  var body = box.querySelector('[data-repo-body]'), status = box.querySelector('[data-repo-status]');
+  var TD = 'padding: 8px; vertical-align: top; line-height: 1.45; border-top: 1px solid #EEF0F3';
+  var TH = 'padding: 8px; font-weight: 600; text-align: left; color: #475467';
+  var MONO = "font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #475467";
+  function e(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function table(heads, rows) {
+    return '<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px"><thead><tr>' +
+      heads.map(function (h) { return '<th scope="col" style="' + TH + '; font-weight: 600">' + e(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td style="' + TD + '">' + c + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+  }
+  function bar(score) {
+    var pct = Math.round((score || 0) * 100);
+    return '<span style="display: inline-flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 80px; height: 8px; background: #EEF0F3; border-radius: 4px"><span style="display: block; height: 8px; width: ' + pct + '%; background: #1D4ED8; border-radius: 4px"></span></span><span style="' + MONO + '">' + (score == null ? '—' : score.toFixed(2)) + '</span></span>';
+  }
+  function basis(b) {
+    return b === 'real' ? '<span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #DCFCE7; color: #166534">Real records</span>'
+      : '<span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">' + e(b) + '</span>';
+  }
+  function fieldScores(c) {
+    if (!c.detail || !c.detail.length) return '<span style="font-size: 12px; color: #475467">—</span>';
+    var left = c.left_out && c.left_out.length ? '<p style="margin: 6px 0 0; font-size: 12px; color: #475467">Not counted (one record does not hold it): ' + e(c.left_out.join(', ')) + '</p>' : '';
+    return '<details><summary style="cursor: pointer; font-size: 12px; font-weight: 600; color: #1D4ED8">Field by field (' + c.detail.length + ')</summary>' +
+      '<div style="overflow-x: auto"><table style="border-collapse: collapse; font-size: 12px; margin-top: 6px"><thead><tr>' +
+      ['Field', 'Weight', 'Score', 'First', 'Second'].map(function (h) { return '<th scope="col" style="' + TH + '; font-size: 12px">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      c.detail.map(function (d) {
+        return '<tr><td style="' + TD + '; font-weight: 600">' + e(d.field) + '</td><td style="' + TD + '">' + d.weight + '</td><td style="' + TD + '">' + d.score.toFixed(2) +
+          '</td><td style="' + TD + '">' + e(d.a == null ? '—' : d.a) + '</td><td style="' + TD + '">' + e(d.b == null ? '—' : d.b) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' + left + '</details>';
+  }
+  function methodTable(m) {
+    return table(['Field', 'How its score is worked out', 'Weight'], m.fields.map(function (f) {
+      return ['<span style="font-weight: 600">' + e(f.field) + '</span>', e(f.rule), '<span style="' + MONO + '">' + f.weight + '</span>'];
+    }));
+  }
+  function lookItems(d) {
+    var items = d.worth_a_look || [];
+    var list = items.length ? '<ul style="margin: 0; padding: 0; list-style: none">' + items.map(function (f) {
+      return '<li style="padding: 10px 0; border-top: 1px solid #EEF0F3; line-height: 1.5"><span style="display: block; font-size: 12px; font-weight: 600; color: #475467">' + e(f.screen) + '</span>' + e(f.text) +
+        (f.evidence && f.evidence.length ? '<span style="display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px">' + f.evidence.map(function (x) {
+          return '<span style="font-size: 12px; color: #475467"><span style="font-weight: 600">' + e(x.what) + ':</span> ' + e(x.value) + '</span>'; }).join('') + '</span>' : '') +
+        '<span style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">' + basis(f.basis) + '<span style="' + MONO + '">Measured against: ' + e(f.support) +
+        '</span><span style="' + MONO + '">' + e(f.label) + '</span></span></li>';
+    }).join('') + '</ul>' : '<p style="margin: 0; font-size: 13px; color: #475467">No screen found a candidate.</p>';
+    var ran = '<details><summary style="cursor: pointer; font-size: 12px; font-weight: 600; color: #1D4ED8">What each screen looked at</summary><ul style="margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: #475467; line-height: 1.6">' +
+      (d.look_screens || []).map(function (s) {
+        return '<li><span style="font-weight: 600">' + e(s.screen) + '</span>: ' + s.found + ' found. ' +
+          (s.ran.length ? 'Ran on ' + e(s.ran.join('; ')) + '. ' : 'Did not run. ') + (s.skipped.length ? 'Skipped: ' + e(s.skipped.join('; ')) + '.' : '') + '</li>'; }).join('') + '</ul></details>';
+    return list + ran;
+  }
+  function section(title, html, note) {
+    return '<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 14px; font-weight: 600">' + e(title) + '</h3>' + html +
+      (note ? '<p style="margin: 0; font-size: 12px; color: #475467">' + note + '</p>' : '') + '</div>';
+  }
+  function render(d) {
+    var out = [];
+    out.push(section('How similarity is worked out', methodTable(d.method),
+      'Each field scores 0 to 1. The similarity is the weighted average over the fields both records hold. A pair is called alike only at ' + d.method.min_score + ' or above on at least ' + d.method.min_fields +
+      ' fields. A field agrees at ' + d.method.agree_at + ' or above. The weights are a judgment call by the team, not fitted to data; change them in backend/app/repository.py.'));
+    out.push(section('Targets compared with each other', table(['Pair', 'Similarity', 'Agree on', 'Differ on', 'Basis', 'Score detail'], d.pairs.map(function (p) {
+      return ['<span style="font-weight: 600">' + e(p.a + ' · ' + p.b) + '</span>', bar(p.score), e(p.agree.join(', ') || '—'), e(p.differ.join(', ') || '—'), basis(p.basis), fieldScores(p)];
+    })), 'Similarity is 0 to 1 over the fields both records hold.'));
+    Object.keys(d.position).forEach(function (k) {
+      var p = d.position[k];
+      var svc = p.fields.filter(function (f) { return f.field === 'Services'; }).map(function (f) {
+        return e(f.value) + ' <span style="' + MONO + '">' + f.peers_with + '/' + f.peers_known + '</span>'; }).join(' · ');
+      var close = table(['Peer', 'Group', 'Similarity', 'Agree on', 'Differ on', 'Score detail'], p.closest_peers.map(function (c) {
+        return ['<span style="' + MONO + '; font-weight: 600">' + e(c.peer) + '</span>', e(c.group), bar(c.score), e(c.agree.join(', ')), e(c.differ.join(', ') || '—'), fieldScores(c)];
+      }));
+      var cross = (d.cross_candidates[k] || []);
+      var crossHtml = cross.length ? table(['Peer from another deal', 'Similarity', 'Agree on', 'Differ on', 'Score detail'], cross.map(function (c) {
+        return ['<span style="' + MONO + '; font-weight: 600">' + e(c.peer) + '</span>', bar(c.score), e(c.agree.join(', ')), e(c.differ.join(', ') || '—'), fieldScores(c)];
+      })) : '<p style="margin: 0; font-size: 13px; color: #475467">No peer from another deal is close enough on four or more fields.</p>';
+      out.push(section(k.charAt(0).toUpperCase() + k.slice(1) + ': target ' + p.target + ' against its ' + p.peers + ' comparables',
+        (svc ? '<p style="margin: 0; font-size: 13px">Target services and how many peers list them: ' + svc + '</p>' : '') +
+        (p.closest_peers.length ? close : '<p style="margin: 0; font-size: 13px; color: #475467">Too few shared fields to rank its peers.</p>') +
+        '<h4 style="margin: 6px 0 0; font-size: 13px; font-weight: 600">Comparables from other deals that look like this target</h4>' + crossHtml));
+    });
+    out.push(section('Worth a look', lookItems(d),
+      'Statistical screens, with no model involved. They list what the similarity score does not ask about: a number outside its peer set, a tag no comparable has, one firm described two ways, a possible duplicate. ' +
+      'Each is a lead measured against the records named. With few deals and few comparables, a candidate is a question to check, not a pattern. When the AI summary is switched on it reads these too; it may cite them but not add numbers.'));
+    out.push(section('All findings', '<ul style="margin: 0; padding: 0; list-style: none">' + d.findings.map(function (f) {
+      return '<li style="padding: 10px 0; border-top: 1px solid #EEF0F3; line-height: 1.5">' + e(f.text) +
+        '<span style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">' + basis(f.basis) + '<span style="' + MONO + '">Support: ' + e(f.support) +
+        '</span><span style="' + MONO + '">' + e(f.label) + '</span></span></li>';
+    }).join('') + '</ul>', d.notes.map(e).join(' ')));
+    body.innerHTML = out.join('');
+    var rows = d.deals.reduce(function (n, x) { return n + x.peers; }, 0);
+    var nd = d.deals.length, ns = d.shared_entities.length;
+    status.innerHTML = nd + (nd === 1 ? ' deal' : ' deals') + ' · ' + rows + (rows === 1 ? ' comparable row' : ' comparable rows') + ' · ' + ns + (ns === 1 ? ' firm' : ' firms') + ' shared across deals. From <a href="' + e(d.source.link) + '" target="_blank" rel="noopener">' + e(d.source.name) + '</a>, updated ' +
+      e(new Date(d.source.modifiedTime).toLocaleString('en-CA')) + '. Recalculates whenever the workbook changes.';
+  }
+  function load(fresh) {
+    status.textContent = 'Reading the repository workbook…';
+    fetch('/api/repository' + (fresh ? '?fresh=1' : ''), { credentials: 'same-origin' }).then(function (r) {
+      if (r.status === 401) { location.href = '/auth/login?next=' + encodeURIComponent(location.pathname); throw new Error('sign in'); }
+      if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.status); });
+      return r.json();
+    }).then(render).catch(function (err) { status.textContent = 'Could not read the repository (' + err.message + ').'; });
+  }
+
+  // ---- AI summary: model and region are settings; residency rules decide what may be sent ----
+  var ai = box.querySelector('[data-ai]'), aiBtn = ai.querySelector('[data-ai-run]'), aiStatus = ai.querySelector('[data-ai-status]'), aiOut = ai.querySelector('[data-ai-out]');
+  fetch('/api/inference/status', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (st) {
+    if (!st.enabled) { aiStatus.textContent = st.reason + ' The findings below are complete without it.'; return; }
+    aiStatus.innerHTML = 'Model ' + e(st.model) + ' via ' + e(st.provider) + ', region ' + e(st.region) + ' (' + e(st.jurisdiction) + '). Deals allowed there: ' +
+      e(st.deals_allowed.join(', ') || 'none') + '. Only computed findings are sent; no documents or names.';
+    aiBtn.disabled = false;
+  }).catch(function () { aiStatus.textContent = 'Could not read the model setting.'; });
+  aiBtn.addEventListener('click', function () {
+    aiBtn.disabled = true; aiOut.innerHTML = '<p style="margin: 0; font-size: 13px; color: #475467">Writing…</p>';
+    fetch('/api/repository/summary', { method: 'POST', credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status); return r.json();
+    }).then(function (d) {
+      if (d.enabled === false) { aiOut.innerHTML = '<p style="margin: 0; font-size: 13px">' + e(d.reason) + '</p>'; return; }
+      var html = d.sentences.length ? '<ul style="margin: 0; padding-left: 18px; line-height: 1.6">' + d.sentences.map(function (x) {
+        return '<li>' + e(x.text) + ' <span style="' + MONO + '" title="' + e(x.cites.map(function (c) { return c + ': ' + (d.findings[c] || ''); }).join('\n')) + '">[' + e(x.cites.join(', ')) + ']</span></li>';
+      }).join('') + '</ul>' : '<p style="margin: 0; font-size: 13px">' + e(d.note || 'No sentence passed the checks.') + '</p>';
+      html += '<p style="margin: 6px 0 0; ' + MONO + '">requires_verification · sent ' + d.sent.length + ' findings · withheld ' + d.withheld.length +
+        (d.withheld.length ? ' (' + e(d.withheld.map(function (w) { return w.id + ': ' + w.reason; }).join('; ')) + ')' : '') +
+        ' · rejected ' + d.rejected.length + ' sentence(s) that cited nothing or added numbers</p>';
+      aiOut.innerHTML = html;
+    }).catch(function (err) { aiOut.innerHTML = '<p style="margin: 0; font-size: 13px">Could not write the summary (' + e(err.message) + ').</p>'; })
+      .then(function () { aiBtn.disabled = false; });
+  });
+  box.querySelector('[data-repo-refresh]').addEventListener('click', function () { load(true); });
+  load(false);
+})();
+</script>

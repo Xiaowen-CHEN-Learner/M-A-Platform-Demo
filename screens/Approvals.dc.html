@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gates and approvals — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Project Thermostat / Gates &amp; approvals</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Gates &amp; approvals</h1>
+</header>
+
+<div role="status" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 10px; background: #FDECEC; border: 1px solid #F3B4B4; color: #7F1D1D">
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<span style="line-height: 1.5"><b>Investment memo release is blocked.</b> P1 policy sign-off is open, no valuation has been run, and G2 still needs seller documents and the two-entity model setup.</span>
+</div>
+<button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #E4B4B4; background: #FFFFFF; color: #98A2B3; font: inherit; font-weight: 600">Release IC memo</button>
+</div>
+
+<section aria-label="Gate checklists" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 18px">G1</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #DCFCE7; color: #166534">Closed</span>
+</div>
+<span style="font-weight: 600; line-height: 1.35">Platform controls (audit log and roles)</span>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #1D4ED8; background: #1D4ED8"></span>
+<span>Reference workbook hash verified</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #1D4ED8; background: #1D4ED8"></span>
+<span>Audit log live in the locked bucket (G1a, 5 Oct)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #1D4ED8; background: #1D4ED8"></span>
+<span>Roles switched on: Administrator, Super user, User (G1b, 6 Oct; renamed 9 Oct)</span>
+</div>
+
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 18px">P1</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FFF4E5; color: #9A3412">Open</span>
+</div>
+<span style="font-weight: 600; line-height: 1.35">Policy sign-off</span>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Canada-only processing: no legal requirement found (D-3a); counsel to confirm</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Client file-storage country and hand-over date (D-3b)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Project Thermostat data-handling policy (DR-01)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Approver roles and segregation of duties (D-8)</span>
+</div>
+
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 18px">G2</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E8EEFC; color: #1E40AF">Pending</span>
+</div>
+<span style="font-weight: 600; line-height: 1.35">Historical &amp; model inputs</span>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #1D4ED8; background: #1D4ED8"></span>
+<span>Data pack built; 40 / 40 checks pass</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #1D4ED8; background: #1D4ED8"></span>
+<span>Analyst review of 512 extracted facts (done 17 Sep)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Seller documents: GL, WIP schedule, AR aging, tax returns</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Two-entity model setup (DEF + UVW, Jun 30 year-end)</span>
+</div>
+
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 18px">G3</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Not started</span>
+</div>
+<span style="font-weight: 600; line-height: 1.35">Material adjustments &amp; valuation</span>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>EBITDA definition (Q-09)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Normalization adjustments (Q-10)</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Owner flows treatment (Q-06)</span>
+</div>
+
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 18px">G4</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Locked</span>
+</div>
+<span style="font-weight: 600; line-height: 1.35">Production release &amp; IC memo</span>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>G1–G3 closed and P1 signed off</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>No open critical exceptions</span>
+</div>
+
+<div style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid #EEF0F3">
+<span style="flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; border: 2px solid #98A2B3; background: #FFFFFF"></span>
+<span>Red-team sign-off</span>
+</div>
+
+</div>
+
+</section>
+
+<section aria-labelledby="q-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="q-h" style="margin: 0; font-size: 16px; font-weight: 600">Approval queue</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px">
+<thead><tr style="text-align: left; color: #475467"><th scope="col" style="padding: 8px; font-weight: 600">Item</th><th scope="col" style="padding: 8px; font-weight: 600">Gate</th><th scope="col" style="padding: 8px; font-weight: 600">Submitted by</th><th scope="col" style="padding: 8px; font-weight: 600">Required approver</th><th scope="col" style="padding: 8px; font-weight: 600">Status</th><th scope="col" style="padding: 8px; font-weight: 600">Action</th></tr></thead>
+<tbody>
+
+<tr style="border-top: 1px solid #EEF0F3">
+<td style="padding: 12px 8px; font-weight: 500; line-height: 1.4">Review and approve 512 extracted facts (data pack v01)</td>
+<td style="padding: 12px 8px; font-family: 'IBM Plex Mono', monospace">G2</td>
+<td style="padding: 12px 8px; color: #344054">Document intelligence (Claude)</td>
+<td style="padding: 12px 8px; color: #344054">Analyst reviewer</td>
+<td style="padding: 12px 8px"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #DCFCE7; color: #166534">Reviewed 17 Sep</span></td>
+<td style="padding: 12px 8px"><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Review</button></td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3">
+<td style="padding: 12px 8px; font-weight: 500; line-height: 1.4">Raise the 13 QoE questions and document requests at the 13 Sep 2026 client meeting</td>
+<td style="padding: 12px 8px; font-family: 'IBM Plex Mono', monospace">G2</td>
+<td style="padding: 12px 8px; color: #344054">Deal lead</td>
+<td style="padding: 12px 8px; color: #344054">Building Controls Company sponsor [NAME]</td>
+<td style="padding: 12px 8px"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">On the 13 Sep agenda</span></td>
+<td style="padding: 12px 8px"><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Review</button></td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3">
+<td style="padding: 12px 8px; font-weight: 500; line-height: 1.4">EBITDA definition: C$737k vs C$895k (Q-09)</td>
+<td style="padding: 12px 8px; font-family: 'IBM Plex Mono', monospace">G3</td>
+<td style="padding: 12px 8px; color: #344054">Finance engine</td>
+<td style="padding: 12px 8px; color: #344054">Deal lead</td>
+<td style="padding: 12px 8px"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #FFF4E5; color: #9A3412">Awaiting seller</span></td>
+<td style="padding: 12px 8px"><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Review</button></td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3">
+<td style="padding: 12px 8px; font-weight: 500; line-height: 1.4">Client file-storage country and hand-over date (D-3b)</td>
+<td style="padding: 12px 8px; font-family: 'IBM Plex Mono', monospace">P1</td>
+<td style="padding: 12px 8px; color: #344054">Engineering owner</td>
+<td style="padding: 12px 8px; color: #344054">Building Controls Company IT [NAME]</td>
+<td style="padding: 12px 8px"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #FFF4E5; color: #9A3412">Awaiting input</span></td>
+<td style="padding: 12px 8px"><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Review</button></td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3">
+<td style="padding: 12px 8px; font-weight: 500; line-height: 1.4">Project Thermostat data-handling policy (DR-01)</td>
+<td style="padding: 12px 8px; font-family: 'IBM Plex Mono', monospace">P1</td>
+<td style="padding: 12px 8px; color: #344054">Claude</td>
+<td style="padding: 12px 8px; color: #344054">Deal lead + counsel</td>
+<td style="padding: 12px 8px"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Draft</span></td>
+<td style="padding: 12px 8px"><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Review</button></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467; line-height: 1.5">Maker ≠ checker: the person or agent that submits an item cannot approve it. Every decision is written to the append-only audit log.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

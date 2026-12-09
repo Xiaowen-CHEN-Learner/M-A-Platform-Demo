@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deal overview · Project Intermission</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font: 14px/1.55 Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Intermission</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Intermission</span><span style="font-size: 12px; color: #98A2B3">Cinema acquisition · fictional coursework scenario</span></a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="../Settings.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+<a href="QA.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Q&amp;A</a>
+<a href="Sources.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Sources</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Fictional scenario for coursework. ABC Cinemas, XYZ Realty, Buyer Co. and the peers are invented. Market data is real and cited.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Client: Buyer Co. / Deals / Project Intermission</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">ABC Cinemas — deal overview</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="padding: 6px 10px; border-radius: 999px; background: #E8EEFC; color: #1E40AF; font-weight: 600; font-size: 12px">Coursework · pre-G1</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Cinemas · Northern NJ, Westchester, Central NJ</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Fictional scenario</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Export brief</button>
+</div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>Seller-provided, unreconciled.</b> Figures come from the seller's FY2022–FY2025 summary and a nine-month FY2026 flash (status <span style="font-family: 'IBM Plex Mono', monospace">management_provided_unreconciled</span>), not yet tied to tax returns, bank statements or the ledger. The price below is an indicative analyst estimate, not an opinion of value.</span>
+</div>
+
+<div id="live-slot"></div>
+
+<section aria-labelledby="price-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="price-h" style="margin: 0; font-size: 16px; font-weight: 600">Indicative price · base, bull and bear cases</h2><a href="Model.dc.html" style="font-size: 13px; font-weight: 600">Open the model</a></div>
+<div data-case="base" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #FFFFFF; border: 1px solid #101828; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #344054">Base case · price for 100% of ABC Cinemas · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">$3,056,318</span>
+<span style="font-size: 13px; color: #475467">Enterprise value $5,761,318 · 5.1x FY2026E adjusted EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required $3,056,318 · existing debt stays, no new borrowing</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="base">$1,056,318</span> <span data-cp="dir" data-of="base">above</span> the client's offer of <span data-cp="price">$2,000,000</span> (<span data-cp="pct" data-of="base">+52.8%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the base price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Attendance grows +4.5% in FY2026E, then +2.0%, +1.5% and +1.0%:</b> from 410,000 in FY2025 to 448,010 in FY2029E. Ticket price +2.5% a year from FY2027E; concession spend per patron +2.5%.</li>
+<li style="line-height: 1.5"><b>Film rental 53.0% of admissions and concession cost 20.0% of concession sales from FY2027E:</b> revenue reaches $11,240,365 and adjusted EBITDA $1,353,908 (12.0%) in FY2029E, with net income of $511,530.</li>
+<li style="line-height: 1.5"><b>Three methods, one third each:</b> DCF $5,692,781 (14.0% discount rate, 1.5% terminal growth); 5.0x FY2026E adjusted EBITDA $5,651,172; $330,000 a screen $5,940,000. Weighted enterprise value $5,761,318.</li>
+<li style="line-height: 1.5"><b>Deductions of $2,705,000:</b> net debt of $2,090,000, half of the $990,000 projector catch-up and the $120,000 rise in film rent payable. Gift cards of $335,000 are not deducted (Q-08).</li>
+<li style="line-height: 1.5"><b>No buyer savings:</b> this is the value of ABC Cinemas on its own. FY2026E is the seller's flash cut back by us and is the same in all three cases.</li>
+</ol>
+</div>
+</div>
+<div data-case="bull" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #DCFCE7; border: 1px solid #166534; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #166534">Bull case · price for 100% of ABC Cinemas · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">$3,956,123</span>
+<span style="font-size: 13px; color: #475467">Enterprise value $6,661,123 · 5.9x FY2026E adjusted EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required $3,956,123 · existing debt stays, no new borrowing</span>
+<span style="font-size: 13px; color: #475467">+29.4% against the base case</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="bull">$1,956,123</span> <span data-cp="dir" data-of="bull">above</span> the client's offer of <span data-cp="price">$2,000,000</span> (<span data-cp="pct" data-of="bull">+97.8%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the bull price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Attendance grows +4.5% in FY2026E, then +4.0%, +3.0% and +2.0%:</b> from 410,000 in FY2025 to 468,135 in FY2029E. Ticket price +3.0% a year from FY2027E; concession spend per patron +3.5%.</li>
+<li style="line-height: 1.5"><b>Film rental 51.5% of admissions and concession cost 19.0% of concession sales from FY2027E:</b> revenue reaches $11,958,792 and adjusted EBITDA $1,901,723 (15.9%) in FY2029E, with net income of $911,435.</li>
+<li style="line-height: 1.5"><b>Three methods, one third each:</b> DCF $8,392,197 (14.0% discount rate, 1.5% terminal growth); 5.0x FY2026E adjusted EBITDA $5,651,172; $330,000 a screen $5,940,000. Weighted enterprise value $6,661,123.</li>
+<li style="line-height: 1.5"><b>Deductions of $2,705,000:</b> net debt of $2,090,000, half of the $990,000 projector catch-up and the $120,000 rise in film rent payable. Gift cards of $335,000 are not deducted (Q-08).</li>
+<li style="line-height: 1.5"><b>Includes buyer savings:</b> the lower film rental and concession cost come from Buyer Co.'s booking and purchasing, so the gap to the base case is value the buyer would create, not value the seller owns.</li>
+</ol>
+</div>
+</div>
+<div data-case="bear" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #FDE7E7; border: 1px solid #991B1B; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #991B1B">Bear case · price for 100% of ABC Cinemas · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">$2,418,459</span>
+<span style="font-size: 13px; color: #475467">Enterprise value $5,123,459 · 4.5x FY2026E adjusted EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required $2,418,459 · existing debt stays, no new borrowing</span>
+<span style="font-size: 13px; color: #475467">−20.9% against the base case</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="bear">$418,459</span> <span data-cp="dir" data-of="bear">above</span> the client's offer of <span data-cp="price">$2,000,000</span> (<span data-cp="pct" data-of="bear">+20.9%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the bear price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Attendance grows +4.5% in FY2026E, then −1.0%, +0.0% and +0.5%:</b> from 410,000 in FY2025 to 426,286 in FY2029E. Ticket price +2.0% a year from FY2027E; concession spend per patron +2.0%.</li>
+<li style="line-height: 1.5"><b>Film rental 53.5% of admissions and concession cost 20.25% of concession sales from FY2027E:</b> revenue reaches $10,569,956 and adjusted EBITDA $961,631 (9.1%) in FY2029E, with net income of $225,168.</li>
+<li style="line-height: 1.5"><b>Three methods, one third each:</b> DCF $3,779,206 (14.0% discount rate, 1.5% terminal growth); 5.0x FY2026E adjusted EBITDA $5,651,172; $330,000 a screen $5,940,000. Weighted enterprise value $5,123,459.</li>
+<li style="line-height: 1.5"><b>Deductions of $2,705,000:</b> net debt of $2,090,000, half of the $990,000 projector catch-up and the $120,000 rise in film rent payable. Gift cards of $335,000 are not deducted (Q-08).</li>
+<li style="line-height: 1.5"><b>Only the DCF moves:</b> the EV/EBITDA and per-screen methods use FY2026E and the screen count, which are the same in every case.</li>
+</ol>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">The three cases differ in attendance, ticket and concession growth, film rental and concession cost from FY2027E. Because the EV/EBITDA and per-screen methods rest on FY2026E and the screen count, only the DCF third of the price moves between cases. As a cross-check, valuing the terminal year at 5.0x FY2029E EBITDA instead of 1.5% growth gives a DCF-only equity value of $3,496,839 in the base case (<a href="Model.dc.html" style="font-weight: 600">Valuation and model</a>). The model review found that the DCF and net debt are dated a year apart, which overstates the price by about $55,048 (finding 1). All three prices: Workpaper MNA_Data_ProjectIntermission_PriceScenarios_v02 · <span style="font-family: 'IBM Plex Mono', monospace">requires_verification</span></p>
+</section>
+
+<section aria-labelledby="buy-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="buy-h" style="margin: 0; font-size: 16px; font-weight: 600">Our price against the client's price · buyer equity required · $</h2><a href="Dashboard.dc.html" style="font-size: 13px; font-weight: 600">Open the adjustable dashboard</a></div>
+<div style="overflow-x: auto">
+<svg viewBox="0 0 960 140" width="100%" role="img" aria-labelledby="c-ffm-t c-ffm-d" style="display: block; height: auto; min-width: 640px; font-family: Inter, system-ui, sans-serif">
+<title id="c-ffm-t">Our price range against the client's offer, equity value, dollars</title>
+<desc id="c-ffm-d">Our price ranges from 2,418,459 in the bear case to 3,956,123 in the bull case, with the base case at 3,056,318. The client's offer is 2,000,000.</desc>
+<path d="M300 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="300" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">0</text>
+<path d="M425 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="425" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">1,000k</text>
+<path d="M550 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="550" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">2,000k</text>
+<path d="M674 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="674" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">3,000k</text>
+<path d="M799 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="799" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">4,000k</text>
+<path d="M924 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="924" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">5,000k</text>
+<text x="0" y="73" style="font-size: 13px; font-weight: 700; fill: #101828">Our price</text>
+<text x="0" y="89" style="font-size: 12px; fill: #475467">Bear to bull · base marked</text>
+<rect x="602" y="66" width="192" height="18" rx="3" style="fill: #1D4ED8; stroke: #1D4ED8; stroke-width: 1.5"></rect>
+<path d="M681 62V88" style="stroke: #101828; stroke-width: 3"></path>
+<path d="M681 66V84" style="stroke: #FFFFFF; stroke-width: 1.5"></path>
+<path d="M550 22V110" style="stroke: #9A3412; stroke-width: 2; stroke-dasharray: 5 4"></path>
+<text x="596" y="79" text-anchor="end" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Bear 2,418,459</text>
+<text x="800" y="79" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Bull 3,956,123</text>
+<text x="681" y="58" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #101828; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Base 3,056,318</text>
+<text x="556" y="32" style="font-size: 12px; font-weight: 600; fill: #9A3412; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Client's price · 2,000,000</text>
+</svg>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Bar runs from the bear case to the bull case; the dark mark is the base case. Each method's range is on <a href="Model.dc.html" style="font-weight: 600">Valuation and model</a>.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Case</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Our price · equity value</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Buyer equity required</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">Client's offer</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Our price less offer</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Difference</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #FFFFFF; border: 1px solid #101828"></span>Base case</th><td data-cpk="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">3,056,318</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">3,056,318</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap">2,000,000</td><td data-cp="sgap" data-of="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">1,056,318</td><td data-cp="pct" data-of="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">+52.8%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #DCFCE7; border: 1px solid #166534"></span>Bull case</th><td data-cpk="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">3,956,123</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">3,956,123</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">2,000,000</td><td data-cp="sgap" data-of="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">1,956,123</td><td data-cp="pct" data-of="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">+97.8%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #FDE7E7; border: 1px solid #991B1B"></span>Bear case</th><td data-cpk="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">2,418,459</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">2,418,459</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">2,000,000</td><td data-cp="sgap" data-of="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">418,459</td><td data-cp="pct" data-of="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">+20.9%</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>Client's offer.</b> Buyer Co. indicated about $2,000,000 for 100% of the equity, with the existing debt staying in the business (offer email, <span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span>). Adding back the <span data-cpk="nd" data-label="deductions">$2,705,000</span> of deductions, the offer of <span data-cp="price">$2,000,000</span> implies an enterprise value of <span data-cp="ev">$4,705,000</span>, or <span data-cp="evx">4.2x</span> FY2026E adjusted EBITDA of <span data-cpk="ebitda" data-label="FY2026E adjusted EBITDA">$1,130,234</span>, against 5.1x in our base case<span data-cp-fixed> (5.1x FY2025 against 6.3x)</span>. Our bear case is <span data-cp="gap" data-of="bear">$418,459</span> <span data-cp="dir" data-of="bear">above</span> the offer.</p>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>Debt and funding.</b> Existing debt stays with the business and is repaid on its schedule: $2,090,000 of net debt is deducted from enterprise value. No acquisition borrowing or fees are assumed, so buyer equity required equals the price. If the net debt were repaid at closing instead, the buyer would fund $5,146,318 in the base case. Buying at the offer and selling at 5.0x FY2029E EBITDA returns <span data-cp="moic" data-case="base" data-exit="6917778" data-fund="1110000" data-hold="4">2.22x</span> the money in the base case (<span data-cp="irr" data-case="base" data-exit="6917778" data-fund="1110000" data-hold="4">22.1%</span> a year), after paying for the projectors.</p>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>EBITDA basis.</b> Adjusted EBITDA puts Site 1 rent at market (−$180,000), adds back above-market owner pay (+$90,000) and removes the one-time insurance receipt (−$120,000): FY2025 adjusted EBITDA is $915,820 against $1,125,820 reported. FY2026E of $1,130,234 is the seller's nine-month flash cut back by us (Q-12). Workpaper MNA_Data_ProjectIntermission_PriceScenarios_v02 · <span style="font-family: 'IBM Plex Mono', monospace">requires_verification</span></p>
+</section>
+
+<section aria-labelledby="why-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="why-h" style="margin: 0; font-size: 16px; font-weight: 600">Acquisition rationale</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Buyer Co. runs 22 screens on Long Island and in Connecticut and wants to add ABC Cinemas' 18 screens in Northern NJ, lower Westchester and Central NJ. The trade areas do not overlap, so no site is expected to close.</p>
+<p style="margin: 0; font-size: 12px; color: #475467">Buyer Co. profile and seller teaser · <span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span>. Savings in film booking and purchasing are expected but appear only in the bull case, not in the standalone price.</p>
+</section>
+
+<section aria-labelledby="kpi-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="kpi-h" style="margin: 0; font-size: 16px; font-weight: 600">Financial snapshot · FY2025 (year ended Dec 31, 2025)</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Revenue</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">$9.45m</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">+10.1% vs FY2024 · admissions 54.7%, concessions 39.5%, other 5.9%</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Seller financial summary · management_provided_unreconciled</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Adjusted EBITDA</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">$916k</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">9.7% margin · reported $1.13m, 11.9% · rent at market, owner pay, insurance (Q-02, Q-05, Q-06)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">QoE bridge · requires_verification</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Attendance</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">410,000</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">+4.9% vs FY2024 while US box office is about 24% below 2019 (Q-01)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Seller financial summary · requires_verification</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Net debt</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">$2.09m</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">Debt $2.52m less cash $430k · 2.3x adjusted EBITDA · owner loans $210k included (Q-07)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Dec 31, 2025 balance sheet · management_provided_unreconciled</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Film rent payable</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">$410k</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">Up from $290k a year earlier · the $120k rise is deducted from the price (Q-03)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Dec 31, 2025 balance sheet · management_provided_unreconciled</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Model checks</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">44 / 44</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">All statements tie · 4 findings from the model review</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">MNA_Data_ProjectIntermission_PriceScenarios_v02 · Checks</span>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-labelledby="gates-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="gates-h" style="margin: 0; font-size: 16px; font-weight: 600">Approval gates</h2><a href="Approvals.dc.html" style="font-size: 13px; font-weight: 600">Open queue</a></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G1</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Data and privacy</span><span style="font-size: 12px; color: #475467">NDA, data room access list, no personal data in working files · 0 of 3 done</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FFF4E5; color: #9A3412">Open</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G2</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Historical inputs</span><span style="font-size: 12px; color: #475467">Revenue to tax returns, cash to bank statements, admissions by title (Q-01) · 0 of 3</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E8EEFC; color: #1E40AF">Pending</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G3</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Adjustments and valuation</span><span style="font-size: 12px; color: #475467">Rent opinion, payable aging, projector survey, gift cards, FY2026 reconciliation · 0 of 5</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Not started</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G4</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Release to investment committee</span><span style="font-size: 12px; color: #475467">Blocked until G1–G3 close and every HIGH item is closed or priced</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Locked</span>
+</div>
+</section>
+<section aria-labelledby="ev-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="ev-h" style="margin: 0; font-size: 16px; font-weight: 600">Fact review</h2><a href="Evidence.dc.html" style="font-size: 13px; font-weight: 600">Open register</a></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 30px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">0 / 15</span><span style="color: #475467">seller facts reviewed</span></div>
+<div role="img" aria-label="15 seller facts, none reviewed" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #EEF0F3"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+<span>Facts in the register · 36</span>
+<span>Market facts with a source · 21</span>
+<span>QoE items open · 13</span>
+<span>High priority · 6</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Market facts point to one of 19 cited sources. Every seller fact stays management_provided_unreconciled until tax returns, bank statements and the ledger arrive.</p>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-labelledby="sc-h" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="sc-h" style="margin: 0; font-size: 16px; font-weight: 600">History · $ thousands</h2><a href="Financials.dc.html" style="font-size: 13px; font-weight: 600">Open financials</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Line</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2022</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2023</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2024</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2025</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Revenue</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">6,258</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">7,582</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">8,582</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">9,450</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Reported EBITDA</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">(142)</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">388</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">778</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">1,126</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Adjusted EBITDA</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap">(202)</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap">318</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap">698</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap">916</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Adjusted EBITDA margin</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">−3.2%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">4.2%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">8.1%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">9.7%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Attendance, thousands</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">318</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">362</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">391</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">410</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Adjusted EBITDA puts Site 1 rent at market every year, adds back $90,000 of owner pay and removes the FY2025 insurance receipt. FY2022 lost money at the EBITDA line; the margin has risen every year since.</p>
+</section>
+<section aria-labelledby="ex-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="ex-h" style="margin: 0; font-size: 16px; font-weight: 600">Open exceptions</h2>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-01: Attendance grew 4.9% while the market is still below 2019</span><span style="font-size: 12px; color: #475467">The base case grows attendance 4.5% in FY2026E. At 1.0% a year from FY2027E instead of the base path the price is $130,012 lower; at 0%, $368,501 lower.</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-02: Site 1 is rented from XYZ Realty, a related party, at $380,000 against $560,000 at market</span><span style="font-size: 12px; color: #475467">Already priced: $180,000 a year comes off adjusted EBITDA. A new lease at market is assumed from closing.</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-03: Film rent payable rose from $290,000 to $410,000</span><span style="font-size: 12px; color: #475467">$120,000 deducted from the price as debt-like until the aging shows normal terms.</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-04: 11 of 18 screens run lamp projectors near end of life</span><span style="font-size: 12px; color: #475467">$990,000 to replace. Half, $495,000, is deducted; each further quarter is $247,500.</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-09: Lease consent on a sale</span><span style="font-size: 12px; color: #475467">Without landlord consent a site may not transfer. Not priced: a stop item.</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-12: FY2026 is a nine-month management flash</span><span style="font-size: 12px; color: #475467">The EV/EBITDA method, one third of the price, applies 5.0x to FY2026E.</span></div>
+</div>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+{
+ "_about": "Project Thermostat's 'why this value' answers: the Excel export's Sources sheet, the number look-up's answer and the Questions and answers table on the Adjustable dashboard (backend/tests/test_qa_screen.py checks they agree).",
+ "workbook": "MNA_Data_ProjectThermostatPriceScenarios_draft_v10_XC",
+ "sheet_url": "https://docs.google.com/spreadsheets/d/PRICE_WORKBOOK_SHEET_ID/edit#gid={gid}&range={cell}",
+ "gid": {
+  "Price & Scenarios": 1000,
+  "Valuation matrices": 1001,
+  "Write-down sensitivity": 1002,
+  "Cash flow value": 1003,
+  "FY27 FY29 Forecast base": 1004,
+  "FY27 FY29 Forecast bull": 1005,
+  "FY27 FY29 Forecast bear": 1006,
+  "FY2026 actual": 1007,
+  "Data provided by client": 1008
+ },
+ "qa": [
+  {
+   "id": "Q-01",
+   "category": "Price",
+   "question": "What is the indicative price, and how is it built?",
+   "figure": "C$3,671,443",
+   "sheet": "Price & Scenarios",
+   "cell": "B5",
+   "why": "Weighted average of the three methods (B33, B34, B36), one third each, on FY2029 figures built from the FY2026 actual. An indicative price, not a valuation opinion: the multiples are illustrative."
+  },
+  {
+   "id": "Q-02",
+   "category": "Price",
+   "question": "Why is enterprise value higher than the price?",
+   "figure": "C$5,707,668",
+   "sheet": "Price & Scenarios",
+   "cell": "B38",
+   "why": "Enterprise value is the price plus net debt (B24) and other deductions (B25). The buyer takes on the existing debt, so it is added back."
+  },
+  {
+   "id": "Q-03",
+   "category": "Price",
+   "question": "Why weight the three methods equally?",
+   "figure": "33.3% each",
+   "sheet": "Price & Scenarios",
+   "cell": "B21:B23",
+   "why": "No method has deal evidence behind it, so none is favoured. Set the weights to 0 / 0 / 100 to use EV/EBITDA alone."
+  },
+  {
+   "id": "Q-04",
+   "category": "Multiples",
+   "question": "Why 3.8x P/E, 0.24x P/S and 4.1x EV/EBITDA?",
+   "figure": "3.8x / 0.24x / 4.1x",
+   "sheet": "Price & Scenarios",
+   "cell": "B17:B19",
+   "why": "Illustrative. Set by the valuation lead on 12 Sep 2026 so each method gave about C$2,200,000 on flat FY2027 figures built from FY2025. Unchanged since. On the bear case, which holds FY2026 flat, they now give 2,416,733, 2,818,337 and 2,116,495. No Alberta deal of this size discloses a price. Change them in the dashboard."
+  },
+  {
+   "id": "Q-05",
+   "category": "Multiples",
+   "question": "Why apply the multiples to FY2029?",
+   "figure": "FY2029",
+   "sheet": "Price & Scenarios",
+   "cell": "B20",
+   "why": "The price uses the third forecast year, as the valuation lead decided on 19 Sep 2026. FY2026 closed on 30 Jun 2026 and became the actual on 4 Oct 2026, so the three forecast years are FY2027 to FY2029. Choose FY2027 or FY2028 in the dashboard to compare."
+  },
+  {
+   "id": "Q-06",
+   "category": "Revenue",
+   "question": "Where does FY2026 revenue come from?",
+   "figure": "C$11,743,070",
+   "sheet": "FY2026 actual",
+   "cell": "D37",
+   "why": "DEF 10,534,720 plus UVW 1,208,350, from the seller's FY2026 account-level statements received on 30 Sep 2026. DEF's figure includes a 1,046,656 change in work in progress (QoE Q-15). Seller-provided, unreconciled."
+  },
+  {
+   "id": "Q-07",
+   "category": "Revenue",
+   "question": "Why 4% growth a year in the base case?",
+   "figure": "4.0% / 4.0% / 4.0%",
+   "sheet": "Price & Scenarios",
+   "cell": "B11:B13",
+   "why": "The base-case rate the valuation lead set on 19 Sep 2026, with the buyer owning the business, now applied from the FY2026 actual. FY2026 revenue rose 29.6% as reported after falling 6.0% in FY2025. On 13 Sep the client suggested about 2 to 4% in year 1 and 4 to 6% in year 2. The bear case holds FY2026 flat."
+  },
+  {
+   "id": "Q-08",
+   "category": "Profit",
+   "question": "Where does FY2026 EBITDA come from?",
+   "figure": "C$1,012,859",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F15",
+   "why": "Revenue less cost of goods sold, payroll and general and administrative costs, as the seller reported them (F12 - F13 + F14). No amortization is booked in FY2026, so none is added back (QoE Q-16). FY2025 was 895,407 with all amortization added back."
+  },
+  {
+   "id": "Q-09",
+   "category": "Profit",
+   "question": "Why does the EBITDA margin rise from 8.6% to 11.0%?",
+   "figure": "11.0%",
+   "sheet": "Price & Scenarios",
+   "cell": "B16",
+   "why": "Base case: about 0.8 points a year above the FY2026 margin of 8.6% (forecast tab F7), the step set on 19 Sep 2026. It implies operating costs fall while revenue grows, and no cost plan supports that yet. History: 1.6%, 5.2%, 8.7%, 9.9% and 8.6% for FY2022 to FY2026. The bear case holds 8.6%."
+  },
+  {
+   "id": "Q-10",
+   "category": "Profit",
+   "question": "Why such a low tax rate?",
+   "figure": "4.0%",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "E19",
+   "why": "FY2025 effective rate: 24,300 of tax on 608,205 of pre-tax income (E19 / E18). DEF booked no income tax in FY2025 or FY2026; UVW booked 21,600 in FY2026. Likely losses carried forward at DEF, to be verified. A normal rate would lower net income and the P/E value."
+  },
+  {
+   "id": "Q-11",
+   "category": "Profit",
+   "question": "How are interest and amortization forecast?",
+   "figure": "131,620 and 1.9% of revenue",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F17",
+   "why": "Interest is held at FY2026 (131,620); it is not reduced as cash builds, which is conservative. No amortization is booked in FY2026, so the forecast charges it at its FY2025 ratio to revenue: 168,802 on 9,060,135, or 1.9% (row 21). Capital spending equals amortization (Price & Scenarios B26)."
+  },
+  {
+   "id": "Q-12",
+   "category": "Balance sheet",
+   "question": "What is net debt?",
+   "figure": "C$2,036,225",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F78",
+   "why": "Line of credit 720,000 plus term debt 1,512,640, less cash of 196,415, at 30 Jun 2026. Deducted from enterprise value to reach the price. A year earlier it was 1,473,348."
+  },
+  {
+   "id": "Q-13",
+   "category": "Working capital",
+   "question": "How much working capital does the business carry?",
+   "figure": "C$2,526,035",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F80",
+   "why": "Receivables 2,270,820 plus WIP 2,068,431 plus inventory 1,263,905, less payables 3,077,121, at 30 Jun 2026; receivables include advances and prepaids, and payables include accruals and sales taxes, as in FY2025. Held at FY2026 ratios, so it grows with revenue. The client's view is that the business needs less."
+  },
+  {
+   "id": "Q-14",
+   "category": "Working capital",
+   "question": "How much is in WIP and inventory, and what if it does not convert?",
+   "figure": "C$3,332,336",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F29:F30",
+   "why": "WIP 2,068,431 plus inventory 1,263,905, both more than a year earlier and still labelled as at Jun 30, 2024 on the seller's balance sheet (QoE Q-15). The client expects write-downs. The dashboard's write-down inputs take any write-down off the price, dollar for dollar, as a closing working-capital adjustment."
+  },
+  {
+   "id": "Q-15",
+   "category": "Debt",
+   "question": "What debt is repaid, and when?",
+   "figure": "None assumed",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "F41",
+   "why": "Term debt is held at its FY2026 balance of 1,512,640 and the line of credit at 720,000: the terms of the FY2026 loans are not disclosed (QoE Q-20), so no repayment is assumed and cash builds instead. Net debt still falls as cash rises. The Note 7 schedule used until v07 described FY2025's debt."
+  },
+  {
+   "id": "Q-16",
+   "category": "Cash",
+   "question": "Why does cash rise so much in the base case?",
+   "figure": "196,415 to 2,560,891",
+   "sheet": "FY27 FY29 Forecast base",
+   "cell": "I69",
+   "why": "Mostly from assumptions shared by every case: no dividends, a 4.0% tax rate, flat interest and no debt repayment. By FY2029 the base case holds more cash than debt. The cash review on Valuation & model covers the September forecast; its findings still apply."
+  },
+  {
+   "id": "Q-17",
+   "category": "Cash",
+   "question": "Why are no dividends assumed?",
+   "figure": "0",
+   "sheet": "Price & Scenarios",
+   "cell": "B27",
+   "why": "None assumed. The seller paid 140,000 in FY2025 and 185,000 in FY2023, and UVW's owners withdrew 168,541 in FY2026. Any owner draw lowers forecast cash."
+  },
+  {
+   "id": "Q-18",
+   "category": "Client",
+   "question": "What price is the dashboard comparing against?",
+   "figure": "C$4,000,000",
+   "sheet": "Price & Scenarios",
+   "cell": "B52",
+   "why": "The client's figure. 4,000,000 is the price the client named on 4 Oct 2026 as where it may go, set as the working figure by the valuation lead on 5 Oct 2026; a working figure, not a confirmed price. It replaces 'around 3 million' from the 6 Sep 2026 kickoff. It can be typed on Deal overview or in the dashboard as talks move; what is typed is kept for the browser tab and is not written to the workpaper."
+  },
+  {
+   "id": "Q-19",
+   "category": "Working capital",
+   "question": "What does a 20% write-down of work in progress and inventory do?",
+   "figure": "C$666,467",
+   "sheet": "Write-down sensitivity",
+   "cell": "B13",
+   "why": "20% of work in progress (413,686) plus 20% of inventory (252,781): the client's own working assumption, stated on 4 Oct 2026 and not yet tested against a WIP schedule by job or a stock count. Operating working capital falls from 2,526,035 to 1,859,568 (B14) and the base price from 3,671,443 to 3,004,976 (B20). The tab's tables run from 0% to 50% for each."
+  },
+  {
+   "id": "Q-20",
+   "category": "Cash flow",
+   "question": "What is the business worth on cash flow, with an exit multiple?",
+   "figure": "C$3,909,783",
+   "sheet": "Cash flow value",
+   "cell": "B32",
+   "why": "Base case. Free cash flow before interest for FY2027 to FY2029, discounted at 18% (1,524,216), plus a terminal value of 5.0x FY2029 EBITDA of 1,453,029 (7,265,146) discounted three years: an enterprise value of 5,946,009, less net debt of 2,036,225. 5.0x is the middle of the 4.0x to 6.0x range the client asked for; the 18% discount rate and the 23.0% cash tax rate are the valuation workpaper's. A cross-check: the indicative price does not use it."
+  },
+  {
+   "id": "Q-21",
+   "category": "Cash flow",
+   "question": "And with growth in perpetuity instead of an exit multiple?",
+   "figure": "C$2,915,170",
+   "sheet": "Cash flow value",
+   "cell": "B36",
+   "why": "Base case. The same free cash flow, with the FY2029 figure of 820,043 growing 3% a year for ever: a terminal value of 5,630,965, or 3.9x FY2029 EBITDA. The 5.0x exit multiple implies 6.0% growth for ever (B33), so the two methods are far apart; choosing between them is the judgement to make."
+  }
+ ],
+ "model_notes": {
+  "_about": "Written by hand: notes the Excel models print (backend/app/export_xlsx.py).",
+  "lbo": "The DCF and LBO model (MNA_Data_ProjectThermostatValuationFY2026, newest version) runs its LBO on FY2026 EBITDA adjusted for the open questions, with its own downside, base and upside scenarios. This sheet runs on the figures as the seller reported them, so the two returns differ: read them together."
+ },
+ "model": {
+  "_about": "The figures the app's Excel models start from, each with the cell it sits in when a price workbook is connected. In this demo they are invented; for a real deal tools/deal_model.py writes this block from the price workbook, and nobody types a figure into it.",
+  "workbook": "MNA_Data_ProjectThermostatPriceScenarios_draft_v10_XC",
+  "sheet": "FY27 FY29 Forecast base",
+  "scope": "DEF + UVW combined",
+  "close": "June 30, 2026",
+  "actual": ["FY2025", "FY2026"],
+  "forecast": ["FY2027", "FY2028", "FY2029"],
+  "income": {
+   "rev": {
+    "label": "Revenue",
+    "values": [9060135.0, 11743070.37],
+    "cells": "E10:F10"
+   },
+   "dc": {
+    "label": "Direct costs",
+    "values": [6630460.0, 9813803.1],
+    "cells": "E11:F11"
+   },
+   "opex": {
+    "label": "Operating expenses excl. interest and amortization",
+    "values": [1692180.0, 916408.68],
+    "cells": "E13:F13"
+   },
+   "amdc": {
+    "label": "Add back: amortization inside direct costs",
+    "values": [157912.0, 0.0],
+    "cells": "E14:F14"
+   },
+   "int": {
+    "label": "Interest and bank charges (incl. interest on long-term debt)",
+    "values": [118400.0, 131620.48],
+    "cells": "E17:F17"
+   },
+   "tax": {
+    "label": "Income taxes",
+    "values": [24300.0, 21600.0],
+    "cells": "E19:F19"
+   },
+   "amopex": {
+    "label": "Memo: amortization in operating expenses",
+    "values": [10890.0, 0.0],
+    "cells": "E21:F21"
+   },
+   "div": {
+    "label": "Memo: dividends declared",
+    "values": [140000.0, 168540.62],
+    "cells": "E23:F23"
+   }
+  },
+  "balance": {
+   "cash": {
+    "label": "Cash",
+    "values": [95382.0, 196415.0],
+    "cells": "E26:F26"
+   },
+   "rec": {
+    "label": "Receivables",
+    "values": [2356300.0, 2270820.43],
+    "cells": "E27:F27"
+   },
+   "taxrec": {
+    "label": "Income taxes receivable",
+    "values": [0.0, 0.0],
+    "cells": "E28:F28"
+   },
+   "wip": {
+    "label": "Work in progress",
+    "values": [1021775.0, 2068430.55],
+    "cells": "E29:F29"
+   },
+   "inv": {
+    "label": "Inventory",
+    "values": [842150.0, 1263905.18],
+    "cells": "E30:F30"
+   },
+   "advrel": {
+    "label": "Advances to related companies",
+    "values": [150000.0, 262480.35],
+    "cells": "E31:F31"
+   },
+   "advsh": {
+    "label": "Advances to a shareholder",
+    "values": [298450.0, 371265.9],
+    "cells": "E32:F32"
+   },
+   "ppe": {
+    "label": "Tangible capital assets, net",
+    "values": [512640.0, 1434925.64],
+    "cells": "E33:F33"
+   },
+   "od": {
+    "label": "Bank overdraft",
+    "values": [0.0, 0.0],
+    "cells": "E35:F35"
+   },
+   "loc": {
+    "label": "Bank loan (line of credit)",
+    "values": [600000.0, 720000.0],
+    "cells": "E36:F36"
+   },
+   "ap": {
+    "label": "Accounts payable",
+    "values": [2073900.0, 3077120.71],
+    "cells": "E37:F37"
+   },
+   "taxpay": {
+    "label": "Income taxes payable",
+    "values": [18960.0, 18960.37],
+    "cells": "E38:F38"
+   },
+   "duecc": {
+    "label": "Due to companies under common control",
+    "values": [150000.0, 214730.15],
+    "cells": "E39:F39"
+   },
+   "dueparent": {
+    "label": "Due to the parent company (non-current, UVW)",
+    "values": [171540.0, 183905.42],
+    "cells": "E40:F40"
+   },
+   "term": {
+    "label": "Term debt (current, renewable and long-term)",
+    "values": [968730.0, 1512640.27],
+    "cells": "E41:F41"
+   },
+   "capital": {
+    "label": "Share capital",
+    "values": [250100.0, 250100.0],
+    "cells": "E43:F43"
+   },
+   "re": {
+    "label": "Retained earnings",
+    "values": [1043467.0, 1890786.13],
+    "cells": "E44:F44"
+   }
+  },
+  "settings": {
+   "pe": {
+    "value": 3.8,
+    "kind": "x",
+    "cell": "Price & Scenarios · B17"
+   },
+   "ps": {
+    "value": 0.24,
+    "kind": "x",
+    "cell": "Price & Scenarios · B18"
+   },
+   "eve": {
+    "value": 4.1,
+    "kind": "x",
+    "cell": "Price & Scenarios · B19"
+   },
+   "year": {
+    "value": "FY2029",
+    "kind": "text",
+    "cell": "Price & Scenarios · B20"
+   },
+   "wpe": {
+    "value": 0.3333333333,
+    "kind": "pct",
+    "cell": "Price & Scenarios · B21"
+   },
+   "wps": {
+    "value": 0.3333333333,
+    "kind": "pct",
+    "cell": "Price & Scenarios · B22"
+   },
+   "wev": {
+    "value": 0.3333333333,
+    "kind": "pct",
+    "cell": "Price & Scenarios · B23"
+   },
+   "other": {
+    "value": 0.0,
+    "kind": "money",
+    "cell": "Price & Scenarios · B25"
+   },
+   "capex": {
+    "value": 1.0,
+    "kind": "pct",
+    "cell": "Price & Scenarios · B26"
+   },
+   "divpaid": {
+    "value": 0.0,
+    "kind": "money",
+    "cell": "Price & Scenarios · B27"
+   },
+   "fees": {
+    "value": 0.0,
+    "kind": "money",
+    "cell": "Price & Scenarios · B47"
+   },
+   "debt": {
+    "value": 0.0,
+    "kind": "money",
+    "cell": "Price & Scenarios · B48"
+   },
+   "client": {
+    "value": 4000000.0,
+    "kind": "money",
+    "cell": "Price & Scenarios · B52"
+   },
+   "dr": {
+    "value": 0.18,
+    "kind": "pct",
+    "cell": "Cash flow value · B5"
+   },
+   "xm": {
+    "value": 5.0,
+    "kind": "x",
+    "cell": "Cash flow value · B6"
+   },
+   "lg": {
+    "value": 0.03,
+    "kind": "pct",
+    "cell": "Cash flow value · B7"
+   },
+   "ctax": {
+    "value": 0.23,
+    "kind": "pct",
+    "cell": "Cash flow value · B8"
+   },
+   "tyear": {
+    "value": "FY2029",
+    "kind": "text",
+    "cell": "Cash flow value · B9"
+   },
+   "pfcf": {
+    "value": 3.8,
+    "kind": "x",
+    "cell": "Price & Scenarios · B17"
+   }
+  },
+  "cases": {
+   "base": {
+    "name": "Base",
+    "growth": [0.04, 0.04, 0.04],
+    "margin": [0.094, 0.102, 0.11],
+    "check": {
+     "price": 3671443.2,
+     "price_cell": "Price & Scenarios · B5",
+     "dcf_exit": 3909783.41,
+     "dcf_exit_cell": "Cash flow value · B32",
+     "dcf_perp": 2915170.3,
+     "dcf_perp_cell": "Cash flow value · B36",
+     "lines": {
+      "rev": [12212793.18, 12701304.91, 13209357.11],
+      "ebitda": [1148002.56, 1295533.1, 1453029.28],
+      "ni": [757324.89, 890223.09, 1032339.24],
+      "fcf": [656283.47, 785140.01, 923052.84],
+      "cash": [852698.47, 1637838.48, 2560891.33],
+      "netdebt": [1379941.8, 594801.79, -328251.06],
+      "assets": [8748652.77, 9766884.07, 10932351.87]
+     },
+     "tab": "FY27 FY29 Forecast base"
+    }
+   },
+   "bull": {
+    "name": "Bull",
+    "growth": [0.06, 0.08, 0.08],
+    "margin": [0.1, 0.114, 0.123],
+    "check": {
+     "price": 4606072.46,
+     "price_cell": "Price & Scenarios · C5",
+     "dcf_exit": 5055318.42,
+     "dcf_exit_cell": "Cash flow value · B61",
+     "dcf_perp": 3530274.82,
+     "dcf_perp_cell": "Cash flow value · B65",
+     "lines": {
+      "rev": [12447654.59, 13443466.96, 14518944.32],
+      "ebitda": [1244765.46, 1532555.23, 1785830.15],
+      "ni": [846020.81, 1104500.34, 1328419.05],
+      "fcf": [694458.69, 890292.54, 1097074.62],
+      "cash": [890873.69, 1781166.22, 2878240.84],
+      "netdebt": [1341766.58, 451474.05, -645600.57],
+      "assets": [8898891.11, 10264331.29, 11874565.36]
+     },
+     "tab": "FY27 FY29 Forecast bull"
+    }
+   },
+   "bear": {
+    "name": "Bear",
+    "growth": [0.0, 0.0, 0.0],
+    "margin": [0.0862515984, 0.0862515984, 0.0862515984],
+    "check": {
+     "price": 2450521.52,
+     "price_cell": "Price & Scenarios · D5",
+     "dcf_exit": 2375484.02,
+     "dcf_exit_cell": "Cash flow value · B90",
+     "dcf_perp": 1848543.62,
+     "dcf_perp_cell": "Cash flow value · B94",
+     "lines": {
+      "rev": [11743070.37, 11743070.37, 11743070.37],
+      "ebitda": [1012858.59, 1012858.59, 1012858.59],
+      "ni": [635982.3, 635982.3, 635982.3],
+      "fcf": [635982.3, 635982.3, 635982.3],
+      "cash": [832397.3, 1468379.59, 2104361.89],
+      "netdebt": [1400242.97, 764260.68, 128278.38],
+      "assets": [8504225.35, 9140207.64, 9776189.94]
+     },
+     "tab": "FY27 FY29 Forecast bear"
+    }
+   }
+  }
+ }
+}

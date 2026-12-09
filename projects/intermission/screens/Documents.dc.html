@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Documents · Project Intermission</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font: 14px/1.55 Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Intermission</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Intermission</span><span style="font-size: 12px; color: #98A2B3">Cinema acquisition · fictional coursework scenario</span></a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="../Settings.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+<a href="QA.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Q&amp;A</a>
+<a href="Sources.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Sources</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Fictional scenario for coursework. ABC Cinemas, XYZ Realty, Buyer Co. and the peers are invented. Market data is real and cited.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Client: Buyer Co. / Deals / Project Intermission</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Documents · what we hold on ABC Cinemas</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="padding: 6px 10px; border-radius: 999px; background: #E8EEFC; color: #1E40AF; font-weight: 600; font-size: 12px">Coursework · pre-G1</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Cinemas · Northern NJ, Westchester, Central NJ</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Fictional scenario</span>
+</div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>Thin evidence base.</b> Five seller files, none audited. There are no tax returns, ledgers, bank statements, lease copies or film settlement sheets yet.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Seller documents</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">5</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">Teaser, financials, rent, equipment, flash</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">01_Research_and_Notes</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Seller facts reviewed</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">0 / 15</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">All unreconciled; analyst review at G2</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Evidence register</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Documents requested</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">13</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">Drafted from the QoE items, not sent</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Request tracker</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Model checks</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">44 / 44</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">4 review findings open</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">MNA_Data_ProjectIntermission_PriceScenarios_v02</span>
+</div>
+</div>
+
+<section aria-labelledby="rcv-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="rcv-h" style="margin: 0; font-size: 16px; font-weight: 600">Received</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">File</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">From</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Pages</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Content</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Evidence status</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Used in</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">ABC_Teaser.pdf</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Sell side</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">3</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Three sites, 18 screens, programming mix, growth claims</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">company_claim</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">01, 02, 09</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">ABC_Financial_Summary_FY2022-FY2025.xlsx</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Sell side</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">6 tabs</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Income statements, attendance and pricing, Dec 2025 balance sheet, debt schedule</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">management_provided_unreconciled</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">04, 06</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">ABC_Site_Rent_Schedule.pdf</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Sell side</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">2</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Rent by site, expiry dates, note that Site 1 is leased from XYZ Realty</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">management_provided_unreconciled</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">04, 08</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">ABC_Equipment_List.pdf</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Sell side</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">2</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Projectors by auditorium with install year</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">company_claim</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">04, 06</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">ABC_FY2026_Flash.pdf</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Sell side</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">1</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Nine-month management flash</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">requires_verification</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">04, 06</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Buyer_Co_Offer_Indication (email)</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Client</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">1</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">About $2,000,000 for 100% of the equity, existing debt stays</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">01, 06</td></tr>
+</tbody>
+</table>
+</div>
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>Fictional package.</b> All seller files are invented for this scenario. In a real deal they would arrive as a blind package with names removed, and no one would try to identify the target.</span>
+</div>
+</section>
+
+<section aria-labelledby="req-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="req-h" style="margin: 0; font-size: 16px; font-weight: 600">Requested from the seller (draft, not sent)</h2><a href="Requests.dc.html" style="font-size: 13px; font-weight: 600">Open the request tracker</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">ID</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Document</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Answers</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Gate</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-01</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Admissions by title, week and site, FY2023 to FY2026 year to date</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-01</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G2</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-02</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Site 1 lease, side letters and any rent opinion</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-02</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-03</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Film rent payable aging by distributor, with payment plans</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-03</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-04</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Projector list with install dates, service records and vendor quotes</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-04</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-05</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Insurance claim file for the FY2025 proceeds</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-05</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G2</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-06</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Owner pay history and job description for a general manager</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-06</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-07</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Owner loan agreements and intent at closing</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-07</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-08</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Gift card and membership liability report with breakage history</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-08</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-09</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">All three leases with assignment and consent clauses</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-09</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-10</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Liquor license copies and transfer rules</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-10</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-11</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Pay scale by role, tip and overtime practice</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-11</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G2</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-12</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Monthly FY2026 results and bank statements</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-12</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G2</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">R-13</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Film settlement sheets and any minimum-run commitments</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Q-13</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">G3</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Status, owner and replies for each request are on the Request tracker.</p>
+</section>
+
+<section aria-labelledby="built-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="built-h" style="margin: 0; font-size: 16px; font-weight: 600">Built from the documents</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Workpaper</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Folder</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Stage</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">MNA_Data_ProjectIntermission_PriceScenarios_v02</span></th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">02_Data_and_Models</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Draft</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Current. Three cases, full statements, DCF, matrices, returns and football field · 44 / 44 checks pass · 4 review findings</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">MNA_Data_ProjectIntermission_PriceScenarios_v01</span></th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">02_Data_and_Models</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Superseded</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Replaced by v02. Its figures are carried into v02 unchanged</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">MNA_Data_ProjectIntermissionFinancials_draft_v01</span></th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">02_Data_and_Models</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Draft</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">15 seller facts · not yet reviewed</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">MNA_Data_ProjectIntermissionComparables_draft_v01</span></th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">02_Data_and_Models</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Draft</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">9 peers · 2 public circuits · 5 yardsticks</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">MNA_Research_MarketEvidence_draft_v01</span></th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">01_Research_and_Notes</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Draft</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">21 market facts · 19 sources</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">The newest version of each workpaper is the one the live app reads.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

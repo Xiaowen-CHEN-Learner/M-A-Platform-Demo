@@ -1,0 +1,214 @@
+<script>
+/* Carries what the reader sets from one screen to the next, in this browser tab only (asked for by the client, 4 Oct 2026:
+   "whatever we put in, it just auto-populates everywhere").
+
+   Two things are kept, in sessionStorage: the client's price typed on Deal overview or on the dashboard, and the dashboard's
+   inputs with their headline results ("your case"). Nothing is sent to the server, written to the Drive or logged; closing the
+   tab or signing out clears it. This block holds no figures: it reads the numbers already printed on the page.
+
+   A screen marks what depends on the client's price with attributes on its literal markup:
+     data-cpk="base|bull|bear|nd|ebitda"       a figure printed on the page that the script reads (our prices, net debt, the EBITDA the
+                                               multiple is on); data-label says what it is in the explanation (default: net debt, EBITDA)
+     data-cp="price|gap|sgap|dir|pct|ev|evx"   recalculated from the client's price; data-of names the case it is compared with
+     data-cp="eqin|moic|irr"                   buyer returns at the client's price: equity in = price + the extra funding (data-cpk="fund"),
+                                               money multiple = exit equity / equity in, IRR over the hold (data-cpk="hold"). Exit equity is the
+                                               td[data-exit="base|bull|bear"] in the same row, or data-exit / data-fund / data-hold on the element itself
+     data-cp="range"                           the sentence saying which methods' ranges the price sits below, inside or above; data-wp is the workpaper's price (for a screen with no price figure), data-ranges lists
+                                               "name|low|high;..." (written by tools/charts/update_charts.py from the table) and data-noun says price or offer
+     data-cp-src                               where the documented price came from ("named by the client on ..."); when the reader sets another price
+                                               it is replaced by one plain label, so a figure typed here is never shown as the client's or a meeting's
+     data-cp-fixed                             a figure that still uses the workpaper's client price: it gets a short note when the two differ */
+(function () {
+  var CUR = '%CUR%';   // the deal's currency, filled in by tools/build_static.py from backend/app/projects.json
+  var KEY = 'mna.carry.' + (document.body.getAttribute('data-project') || 'deal'), mem = {};
+  function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { return mem; } }
+  function save(o) { mem = o; try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private mode: keep it for this page only */ } }
+  function tell(o) { document.dispatchEvent(new CustomEvent('mna:carry', { detail: o })); }
+  function num(t) { return parseFloat(String(t).replace(/−/g, '-').replace(/[^0-9.\-]/g, '')) || 0; }
+  function grp(v) { return Math.round(Math.abs(v)).toLocaleString('en-CA'); }
+  /* A money box that shows thousand separators while you type and keeps the caret where it was. */
+  function money(el, onchange) {
+    function fix() {
+      var before = el.value.slice(0, el.selectionStart || 0).replace(/[^0-9]/g, '').length, digits = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+      el.value = digits ? parseInt(digits, 10).toLocaleString('en-CA') : '';
+      var pos = 0, seen = 0;
+      while (pos < el.value.length && seen < before) { if (/[0-9]/.test(el.value.charAt(pos))) seen++; pos++; }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* not focused */ }
+    }
+    el.addEventListener('input', function () { fix(); if (onchange) onchange(num(el.value)); });
+    return { set: function (v) { el.value = v > 0 ? grp(v) : (v === 0 ? '0' : ''); }, get: function () { return num(el.value); } };
+  }
+  window.mnaCarry = {
+    get: load,
+    set: function (patch) { var o = load(); for (var k in patch) { if (patch[k] === null) delete o[k]; else o[k] = patch[k]; } save(o); tell(o); },
+    clear: function () { mem = {}; try { sessionStorage.removeItem(KEY); } catch (e) { /* nothing kept */ } tell({}); },
+    num: num, grp: grp, money: money, cur: CUR,
+    printed: function (k) { return printed(k); },          // a figure printed on this page, as the workpaper has it
+    workpaper: function () { return workpaperPrice(); }    // the client's price printed on this page, as the workpaper has it
+  };
+
+  var orig = new Map();   // element -> the text printed in the workpaper state
+  function keep(el) { if (!orig.has(el)) orig.set(el, el.textContent); return orig.get(el); }
+  function printed(k) { var e = document.querySelector('[data-cpk="' + k + '"]'); return e ? num(keep(e)) : NaN; }
+  function label(k, dflt) { var e = document.querySelector('[data-cpk="' + k + '"]'); return (e && e.getAttribute('data-label')) || dflt; }   // what the figure is, as the page names it
+  function workpaperPrice() {
+    var e = document.querySelector('[data-cp="price"]');
+    if (e) return num(keep(e));
+    var w = document.querySelector('[data-wp]');   // a screen with no price figure of its own (QA) carries the workpaper's price on the sentence
+    return w ? parseFloat(w.getAttribute('data-wp')) : NaN;
+  }
+
+  function pctText(v) { return (v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(1) + '%'; }
+  function lst(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  /* Same sentence as range_sentence() in tools/charts/update_charts.py, for the price the reader typed. */
+  function rangeText(el, cp) {
+    var pos = { below: [], inside: [], above: [] };
+    (el.getAttribute('data-ranges') || '').split(';').forEach(function (r) {
+      var f = r.split('|'); if (f.length < 3) return;
+      var lo = parseFloat(f[1]), hi = parseFloat(f[2]);
+      pos[cp < lo ? 'below' : cp > hi ? 'above' : 'inside'].push(f[0]);
+    });
+    return 'The client’s ' + (el.getAttribute('data-noun') || 'price') + ' is ' + ['below', 'inside', 'above'].filter(function (k) { return pos[k].length; })
+      .map(function (k) { return k + ' the ' + lst(pos[k]) + (pos[k].length > 1 ? ' ranges' : ' range'); }).join(' and ');
+  }
+  /* Buyer returns: the figures the money multiple and IRR need, from the element itself or the page. */
+  function own(el, name) { var v = el.getAttribute('data-' + name); return v ? parseFloat(v) : printed(name); }
+  function exitEquity(el) {
+    var v = el.getAttribute('data-exit');
+    if (v && /^[0-9.]+$/.test(v)) return parseFloat(v);
+    var row = el.closest('tr'), c = row && row.querySelector('[data-exit="' + el.getAttribute('data-case') + '"]');
+    return c ? num(c.textContent) : NaN;
+  }
+
+  function chartLines(cp, changed) {
+    document.querySelectorAll('main svg').forEach(function (svg) {
+      var label = null, line = null, ticks = [];
+      svg.querySelectorAll('text').forEach(function (t) {
+        var s = keep(t);
+        if (/^Client's price · /.test(s)) label = t;
+        else if (t.getAttribute('text-anchor') === 'middle' && /^(0|[\d,]+k)$/.test(s)) ticks.push({ v: s === '0' ? 0 : num(s) * 1000, x: parseFloat(t.getAttribute('x')) });
+      });
+      if (!label || ticks.length < 2) return;
+      svg.querySelectorAll('path').forEach(function (p) { if (/stroke-dasharray/.test(p.getAttribute('style') || '') && /#9A3412/i.test(p.getAttribute('style') || '')) line = p; });
+      if (!line) return;
+      if (!line.hasAttribute('data-d0')) { line.setAttribute('data-d0', line.getAttribute('d')); label.setAttribute('data-x0', label.getAttribute('x')); }
+      var desc = svg.querySelector('desc');
+      if (desc) keep(desc);
+      if (!changed) {
+        line.setAttribute('d', line.getAttribute('data-d0')); label.setAttribute('x', label.getAttribute('data-x0')); label.removeAttribute('text-anchor');
+        label.textContent = orig.get(label); if (desc) desc.textContent = orig.get(desc);
+        return;
+      }
+      ticks.sort(function (a, b) { return a.v - b.v; });
+      var lo = ticks[0], hi = ticks[ticks.length - 1], over = cp > hi.v;
+      var x = lo.x + (Math.min(cp, hi.v) - lo.v) / (hi.v - lo.v) * (hi.x - lo.x);
+      line.setAttribute('d', line.getAttribute('data-d0').replace(/^M[\d.]+/, 'M' + Math.round(x)));
+      var right = x > hi.x - 190;   // near the right edge: put the label on the left of the line
+      label.setAttribute('x', String(Math.round(right ? x - 6 : x + 6)));
+      if (right) label.setAttribute('text-anchor', 'end'); else label.removeAttribute('text-anchor');
+      label.textContent = "Client's price · " + grp(cp) + (over ? ' (beyond this axis)' : '');
+      if (desc) desc.textContent = orig.get(desc) + ' In this browser tab the client’s price is set to ' + grp(cp) + '.';
+    });
+  }
+
+  function banner(cp, wp, changed) {
+    var main = document.querySelector('main'), bar = document.getElementById('carry-bar');
+    if (!changed) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'carry-bar';
+      bar.setAttribute('role', 'status');
+      bar.setAttribute('data-no-source', '');
+      bar.style.cssText = 'display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; background: #E0F2FE; border: 1px solid #BAE0F7; color: #075985; font-size: 13px';
+      bar.innerHTML = '<span data-t style="flex: 1 1 320px; line-height: 1.5"></span><button type="button" data-carry-reset style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #075985; background: #FFFFFF; color: #075985; font: inherit; font-weight: 600; cursor: pointer">Back to the workpaper price</button>';
+      bar.querySelector('button').addEventListener('click', function () { window.mnaCarry.set({ client: null }); });
+      var head = main.querySelector('header');
+      if (head && head.parentNode) head.parentNode.insertBefore(bar, head.nextSibling); else main.insertBefore(bar, main.firstChild);
+    }
+    bar.querySelector('[data-t]').textContent = 'Client’s price set to ' + CUR + grp(cp) + ' for this browser tab (the workpaper holds ' + CUR + grp(wp) +
+      '). Every comparison with the client’s price on this screen is recalculated. Nothing is saved to the workpaper.';
+  }
+
+  function apply() {
+    var els = document.querySelectorAll('[data-cp]');
+    if (!els.length) return;
+    var wp = workpaperPrice(), st = load();
+    var cp = (typeof st.client === 'number' && st.client > 0) ? st.client : wp;
+    var changed = isFinite(wp) && Math.abs(cp - wp) > 0.5;
+    els.forEach(function (el) {
+      var o = keep(el), t = o, kind = el.getAttribute('data-cp');
+      if (changed) {
+        var ours = printed(el.getAttribute('data-of') || 'base'), pre = o.trim().indexOf(CUR) === 0 ? CUR : '', d = ours - cp, how = '';
+        if (kind === 'price') { t = pre + grp(cp); how = 'The client’s price as set in this browser tab. The workpaper holds ' + grp(wp) + '.'; }
+        else if (kind === 'gap') { t = pre + grp(d); how = 'Our price ' + grp(ours) + ' less the client’s price ' + grp(cp) + '.'; }
+        else if (kind === 'sgap') { t = d < -0.5 ? '(' + grp(d) + ')' : grp(d); how = 'Our price ' + grp(ours) + ' less the client’s price ' + grp(cp) + '.'; }
+        else if (kind === 'dir') t = d >= 0 ? 'above' : 'below';
+        else if (kind === 'pct') { t = (d >= 0 ? '+' : '−') + (Math.abs(d) / cp * 100).toFixed(1) + '%'; how = '(' + grp(ours) + ' − ' + grp(cp) + ') ÷ ' + grp(cp) + '.'; }
+        else if (kind === 'ev') { t = pre + grp(cp + printed('nd')); how = 'The client’s price ' + grp(cp) + ' plus ' + label('nd', 'net debt') + ' of ' + grp(printed('nd')) + '.'; }
+        else if (kind === 'evx') { t = ((cp + printed('nd')) / printed('ebitda')).toFixed(1) + 'x'; how = '(' + grp(cp) + ' + ' + label('nd', 'net debt') + ' ' + grp(printed('nd')) + ') ÷ ' + label('ebitda', 'EBITDA') + ' ' + grp(printed('ebitda')) + '.'; }
+        else if (kind === 'eqin') { t = pre + grp(cp + own(el, 'fund')); how = 'The client’s price ' + grp(cp) + ' plus ' + grp(own(el, 'fund')) + ' of funding.'; }
+        else if (kind === 'moic' || kind === 'irr') {
+          var inn = cp + own(el, 'fund'), out = exitEquity(el), x = out / inn, yrs = own(el, 'hold');
+          if (!isFinite(x) || !isFinite(yrs)) t = o;
+          else if (kind === 'moic') { t = x.toFixed(2) + 'x'; how = 'Equity at exit ' + grp(out) + ' ÷ equity in ' + grp(inn) + ' (the client’s price ' + grp(cp) + ' plus ' + grp(own(el, 'fund')) + ' of funding).'; }
+          else { t = x > 0 ? pctText(Math.pow(x, 1 / yrs) - 1) : 'n/a'; how = 'The money multiple ' + x.toFixed(2) + 'x over ' + yrs + ' years: ' + x.toFixed(2) + ' to the power of 1/' + yrs + ', less 1.'; }
+        }
+        else if (kind === 'range') { t = rangeText(el, cp); how = 'Where the client’s ' + (el.getAttribute('data-noun') || 'price') + ' of ' + grp(cp) + ' sits against each range in the table above.'; }
+        if (how) el.setAttribute('data-how', how); else el.removeAttribute('data-how');
+      } else el.removeAttribute('data-how');
+      if (el.textContent !== t) el.textContent = t;
+    });
+    document.querySelectorAll('[data-cp-src]').forEach(function (el) {
+      var o = keep(el), t = changed ? 'Set in this browser tab; the workpaper holds ' + CUR + grp(wp) + '.' : o;
+      if (el.textContent !== t) el.textContent = t;
+    });
+    document.querySelectorAll('[data-cp-fixed]').forEach(function (el) {
+      var note = el.querySelector('[data-cp-note]');
+      if (changed && !note) {
+        note = document.createElement('span');
+        note.setAttribute('data-cp-note', '');
+        note.style.cssText = 'color: #075985; font-weight: 600';
+        note.textContent = ' · still at the workpaper’s ' + CUR + grp(wp);
+        el.appendChild(note);
+      } else if (!changed && note) note.remove();
+    });
+    chartLines(cp, changed);
+    banner(cp, wp, changed);
+  }
+  document.addEventListener('mna:carry', apply);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="/auth/logout"]')) { try { sessionStorage.removeItem(KEY); } catch (err) { /* nothing kept */ } } });
+  /* View-only users (role "User"): the inputs on Deal overview and the dashboards, the presets and the Excel download are switched off.
+     /api/me says whether the signed-in person may model; the server refuses the export for a view-only user too (main.py), so this only
+     saves them from a button that would be refused. When /api/me can't be reached nothing is locked. */
+  var LOCK = '[data-cpin], [data-cpslide], [data-cpreset], [data-in], [data-preset], [data-export], [data-mineclear]';
+  function lockInputs() {
+    document.querySelectorAll(LOCK).forEach(function (el) {
+      if (el.disabled) return;
+      el.disabled = true;
+      el.setAttribute('data-locked', '');
+      el.title = 'View only: your role can look but not change inputs. Ask an administrator for the super user role.';
+    });
+    var panel = document.querySelector('[data-in], [data-cpin]');
+    if (panel && !document.getElementById('view-only-note')) {
+      var main = document.querySelector('main'), note = document.createElement('div');
+      note.id = 'view-only-note';
+      note.setAttribute('role', 'status');
+      note.setAttribute('data-no-source', '');
+      note.style.cssText = 'padding: 10px 14px; border-radius: 8px; background: #F2F4F7; border: 1px solid #D0D5DD; color: #344054; font-size: 13px; font-weight: 600';
+      note.textContent = 'View only. Your role can look at every figure but not change the inputs or download your own case. Ask an administrator if you need to do modeling.';
+      var head = main && main.querySelector('header');
+      if (head && head.parentNode) head.parentNode.insertBefore(note, head.nextSibling); else if (main) main.insertBefore(note, main.firstChild);
+    }
+  }
+  function watchViewOnly() {
+    lockInputs();
+    new MutationObserver(lockInputs).observe(document.body, { childList: true, subtree: true });   // panels draw some inputs after the page loads
+  }
+  fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+    if (!me || me.canModel !== false) return;
+    window.mnaViewOnly = true;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchViewOnly); else watchViewOnly();
+  }).catch(function () { /* offline or signed out: leave everything as it is */ });
+})();
+</script>

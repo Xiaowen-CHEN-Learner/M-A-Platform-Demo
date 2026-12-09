@@ -1,0 +1,61 @@
+name: deploy
+# Builds the site + backend and deploys it to Cloud Run. Demo copy: it runs only when you start it (Actions > deploy > Run workflow)
+# and only once the repository Variables below are set. Uses keyless Workload Identity Federation; Variables (not secrets) hold the
+# Google Cloud identifiers. Fill in your own values in `env`; nothing here is a secret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: deploy
+env:
+  SERVICE: mna-platform
+  ROOT_FOLDER_ID: ""                                        # your shared-drive project folder
+  UPLOAD_FOLDER_ID: ""                                      # the one folder the app may upload into
+  AUDIT_BUCKET: mna-audit                                  # the locked audit log (infra/setup_audit_log.sh)
+  AUDIT_REGION: northamerica-northeast1                    # where the audit log is kept
+  AUDIT_GROUP: ""                                           # Google sign-ins: members of this group may open the audit log
+  AUDIT_ROLE: Auditor                                      # Microsoft sign-ins: the app role (infra/setup_ms_auditor_role.sh)
+  ACCESS_GROUP_DOMAIN: ""                                   # roles: mna-administrator/superuser/user@ this domain. Empty = roles off
+  # Microsoft sign-in stays OFF while MS_ALLOWED_TENANTS is empty. Both lists are read by backend/app/msauth.py.
+  MS_CLIENT_ID: ""                                          # public identifier, not a secret
+  MS_ALLOWED_TENANTS: ""
+  MS_HOME_TENANT: ""
+  MS_ALLOWED_EMAILS: ""
+  ALLOWED_EMAILS: ""                                        # who may sign in with Google, comma-separated
+jobs:
+  deploy:
+    if: ${{ vars.GCP_PROJECT_ID != '' && vars.OAUTH_CLIENT_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rule checks
+        run: python3 tools/check.py
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push image
+        run: |
+          IMAGE="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/mna-platform/app:${GITHUB_SHA::12}"
+          gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy to Cloud Run
+        run: |
+          PROJECT_NUMBER="$(echo '${{ vars.GCP_WIF_PROVIDER }}' | cut -d/ -f2)"
+          PUBLIC_URL="https://${SERVICE}-${PROJECT_NUMBER}.${{ vars.GCP_REGION }}.run.app"
+          # Microsoft sign-in is wired in only when a tenant is listed, so a deploy never depends on a secret that does not exist yet.
+          MS_ENV=""; MS_SECRET=""
+          if [ -n "$MS_ALLOWED_TENANTS" ]; then
+            MS_ENV=";MS_CLIENT_ID=${MS_CLIENT_ID};MS_ALLOWED_TENANTS=${MS_ALLOWED_TENANTS};MS_ALLOWED_EMAILS=${MS_ALLOWED_EMAILS};MS_HOME_TENANT=${MS_HOME_TENANT};APP_DRIVE_SA=${{ vars.GCP_RUNTIME_SA }}"
+            MS_SECRET=",MICROSOFT_CLIENT_SECRET=Diligence-Workspace-Microsoft:latest"
+          fi
+          gcloud run deploy "$SERVICE" --project "${{ vars.GCP_PROJECT_ID }}" --region "${{ vars.GCP_REGION }}" \
+            --image "$IMAGE" --service-account "${{ vars.GCP_RUNTIME_SA }}" \
+            --no-invoker-iam-check --min-instances 0 --max-instances 2 --memory 512Mi \
+            --set-env-vars "^;^OAUTH_CLIENT_ID=${{ vars.OAUTH_CLIENT_ID }};ROOT_FOLDER_ID=${ROOT_FOLDER_ID};UPLOAD_FOLDER_ID=${UPLOAD_FOLDER_ID};ALLOWED_EMAILS=${ALLOWED_EMAILS};PUBLIC_URL=${PUBLIC_URL};APP_REGION=${{ vars.GCP_REGION }};AUDIT_LOG_VIEW=projects/${{ vars.GCP_PROJECT_ID }}/locations/${AUDIT_REGION}/buckets/${AUDIT_BUCKET}/views/_AllLogs;AUDIT_GROUP=${AUDIT_GROUP};AUDIT_ROLE=${AUDIT_ROLE};ACCESS_GROUP_DOMAIN=${ACCESS_GROUP_DOMAIN};AUDIT_READER_SA=mna-audit-reader@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com${MS_ENV}" \
+            --set-secrets "OAUTH_CLIENT_SECRET=oauth-client-secret:latest,SESSION_KEY=session-key:latest${MS_SECRET}"
+          echo "Deployed: $PUBLIC_URL" >> "$GITHUB_STEP_SUMMARY"

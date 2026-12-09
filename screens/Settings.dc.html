@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings &amp; access — Diligence Workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Workspace" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Projects</a>
+<a href="Repository.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Deal repository</a>
+<a href="Templates.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Templates &amp; checklists</a>
+<a href="Settings.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Diligence Workspace</span><h1 style="margin: 0; font-size: 26px; font-weight: 700">Settings &amp; access</h1><span style="font-size: 12px; color: #475467; font-family: 'IBM Plex Mono', monospace">Project settings first, then workspace settings for every project · decisions still open are marked</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #D0D5DD; font: inherit; font-weight: 600; color: #475467">Invite member</button></div></header>
+
+<section id="project-settings" aria-labelledby="ps-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="ps-h" style="margin: 0; font-size: 16px; font-weight: 600">Project settings</h2>
+<p style="margin: 0; line-height: 1.5">Each project sets where its data sits. AI features run on a project only when it is <b>AI compliant</b>. In the deployed app you pick the project and change these settings with dropdowns; the result is worked out as you go.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Setting</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Project Thermostat</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Project Intermission</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Currency (no conversion)</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Canadian dollars (CAD), shown as C$</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">US dollars (USD), shown as $</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Storage service</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google Workspace shared drive</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google Workspace shared drive</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Storage country</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not declared</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not declared</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Buyer's users</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Canada: outside Quebec</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Canada: outside Quebec</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Personal information</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Assumed to be held</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">None, attested by the deal lead on 2026-10-08</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Privacy impact assessment</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not acknowledged</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not acknowledged</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Data tier</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">T2 confidential · Redacted, no identifiable individuals</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not declared</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">AI compliant</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Worked out in the deployed app</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Worked out in the deployed app</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Data settings are declared in <span style="font-family: 'IBM Plex Mono', monospace">backend/app/compliance.json</span>. A project's currency is declared once, in <span style="font-family: 'IBM Plex Mono', monospace">backend/app/projects.json</span>: every figure for that project is in it and nothing is converted, so a Canadian buyer sees Canadian dollars throughout. Revenue is only compared between projects in the same currency. Until gate P1 closes a change goes in by pull request (Propose this change, in the deployed app), so the change history shows who changed what and when. Project Thermostat data tier: the deal's data-handling policy.</p>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Workspace settings</h2>
+<span style="font-size: 13px; color: #475467">These apply to every project.</span>
+</div>
+
+<section aria-labelledby="team-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="team-h" style="margin: 0; font-size: 16px; font-weight: 600">Team</h3>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Name</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Signs in with</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Role</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Xavier Chen</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Administrator · contributing partner</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Jared Mount</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Administrator · contributing partner</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Michael Kiernan</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Administrator · contributing partner</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Ben Beauchamp</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Administrator · contributing partner</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">An Pham</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Administrator · contributing partner</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">All five share ownership and credit equally, on every project.</p>
+</section>
+
+<section aria-labelledby="roles-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="roles-h" style="margin: 0; font-size: 16px; font-weight: 600">Access roles (every project)</h3>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Role</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Sees</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Set in</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Administrator</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Everything: every screen and file on every project (including files tied to no project), the team's own screens and these settings</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google group mna-administrator@ · Microsoft app role Administrator</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Super user</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Every project screen, and can do the modeling: move the dashboard inputs and the client's price, and download their own case. The client's existing users hold this role</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google group mna-superuser@ · Microsoft app role SuperUser</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">User</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Every project screen, view only: nothing moves and nothing downloads from the inputs. An adviser is set up as a User</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Google group mna-user@ · Microsoft app role User</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Auditor</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">The audit log, on this page</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Auditor Google group · Microsoft app role Auditor</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Who holds a role is managed in the groups and in Microsoft Entra, never in the app, and applies to every project. The old names (co-owner, team, client, adviser) still work until people are moved over. The app stays read-only until gate P1 closes.</p>
+</section>
+
+<section aria-labelledby="s2-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="s2-h" style="margin: 0; font-size: 16px; font-weight: 600">Approval roles (working set)</h3>
+<p style="margin: 0; line-height: 1.5; color: #7A2E0E"><b>Not decided yet.</b> Approver roles and segregation of duties are open decision D-8. These roles apply to every project.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Role</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Can do</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Assigned</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Deal lead</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Opens projects, drafts seller requests, submits items for approval</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[NAME]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Analyst reviewer</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Reviews and approves extracted facts (G2)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[NAME]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Client sponsor</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Approves seller requests and material adjustments for Building Controls Company</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[NAME]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Counsel</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Privacy, residency and legal sign-off (G1, G3)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[NAME]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Red team</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Challenges the memo before release (G4)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[NAME]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">AI agents</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Extract, check and draft; never approve</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Document intelligence, research, finance engine</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s1-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="s1-h" style="margin: 0; font-size: 16px; font-weight: 600">Prototype access (this canvas)</h3>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Member</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Access</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Michael Kiernan</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owner</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Ben Beauchamp</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Editor</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">An Pham</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Editor</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Jared Mount</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Editor</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Xavier Chen</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Editor</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Ready</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Managed from the canvas Share menu.</p>
+</section>
+
+<section aria-labelledby="ai-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="ai-h" style="margin: 0; font-size: 16px; font-weight: 600">AI compliance rule (every project)</h3>
+<p style="margin: 0; line-height: 1.5">AI features, such as Ask the evidence and the repository summary, run on a project only when that project is AI compliant. Otherwise the app says: <i>AI compliance is required for Ask the evidence.</i> Every project is treated as holding real data and personal information unless its settings say otherwise. Synthetic and fictional projects get no exemption.</p>
+<h4 style="margin: 0; font-size: 14px; font-weight: 600">The rule</h4>
+<ul style="margin: 0; padding-left: 20px; line-height: 1.6">
+<li>Every place the data touches is in Quebec: <b>compliant</b>.</li>
+<li>Any place is outside Quebec and the deal holds personal information: compliant only with the privacy impact assessment acknowledged.</li>
+<li>A place is missing, or in a country the app has no rule for: <b>not compliant</b>.</li>
+<li>A deal whose lead attests, by name and date, that it holds no personal information needs no assessment and no storage or user countries. The AI model must still be configured.</li>
+</ul>
+<h4 style="margin: 0; font-size: 14px; font-weight: 600">What the app works out itself</h4>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Setting</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Where it comes from</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">AI model country</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">The configured provider, region and model (the same for every project. Vertex Montréal is Quebec; the Bedrock Canada profile is Canada outside Quebec for this purpose; Anthropic API is the United States)</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">App hosting country</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">The Cloud Run region the app is deployed to (APP_REGION)</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Countries in the dropdowns: Canada (Quebec, outside Quebec) and the United States are covered by the rule. Any other country needs counsel before AI is turned on for a project that holds personal information. This is the team's reading of Quebec's private-sector privacy law. Counsel confirms it.</p>
+<h4 style="margin: 0; font-size: 14px; font-weight: 600">Protection of data held here</h4>
+<p style="margin: 0; line-height: 1.5">Data in this app is protected by the published terms of the service providers each deal selects. Those terms are the providers', not the app's, and the links go to their current versions. Where the law needs a written agreement, ask counsel to confirm that a provider's standard terms are enough.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Service</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Used for</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Current terms</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Microsoft 365 / Azure</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Storage (SharePoint, OneDrive) and Microsoft sign-in</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><a href="https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA" target="_blank" rel="noopener">Products and Services Data Protection Addendum</a></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Google Workspace / Google Cloud</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Storage (shared drive), app hosting (Cloud Run), Vertex AI</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener">Cloud Data Processing Addendum (Customers)</a></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Anthropic API</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AI model, when the provider is Anthropic</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Commercial Terms of Service</a> · <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">Data Processing Addendum</a></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Amazon Bedrock / AWS</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AI model, when the provider is Bedrock</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><a href="https://aws.amazon.com/service-terms/" target="_blank" rel="noopener">AWS Service Terms (include the AWS Data Processing Addendum)</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html" target="_blank" rel="noopener">Amazon Bedrock data protection</a></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Links checked 8 Oct 2026.</p>
+</section>
+
+<section aria-labelledby="s3-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="s3-h" style="margin: 0; font-size: 16px; font-weight: 600">Data handling (every project)</h3>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Setting</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Current position</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Data tiers</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">T1 public · T2 confidential · T3 restricted. Each project's tier is under Project settings</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Hosting region</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">A Canadian cloud region if personal information is stored</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985; white-space: nowrap">Review</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Model route</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Foundry US Data Zone if the NDA allows; otherwise Bedrock Canada or Vertex Montréal</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985; white-space: nowrap">Review</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Model data retention</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Anthropic API: 30 days by default; zero retention by arrangement</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985; white-space: nowrap">Review</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Client file-storage country and hand-over date</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Unknown (D-3b)</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Open</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Re-identification keys</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Never stored on the shared drive</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Source: MNA_Platform_HostingOptions_review_v03_MK and MNA_Platform_DataResidencySpec_draft_v01_MK.</p>
+</section>
+
+<section aria-labelledby="s4-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="s4-h" style="margin: 0; font-size: 16px; font-weight: 600">Integrations (planned)</h3>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">System</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Use</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Microsoft Entra ID</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Sign-in and roles</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #475467; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">SharePoint / OneDrive</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Document intake</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #475467; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Office exports</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Word, Excel and PowerPoint deliverables</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #475467; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Google Drive (current)</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Team workspace during the pilot</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">No production code until P1 closes.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

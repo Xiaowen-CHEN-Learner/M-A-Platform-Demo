@@ -1,0 +1,1607 @@
+{
+ "_about": "Written by projects/intermission/build/make.py; do not edit by hand. Write backend/app/deals/intermission.json: what the app needs to know about Project Intermission beyond its screens.",
+ "workbook": "MNA_Data_ProjectIntermission_PriceScenarios_v02",
+ "sheet_url": "",
+ "gid": {},
+ "qa": [
+  {
+   "id": "Q-01",
+   "category": "Price",
+   "question": "What is the indicative price?",
+   "figure": "$3,056,318",
+   "sheet": "Valuation",
+   "cell": "C10",
+   "why": "The base equity value is $3,056,318, the bear case $2,418,459 and the bull case $3,956,123. An illustration for coursework, not an opinion of value."
+  },
+  {
+   "id": "Q-02",
+   "category": "Client",
+   "question": "How does the client's offer compare?",
+   "figure": "$1,056,318",
+   "sheet": "Valuation",
+   "cell": "C13",
+   "why": "$2,000,000 is $1,056,318 below the base case and $418,459 below the bear case. It sits inside the DCF, EV/EBITDA, per-screen and adviser ranges."
+  },
+  {
+   "id": "Q-03",
+   "category": "Price",
+   "question": "How is enterprise value built?",
+   "figure": "$5,761,318",
+   "sheet": "Valuation",
+   "cell": "C6",
+   "why": "One third each of the DCF ($5,692,781), 5.0x FY2026E adjusted EBITDA ($5,651,172) and $330,000 a screen ($5,940,000)."
+  },
+  {
+   "id": "Q-04",
+   "category": "Price",
+   "question": "What comes off to reach equity value?",
+   "figure": "$2,705,000",
+   "sheet": "Valuation",
+   "cell": "C7",
+   "why": "Net debt of $2,090,000, half of the $990,000 projector catch-up and the $120,000 rise in film rent payable: $2,705,000 in all."
+  },
+  {
+   "id": "Q-05",
+   "category": "Sensitivity",
+   "question": "What moves the price most?",
+   "figure": "$990,000 swing",
+   "sheet": "",
+   "cell": "Sensitivities",
+   "why": "Taken one at a time from the base: projector catch-up deducted 100% to 0% swings $990,000; price per screen $250K to $400K, $900,000; EV/EBITDA 4.0x to 6.0x, $753,490; attendance growth 0% to 3%, $730,554; discount rate 16% to 12%, $628,865; film rent 55% to 51%, $467,804; wage inflation 4.5% to 2.5%, $376,618."
+  },
+  {
+   "id": "Q-06",
+   "category": "Multiples",
+   "question": "Why not use Public Circuit A's 10.5x?",
+   "figure": "3x to 6x",
+   "sheet": "",
+   "cell": "Comparables screen",
+   "why": "It is a listed national chain with scale, a liquid share price and bank access that a three-site independent lacks. The published range for small theaters is 3x to 6x (S5, S18)."
+  },
+  {
+   "id": "Q-07",
+   "category": "Profit",
+   "question": "Why is related-party rent adjusted?",
+   "figure": "$180,000 a year",
+   "sheet": "History",
+   "cell": "E16",
+   "why": "XYZ Realty charges $380,000 at Site 1 against $560,000 at market. Paying for earnings that rest on a discount from the seller's own affiliate would overpay by $180,000 a year of EBITDA, about $900,000 at 5.0x."
+  },
+  {
+   "id": "Q-08",
+   "category": "Working capital",
+   "question": "Why are film payables a price issue?",
+   "figure": "$120,000",
+   "sheet": "Valuation",
+   "cell": "C9",
+   "why": "Payables to distributors rose $120,000 in a year. If ABC is paying slowly, cash looks better than it is and the buyer must catch up. The full rise is deducted until an aging shows normal terms."
+  },
+  {
+   "id": "Q-09",
+   "category": "Forecast",
+   "question": "Where do buyer savings go?",
+   "figure": "Bull case only",
+   "sheet": "",
+   "cell": "Forecast Bull",
+   "why": "Only into the bull case. The standalone price leaves them out so the seller is not paid for value the buyer creates."
+  },
+  {
+   "id": "Q-10",
+   "category": "Profit",
+   "question": "How reliable is FY2026?",
+   "figure": "$1,130,234",
+   "sheet": "Forecast Base",
+   "cell": "B13",
+   "why": "It is a nine-month management flash with no closed books (Q-12). The EV/EBITDA method applies to FY2026E, so a third of the price depends on it; on FY2025 the same 5.0x gives $1,072,072 less enterprise value."
+  },
+  {
+   "id": "Q-11",
+   "category": "Returns",
+   "question": "What would the buyer earn?",
+   "figure": "22.1%",
+   "sheet": "Returns",
+   "cell": "B5",
+   "why": "Bought at the offer and sold at 5.0x FY2029E EBITDA after four years: 2.22x the money, 22.1% a year in the base case, after paying for all 11 projectors."
+  },
+  {
+   "id": "Q-12",
+   "category": "Scenario",
+   "question": "What is real and what is invented?",
+   "figure": "Fictional scenario",
+   "sheet": "",
+   "cell": "Sources screen",
+   "why": "Invented: the target, its figures, XYZ Realty, Buyer Co., the peers and all people. Real: box office, attendance, wage rates, rents, equipment costs, rules of thumb and the Public Circuit A and B figures, each cited on Sources."
+  }
+ ],
+ "dashboard": {
+  "currency": "$",
+  "workbook": "MNA_Data_ProjectIntermission_PriceScenarios_v02",
+  "years": [
+   "FY2026E",
+   "FY2027E",
+   "FY2028E",
+   "FY2029E"
+  ],
+  "cases": {
+   "bear": {
+    "name": "Bear",
+    "lines": {
+     "Total revenue": [
+      9995284,
+      10102246,
+      10308885,
+      10569956
+     ],
+     "Adjusted EBITDA": [
+      1130234,
+      1011374,
+      975421,
+      961631
+     ],
+     "Net income": [
+      301698,
+      230775,
+      220049,
+      225168
+     ],
+     "Unlevered free cash flow": [
+      608724,
+      522217,
+      492864,
+      477908
+     ],
+     "Debt at year end": [
+      2115000,
+      1710000,
+      1305000,
+      940000
+     ]
+    },
+    "statements": {
+     "tab": "Statements Bear",
+     "income": [
+      {
+       "label": "Total revenue",
+       "values": [
+        9995284,
+        10102246,
+        10308885,
+        10569956
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B3"
+      },
+      {
+       "label": "Film rental",
+       "values": [
+        -2932719,
+        -2989398,
+        -3049186,
+        -3125720
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B4"
+      },
+      {
+       "label": "Concession cost",
+       "values": [
+        -803172,
+        -821182,
+        -837605,
+        -858629
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B5"
+      },
+      {
+       "label": "Gross profit",
+       "values": [
+        6259392,
+        6291667,
+        6422094,
+        6585607
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B6"
+      },
+      {
+       "label": "Operating expenses (normalized)",
+       "values": [
+        -5129158,
+        -5280293,
+        -5446673,
+        -5623976
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bear › B7"
+      },
+      {
+       "label": "Adjusted EBITDA",
+       "values": [
+        1130234,
+        1011374,
+        975421,
+        961631
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bear › B8"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        -494400,
+        -509232,
+        -524509,
+        -540244
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B9"
+      },
+      {
+       "label": "Operating income (EBIT)",
+       "values": [
+        635834,
+        502142,
+        450912,
+        421387
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bear › B10"
+      },
+      {
+       "label": "Interest",
+       "values": [
+        -222550,
+        -186012,
+        -149475,
+        -112938
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B11"
+      },
+      {
+       "label": "Income before tax",
+       "values": [
+        413284,
+        316130,
+        301437,
+        308449
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bear › B12"
+      },
+      {
+       "label": "Tax at 27%",
+       "values": [
+        -111587,
+        -85355,
+        -81388,
+        -83281
+       ],
+       "moves": "tax",
+       "cell": "Statements Bear › B13"
+      },
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        230775,
+        220049,
+        225168
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B14"
+      }
+     ],
+     "cashflow": [
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        230775,
+        220049,
+        225168
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B18"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        494400,
+        509232,
+        524509,
+        540244
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B19"
+      },
+      {
+       "label": "Change in working capital",
+       "values": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B20"
+      },
+      {
+       "label": "Cash from operations",
+       "values": [
+        796098,
+        740007,
+        744558,
+        765412
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B21"
+      },
+      {
+       "label": "Capex",
+       "values": [
+        -349835,
+        -353579,
+        -360811,
+        -369948
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B22"
+      },
+      {
+       "label": "Debt repaid",
+       "values": [
+        -405000,
+        -405000,
+        -405000,
+        -365000
+       ],
+       "moves": "",
+       "cell": "Statements Bear › B23"
+      },
+      {
+       "label": "Net change in cash",
+       "values": [
+        41263,
+        -18572,
+        -21253,
+        30464
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B24"
+      },
+      {
+       "label": "Opening cash",
+       "values": [
+        430000,
+        471263,
+        452691,
+        431438
+       ],
+       "moves": "stock_open",
+       "cell": "Statements Bear › B25"
+      },
+      {
+       "label": "Closing cash",
+       "values": [
+        471263,
+        452691,
+        431438,
+        461902
+       ],
+       "moves": "stock",
+       "cell": "Statements Bear › B26"
+      },
+      {
+       "label": "Free cash flow to equity",
+       "values": [
+        446263,
+        386428,
+        383747,
+        395464
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B27"
+      },
+      {
+       "label": "Unlevered free cash flow",
+       "values": [
+        608724,
+        522217,
+        492864,
+        477908
+       ],
+       "moves": "net",
+       "cell": "Statements Bear › B28"
+      }
+     ],
+     "balance": {
+      "first": "FY2025",
+      "lines": [
+       {
+        "label": "Cash",
+        "values": [
+         430000,
+         471263,
+         452691,
+         431438,
+         461902
+        ],
+        "moves": "stock",
+        "cell": "Statements Bear › B32"
+       },
+       {
+        "label": "Receivables",
+        "values": [
+         95000,
+         95000,
+         95000,
+         95000,
+         95000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B33"
+       },
+       {
+        "label": "Inventory",
+        "values": [
+         120000,
+         120000,
+         120000,
+         120000,
+         120000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B34"
+       },
+       {
+        "label": "Prepaid expenses",
+        "values": [
+         140000,
+         140000,
+         140000,
+         140000,
+         140000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B35"
+       },
+       {
+        "label": "Property and equipment, net",
+        "values": [
+         2900000,
+         2755435,
+         2599782,
+         2436084,
+         2265788
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B36"
+       },
+       {
+        "label": "Total assets",
+        "values": [
+         3685000,
+         3581698,
+         3407473,
+         3222522,
+         3082690
+        ],
+        "moves": "stock",
+        "cell": "Statements Bear › B37"
+       },
+       {
+        "label": "Film rent and trade payables",
+        "values": [
+         410000,
+         410000,
+         410000,
+         410000,
+         410000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B38"
+       },
+       {
+        "label": "Accrued expenses",
+        "values": [
+         260000,
+         260000,
+         260000,
+         260000,
+         260000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B39"
+       },
+       {
+        "label": "Gift cards and memberships",
+        "values": [
+         335000,
+         335000,
+         335000,
+         335000,
+         335000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B40"
+       },
+       {
+        "label": "Debt",
+        "values": [
+         2520000,
+         2115000,
+         1710000,
+         1305000,
+         940000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B41"
+       },
+       {
+        "label": "Total liabilities",
+        "values": [
+         3525000,
+         3120000,
+         2715000,
+         2310000,
+         1945000
+        ],
+        "moves": "",
+        "cell": "Statements Bear › B42"
+       },
+       {
+        "label": "Owners' equity",
+        "values": [
+         160000,
+         461698,
+         692473,
+         912522,
+         1137690
+        ],
+        "moves": "stock",
+        "cell": "Statements Bear › B43"
+       },
+       {
+        "label": "Total liabilities and equity",
+        "values": [
+         3685000,
+         3581698,
+         3407473,
+         3222522,
+         3082690
+        ],
+        "moves": "stock",
+        "cell": "Statements Bear › B44"
+       }
+      ]
+     }
+    }
+   },
+   "base": {
+    "name": "Base",
+    "lines": {
+     "Total revenue": [
+      9995284,
+      10443156,
+      10860033,
+      11240365
+     ],
+     "Adjusted EBITDA": [
+      1130234,
+      1225939,
+      1301488,
+      1353908
+     ],
+     "Net income": [
+      301698,
+      387407,
+      458078,
+      511530
+     ],
+     "Unlevered free cash flow": [
+      608724,
+      666917,
+      711602,
+      740806
+     ],
+     "Debt at year end": [
+      2115000,
+      1710000,
+      1305000,
+      940000
+     ]
+    },
+    "statements": {
+     "tab": "Statements Base",
+     "income": [
+      {
+       "label": "Total revenue",
+       "values": [
+        9995284,
+        10443156,
+        10860033,
+        11240365
+       ],
+       "moves": "",
+       "cell": "Statements Base › B3"
+      },
+      {
+       "label": "Film rental",
+       "values": [
+        -2932719,
+        -3066158,
+        -3189954,
+        -3302400
+       ],
+       "moves": "",
+       "cell": "Statements Base › B4"
+      },
+      {
+       "label": "Concession cost",
+       "values": [
+        -803172,
+        -839717,
+        -873620,
+        -904415
+       ],
+       "moves": "",
+       "cell": "Statements Base › B5"
+      },
+      {
+       "label": "Gross profit",
+       "values": [
+        6259392,
+        6537282,
+        6796459,
+        7033550
+       ],
+       "moves": "",
+       "cell": "Statements Base › B6"
+      },
+      {
+       "label": "Operating expenses (normalized)",
+       "values": [
+        -5129158,
+        -5311343,
+        -5494971,
+        -5679641
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Base › B7"
+      },
+      {
+       "label": "Adjusted EBITDA",
+       "values": [
+        1130234,
+        1225939,
+        1301488,
+        1353908
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Base › B8"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        -494400,
+        -509232,
+        -524509,
+        -540244
+       ],
+       "moves": "",
+       "cell": "Statements Base › B9"
+      },
+      {
+       "label": "Operating income (EBIT)",
+       "values": [
+        635834,
+        716707,
+        776979,
+        813664
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Base › B10"
+      },
+      {
+       "label": "Interest",
+       "values": [
+        -222550,
+        -186012,
+        -149475,
+        -112938
+       ],
+       "moves": "",
+       "cell": "Statements Base › B11"
+      },
+      {
+       "label": "Income before tax",
+       "values": [
+        413284,
+        530695,
+        627504,
+        700726
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Base › B12"
+      },
+      {
+       "label": "Tax at 27%",
+       "values": [
+        -111587,
+        -143287,
+        -169426,
+        -189196
+       ],
+       "moves": "tax",
+       "cell": "Statements Base › B13"
+      },
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        387407,
+        458078,
+        511530
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B14"
+      }
+     ],
+     "cashflow": [
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        387407,
+        458078,
+        511530
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B18"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        494400,
+        509232,
+        524509,
+        540244
+       ],
+       "moves": "",
+       "cell": "Statements Base › B19"
+      },
+      {
+       "label": "Change in working capital",
+       "values": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "moves": "",
+       "cell": "Statements Base › B20"
+      },
+      {
+       "label": "Cash from operations",
+       "values": [
+        796098,
+        896639,
+        982587,
+        1051774
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B21"
+      },
+      {
+       "label": "Capex",
+       "values": [
+        -349835,
+        -365510,
+        -380101,
+        -393413
+       ],
+       "moves": "",
+       "cell": "Statements Base › B22"
+      },
+      {
+       "label": "Debt repaid",
+       "values": [
+        -405000,
+        -405000,
+        -405000,
+        -365000
+       ],
+       "moves": "",
+       "cell": "Statements Base › B23"
+      },
+      {
+       "label": "Net change in cash",
+       "values": [
+        41263,
+        126129,
+        197486,
+        293361
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B24"
+      },
+      {
+       "label": "Opening cash",
+       "values": [
+        430000,
+        471263,
+        597392,
+        794878
+       ],
+       "moves": "stock_open",
+       "cell": "Statements Base › B25"
+      },
+      {
+       "label": "Closing cash",
+       "values": [
+        471263,
+        597392,
+        794878,
+        1088239
+       ],
+       "moves": "stock",
+       "cell": "Statements Base › B26"
+      },
+      {
+       "label": "Free cash flow to equity",
+       "values": [
+        446263,
+        531129,
+        602486,
+        658361
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B27"
+      },
+      {
+       "label": "Unlevered free cash flow",
+       "values": [
+        608724,
+        666917,
+        711602,
+        740806
+       ],
+       "moves": "net",
+       "cell": "Statements Base › B28"
+      }
+     ],
+     "balance": {
+      "first": "FY2025",
+      "lines": [
+       {
+        "label": "Cash",
+        "values": [
+         430000,
+         471263,
+         597392,
+         794878,
+         1088239
+        ],
+        "moves": "stock",
+        "cell": "Statements Base › B32"
+       },
+       {
+        "label": "Receivables",
+        "values": [
+         95000,
+         95000,
+         95000,
+         95000,
+         95000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B33"
+       },
+       {
+        "label": "Inventory",
+        "values": [
+         120000,
+         120000,
+         120000,
+         120000,
+         120000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B34"
+       },
+       {
+        "label": "Prepaid expenses",
+        "values": [
+         140000,
+         140000,
+         140000,
+         140000,
+         140000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B35"
+       },
+       {
+        "label": "Property and equipment, net",
+        "values": [
+         2900000,
+         2755435,
+         2611713,
+         2467305,
+         2320474
+        ],
+        "moves": "",
+        "cell": "Statements Base › B36"
+       },
+       {
+        "label": "Total assets",
+        "values": [
+         3685000,
+         3581698,
+         3564105,
+         3617183,
+         3763713
+        ],
+        "moves": "stock",
+        "cell": "Statements Base › B37"
+       },
+       {
+        "label": "Film rent and trade payables",
+        "values": [
+         410000,
+         410000,
+         410000,
+         410000,
+         410000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B38"
+       },
+       {
+        "label": "Accrued expenses",
+        "values": [
+         260000,
+         260000,
+         260000,
+         260000,
+         260000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B39"
+       },
+       {
+        "label": "Gift cards and memberships",
+        "values": [
+         335000,
+         335000,
+         335000,
+         335000,
+         335000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B40"
+       },
+       {
+        "label": "Debt",
+        "values": [
+         2520000,
+         2115000,
+         1710000,
+         1305000,
+         940000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B41"
+       },
+       {
+        "label": "Total liabilities",
+        "values": [
+         3525000,
+         3120000,
+         2715000,
+         2310000,
+         1945000
+        ],
+        "moves": "",
+        "cell": "Statements Base › B42"
+       },
+       {
+        "label": "Owners' equity",
+        "values": [
+         160000,
+         461698,
+         849105,
+         1307183,
+         1818713
+        ],
+        "moves": "stock",
+        "cell": "Statements Base › B43"
+       },
+       {
+        "label": "Total liabilities and equity",
+        "values": [
+         3685000,
+         3581698,
+         3564105,
+         3617183,
+         3763713
+        ],
+        "moves": "stock",
+        "cell": "Statements Base › B44"
+       }
+      ]
+     }
+    }
+   },
+   "bull": {
+    "name": "Bull",
+    "lines": {
+     "Total revenue": [
+      9995284,
+      10709455,
+      11369729,
+      11958792
+     ],
+     "Adjusted EBITDA": [
+      1130234,
+      1503487,
+      1722817,
+      1901723
+     ],
+     "Net income": [
+      301698,
+      590017,
+      765648,
+      911435
+     ],
+     "Unlevered free cash flow": [
+      608724,
+      860207,
+      1001334,
+      1115566
+     ],
+     "Debt at year end": [
+      2115000,
+      1710000,
+      1305000,
+      940000
+     ]
+    },
+    "statements": {
+     "tab": "Statements Bull",
+     "income": [
+      {
+       "label": "Total revenue",
+       "values": [
+        9995284,
+        10709455,
+        11369729,
+        11958792
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B3"
+      },
+      {
+       "label": "Film rental",
+       "values": [
+        -2932719,
+        -3052617,
+        -3238522,
+        -3402391
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B4"
+      },
+      {
+       "label": "Concession cost",
+       "values": [
+        -803172,
+        -821308,
+        -875555,
+        -924324
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B5"
+      },
+      {
+       "label": "Gross profit",
+       "values": [
+        6259392,
+        6835530,
+        7255652,
+        7632077
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B6"
+      },
+      {
+       "label": "Operating expenses (normalized)",
+       "values": [
+        -5129158,
+        -5332043,
+        -5532834,
+        -5730354
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bull › B7"
+      },
+      {
+       "label": "Adjusted EBITDA",
+       "values": [
+        1130234,
+        1503487,
+        1722817,
+        1901723
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bull › B8"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        -494400,
+        -509232,
+        -524509,
+        -540244
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B9"
+      },
+      {
+       "label": "Operating income (EBIT)",
+       "values": [
+        635834,
+        994255,
+        1198308,
+        1361479
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bull › B10"
+      },
+      {
+       "label": "Interest",
+       "values": [
+        -222550,
+        -186012,
+        -149475,
+        -112938
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B11"
+      },
+      {
+       "label": "Income before tax",
+       "values": [
+        413284,
+        808243,
+        1048833,
+        1248541
+       ],
+       "moves": "ebitda",
+       "cell": "Statements Bull › B12"
+      },
+      {
+       "label": "Tax at 27%",
+       "values": [
+        -111587,
+        -218225,
+        -283185,
+        -337106
+       ],
+       "moves": "tax",
+       "cell": "Statements Bull › B13"
+      },
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        590017,
+        765648,
+        911435
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B14"
+      }
+     ],
+     "cashflow": [
+      {
+       "label": "Net income",
+       "values": [
+        301698,
+        590017,
+        765648,
+        911435
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B18"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "values": [
+        494400,
+        509232,
+        524509,
+        540244
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B19"
+      },
+      {
+       "label": "Change in working capital",
+       "values": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B20"
+      },
+      {
+       "label": "Cash from operations",
+       "values": [
+        796098,
+        1099249,
+        1290157,
+        1451679
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B21"
+      },
+      {
+       "label": "Capex",
+       "values": [
+        -349835,
+        -374831,
+        -397940,
+        -418558
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B22"
+      },
+      {
+       "label": "Debt repaid",
+       "values": [
+        -405000,
+        -405000,
+        -405000,
+        -365000
+       ],
+       "moves": "",
+       "cell": "Statements Bull › B23"
+      },
+      {
+       "label": "Net change in cash",
+       "values": [
+        41263,
+        319418,
+        487217,
+        668121
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B24"
+      },
+      {
+       "label": "Opening cash",
+       "values": [
+        430000,
+        471263,
+        790681,
+        1277898
+       ],
+       "moves": "stock_open",
+       "cell": "Statements Bull › B25"
+      },
+      {
+       "label": "Closing cash",
+       "values": [
+        471263,
+        790681,
+        1277898,
+        1946019
+       ],
+       "moves": "stock",
+       "cell": "Statements Bull › B26"
+      },
+      {
+       "label": "Free cash flow to equity",
+       "values": [
+        446263,
+        724418,
+        892217,
+        1033121
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B27"
+      },
+      {
+       "label": "Unlevered free cash flow",
+       "values": [
+        608724,
+        860207,
+        1001334,
+        1115566
+       ],
+       "moves": "net",
+       "cell": "Statements Bull › B28"
+      }
+     ],
+     "balance": {
+      "first": "FY2025",
+      "lines": [
+       {
+        "label": "Cash",
+        "values": [
+         430000,
+         471263,
+         790681,
+         1277898,
+         1946019
+        ],
+        "moves": "stock",
+        "cell": "Statements Bull › B32"
+       },
+       {
+        "label": "Receivables",
+        "values": [
+         95000,
+         95000,
+         95000,
+         95000,
+         95000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B33"
+       },
+       {
+        "label": "Inventory",
+        "values": [
+         120000,
+         120000,
+         120000,
+         120000,
+         120000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B34"
+       },
+       {
+        "label": "Prepaid expenses",
+        "values": [
+         140000,
+         140000,
+         140000,
+         140000,
+         140000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B35"
+       },
+       {
+        "label": "Property and equipment, net",
+        "values": [
+         2900000,
+         2755435,
+         2621034,
+         2494465,
+         2372779
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B36"
+       },
+       {
+        "label": "Total assets",
+        "values": [
+         3685000,
+         3581698,
+         3766715,
+         4127363,
+         4673798
+        ],
+        "moves": "stock",
+        "cell": "Statements Bull › B37"
+       },
+       {
+        "label": "Film rent and trade payables",
+        "values": [
+         410000,
+         410000,
+         410000,
+         410000,
+         410000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B38"
+       },
+       {
+        "label": "Accrued expenses",
+        "values": [
+         260000,
+         260000,
+         260000,
+         260000,
+         260000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B39"
+       },
+       {
+        "label": "Gift cards and memberships",
+        "values": [
+         335000,
+         335000,
+         335000,
+         335000,
+         335000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B40"
+       },
+       {
+        "label": "Debt",
+        "values": [
+         2520000,
+         2115000,
+         1710000,
+         1305000,
+         940000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B41"
+       },
+       {
+        "label": "Total liabilities",
+        "values": [
+         3525000,
+         3120000,
+         2715000,
+         2310000,
+         1945000
+        ],
+        "moves": "",
+        "cell": "Statements Bull › B42"
+       },
+       {
+        "label": "Owners' equity",
+        "values": [
+         160000,
+         461698,
+         1051715,
+         1817363,
+         2728798
+        ],
+        "moves": "stock",
+        "cell": "Statements Bull › B43"
+       },
+       {
+        "label": "Total liabilities and equity",
+        "values": [
+         3685000,
+         3581698,
+         3766715,
+         4127363,
+         4673798
+        ],
+        "moves": "stock",
+        "cell": "Statements Bull › B44"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "returns": {
+   "hold": "Dec 31, 2025 to Dec 31, 2029",
+   "years": 4,
+   "exit_year": 3,
+   "ebitda": "Adjusted EBITDA",
+   "debt": "Debt at year end",
+   "cash": "Closing cash",
+   "entry": [
+    {
+     "label": "Projector catch-up (all 11 projectors)",
+     "amount": 990000
+    },
+    {
+     "label": "Film rent payable catch-up",
+     "amount": 120000
+    }
+   ],
+   "multiples": [
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+   ],
+   "exit": 5.0,
+   "check": {
+    "bear": {
+     "irr": 0.086259,
+     "equity": 4330056.0,
+     "cell": "Returns › H5"
+    },
+    "base": {
+     "irr": 0.221242,
+     "equity": 6917778.0,
+     "cell": "Returns › I5"
+    },
+    "bull": {
+     "irr": 0.355996,
+     "equity": 10514634.0,
+     "cell": "Returns › J5"
+    }
+   }
+  },
+  "methods": [
+   {
+    "key": "dcf",
+    "kind": "dcf",
+    "label": "Discounted cash flow",
+    "fcf": "Unlevered free cash flow",
+    "first": 1,
+    "last": 3,
+    "ebitda": "Adjusted EBITDA",
+    "rate": 14.0,
+    "growth": 1.5,
+    "exit": 5.0,
+    "terminal": "growth",
+    "weight": 33.333333333333336,
+    "ref": "Valuation › C3"
+   },
+   {
+    "key": "eve",
+    "kind": "multiple",
+    "label": "EV / FY2026E adjusted EBITDA",
+    "line": "Adjusted EBITDA",
+    "year": 0,
+    "multiple": 5.0,
+    "weight": 33.333333333333336,
+    "ref": "Valuation › C4"
+   },
+   {
+    "key": "unit",
+    "kind": "per_unit",
+    "label": "Price per screen",
+    "units": 18,
+    "unit_name": "screens",
+    "per": 330000,
+    "weight": 33.333333333333336,
+    "ref": "Valuation › C5"
+   }
+  ],
+  "deductions": [
+   {
+    "key": "nd",
+    "label": "Net debt (debt less cash, Dec 31, 2025)",
+    "amount": 2090000,
+    "share": 100,
+    "ref": "Valuation › C7"
+   },
+   {
+    "key": "catchup",
+    "label": "Projector catch-up (11 projectors)",
+    "amount": 990000,
+    "share": 50.0,
+    "ref": "Valuation › C8"
+   },
+   {
+    "key": "wc",
+    "label": "Rise in film rent payable",
+    "amount": 120000,
+    "share": 100,
+    "ref": "Valuation › C9"
+   }
+  ],
+  "tax": 27.0,
+  "client": 2000000,
+  "check": {
+   "bear": 2418459,
+   "base": 3056318,
+   "bull": 3956123
+  },
+  "price_ref": "Valuation › C10"
+ }
+}

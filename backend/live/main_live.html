@@ -1,0 +1,144 @@
+<style>
+/* One case at a time on Deal overview. Without this panel (canvas, preview) the three cases show one under the other. */
+main[data-pick="base"] [data-case]:not([data-case="base"]),
+main[data-pick="bull"] [data-case]:not([data-case="bull"]),
+main[data-pick="bear"] [data-case]:not([data-case="bear"]),
+main[data-pick="mine"] [data-case]:not([data-case="mine"]) { display: none !important; }
+#case-switch input[type="range"] { accent-color: #9A3412; }
+@media (max-width: 900px) { #case-switch { position: static !important; } }
+</style>
+<section id="case-switch" aria-label="Case and client's price" data-no-source style="position: sticky; top: 0; z-index: 5; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08)">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 600; min-width: 132px">Show the price for:</span>
+<div role="group" aria-label="Case" style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" data-pick="base" aria-pressed="true" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Base case</button>
+<button type="button" data-pick="bull" aria-pressed="false" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Bull case</button>
+<button type="button" data-pick="bear" aria-pressed="false" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Bear case</button>
+<button type="button" data-pick="mine" aria-pressed="false" hidden style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Your case</button>
+</div>
+<span style="display: inline-flex; gap: 8px; align-items: baseline; padding: 4px 12px; border-radius: 8px; background: #F6F7F9; border: 1px solid #E3E6EB" aria-live="polite"><span style="font-size: 12px; font-weight: 600; color: #344054">Price</span><span data-out="pickprice" style="font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828"></span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="cp-in" style="font-size: 13px; font-weight: 600; min-width: 132px">Client's price (%CUR%):</label>
+<input id="cp-in" data-cpin type="text" inputmode="numeric" autocomplete="off" style="font: inherit; font-size: 15px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; width: 132px; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #9A3412; border-radius: 8px; background: #FFFBEB; text-align: right">
+<input data-cpslide type="range" min="100000" step="100000" aria-label="Client's price, slider, in steps of %CUR%100,000" style="flex: 1 1 200px; min-width: 140px">
+<button type="button" data-cpreset style="min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #344054; cursor: pointer">Workpaper price</button>
+</div>
+</section>
+<p data-no-source style="margin: 0; font-size: 12px; color: #475467">Pick a case to see its price and what it assumes. Type the client's price or drag the slider, which moves in steps of %CUR%100,000: the chart, the table and every comparison on each screen follow, for this browser tab. Nothing is saved to the workpaper.</p>
+<div data-case="mine" data-no-source style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #E0F2FE; border: 1px solid #BAE0F7; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #075985">Your case · price from the adjustable dashboard · equity value</span>
+<a href="Dashboard.html" data-out="mineprice" style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828; text-decoration: underline; text-decoration-color: #BAE0F7; text-underline-offset: 4px"></a>
+<span data-out="mineev" style="font-size: 13px; color: #475467"></span>
+<span data-out="minebuyer" style="font-size: 13px; color: #475467"></span>
+<span data-out="minedcf" style="font-size: 13px; color: #475467"></span>
+<span data-out="minevs" style="font-size: 13px; color: #475467"></span>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What your case assumes</span>
+<ol data-out="minelist" style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px"></ol>
+<span style="font-size: 12px; color: #475467">Your case is what you last set on the <a href="Dashboard.html" style="font-weight: 600">adjustable dashboard</a>. It lives in this browser tab only and is not a workpaper case. <button type="button" data-mineclear style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 600; color: #1D4ED8; text-decoration: underline; cursor: pointer">Clear your case</button></span>
+</div>
+</div>
+<script>
+/* Deal overview: case switch and the client's price. Holds no figures: prices are read from the table on the page,
+   your case from what the dashboard kept for this browser tab. Makes no network calls. */
+(function () {
+  var bar = document.getElementById('case-switch'), main = document.querySelector('main'), C = window.mnaCarry;
+  if (!bar || !main || !C) return;
+  main.setAttribute('data-pick', 'base');   // set now, so the other cases never flash while the page loads
+  var SKIN = {   // base white, bull green, bear red (client, 4 Oct 2026)
+    base: { off: ['#FFFFFF', '#101828', '#D0D5DD'], on: ['#FFFFFF', '#101828', '#101828'] },
+    bull: { off: ['#DCFCE7', '#166534', '#166534'], on: ['#166534', '#FFFFFF', '#166534'] },
+    bear: { off: ['#FDE7E7', '#991B1B', '#991B1B'], on: ['#991B1B', '#FFFFFF', '#991B1B'] },
+    mine: { off: ['#E0F2FE', '#075985', '#075985'], on: ['#075985', '#FFFFFF', '#075985'] }
+  };
+  var q = function (s) { return bar.querySelector(s); }, picked = 'base';
+  var printed = C.printed;
+  function show(c) {
+    picked = c;
+    main.setAttribute('data-pick', c);
+    bar.querySelectorAll('[data-pick]').forEach(function (b) {
+      var k = b.getAttribute('data-pick'), on = k === c, s = SKIN[k][on ? 'on' : 'off'];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = s[0]; b.style.color = s[1]; b.style.border = '1px solid ' + s[2];
+      b.style.boxShadow = on ? 'inset 0 0 0 2px ' + s[2] : 'none';
+    });
+    var mine = C.get().mine, p = c === 'mine' ? (mine ? mine.price : NaN) : printed(c);
+    q('[data-out="pickprice"]').textContent = isFinite(p) ? (p < 0 ? '−' : '') + '%CUR%' + C.grp(p) : '';
+  }
+  bar.addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) show(b.getAttribute('data-pick')); });
+
+  var box = C.money(q('[data-cpin]'), function (v) { setClient(v, 'box'); }), slide = q('[data-cpslide]'), wp = NaN;
+  function setClient(v, from) {
+    C.set({ client: (v > 0 && Math.abs(v - wp) > 0.5) ? v : null });
+    if (from !== 'slide') slide.value = String(Math.min(v, parseFloat(slide.max)));
+    if (from !== 'box') box.set(v);
+  }
+  slide.addEventListener('input', function () { setClient(parseFloat(slide.value), 'slide'); });
+  q('[data-cpreset]').addEventListener('click', function () { setClient(wp, 'reset'); });
+
+  var cad = function (v) { return (v < -0.5 ? '−' : '') + '%CUR%' + C.grp(v); };
+  var blk = document.querySelector('[data-case="mine"]'), out = function (k, t) { blk.querySelector('[data-out="' + k + '"]').textContent = t; };
+  function drawMine() {
+    var m = C.get().mine, btn = q('[data-pick="mine"]');
+    var gen = m && m.generic && typeof m.price === 'number' && typeof m.ev === 'number' && Array.isArray(m.items);   // a deal on the settings-driven dashboard
+    if (m && !gen && !(typeof m.price === 'number' && typeof m.ev === 'number' && typeof m.evx === 'number' && Array.isArray(m.g) && Array.isArray(m.m))) m = null;   // not what the dashboard writes: ignore it
+    btn.hidden = !m;
+    if (!m) { if (picked === 'mine') show('base'); return; }
+    var st = C.get(), cp = (typeof st.client === 'number' && st.client > 0) ? st.client : wp, d = m.price - cp;
+    out('mineprice', cad(m.price));
+    if (gen) {
+      out('mineev', String(m.evtext || '')); out('minebuyer', ''); out('minedcf', '');
+      out('minevs', cad(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' the client’s price of ' + cad(cp));
+      blk.querySelector('[data-out="minelist"]').innerHTML = m.items.map(function (it) {
+        var li = document.createElement('li'), b = document.createElement('b');
+        li.style.lineHeight = '1.5'; b.textContent = String(it[0]) + ': '; li.appendChild(b); li.appendChild(document.createTextNode(String(it[1])));
+        return li.outerHTML;
+      }).join('');
+      if (picked === 'mine') show('mine');
+      return;
+    }
+    out('mineev', 'Enterprise value ' + cad(m.ev) + ' · ' + m.evx.toFixed(1) + 'x FY2026 EBITDA');
+    out('minebuyer', 'Buyer equity required ' + cad(m.buyer) + (m.fees || m.debt ? ' · price plus fees less new borrowing' : ' · no new borrowing assumed'));
+    out('minedcf', 'Cash flow value ' + (m.dcf === null ? 'n/a' : cad(m.dcf)) + ' · ' + m.method + ', terminal year FY' + m.tyear);
+    out('minevs', cad(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' the client’s price of ' + cad(cp));
+    var pct = function (a) { return a.map(function (v) { return (Math.round(v * 10) / 10).toFixed(1) + '%'; }).join(', '); };
+    var items = [
+      ['Revenue growth by year', pct(m.g) + ' from FY2027, to revenue of ' + cad(m.rev) + ' in FY' + m.year + '.'],
+      ['EBITDA margin by year', pct(m.m) + ': EBITDA of ' + cad(m.ebitda) + ' in FY' + m.year + '.'],
+      ['Multiples on FY' + m.year, m.pe + 'x P/E, ' + m.ps + 'x P/S and ' + m.eve + 'x EV/EBITDA, weighted ' + pct([m.wpe, m.wps, m.wev]) + '.'],
+      ['Write-downs', (m.wipwd || m.invwd) ? m.wipwd + '% of work in progress and ' + m.invwd + '% of inventory, ' + cad(m.short) + ' off the price.' : 'None on work in progress or inventory.'],
+      ['Cash flow value', m.method + ': ' + (m.method === 'Exit multiple' ? m.xm + 'x terminal-year EBITDA' : m.lg + '% growth for ever') + ', discounted at ' + m.dr + '%, cash tax ' + m.ctax + '% of EBIT.']
+    ];
+    blk.querySelector('[data-out="minelist"]').innerHTML = items.map(function (it) {
+      var li = document.createElement('li'), b = document.createElement('b');
+      li.style.lineHeight = '1.5'; b.textContent = it[0] + ': '; li.appendChild(b); li.appendChild(document.createTextNode(it[1]));
+      return li.outerHTML;
+    }).join('');
+    if (picked === 'mine') show('mine');
+  }
+  blk.querySelector('[data-mineclear]').addEventListener('click', function () { C.set({ mine: null, dash: null }); });
+
+  function init() {
+    var first = document.querySelector('[data-case="base"]');
+    if (first) first.parentNode.insertBefore(blk, first);
+    wp = C.workpaper();
+    var st = C.get(), cp = (typeof st.client === 'number' && st.client > 0) ? st.client : wp;
+    var top = Math.max((printed('bull') || 0) * 1.5, cp || 0, 1000000);
+    slide.max = String(Math.ceil(top / 100000) * 100000);
+    slide.value = String(cp); box.set(cp);
+    document.addEventListener('mna:carry', function (e) {
+      var c = (e.detail && typeof e.detail.client === 'number' && e.detail.client > 0) ? e.detail.client : wp;
+      if (Math.abs(box.get() - c) > 0.5 && document.activeElement !== q('[data-cpin]')) box.set(c);
+      if (document.activeElement !== slide) slide.value = String(Math.min(c, parseFloat(slide.max)));
+      drawMine();
+    });
+    drawMine();
+    show(picked);
+  }
+  show('base');
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

@@ -1,0 +1,441 @@
+<section id="live-dash" aria-labelledby="live-dash-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<h2 id="live-dash-h" style="margin: 0; font-size: 16px; font-weight: 600">Adjust the assumptions · everything updates as you type</h2>
+<div data-no-source style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; color: #475467">Start from:</span>
+<button type="button" data-preset="base" aria-pressed="true" style="min-height: 40px; padding: 0 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Base</button>
+<button type="button" data-preset="bull" aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Bull</button>
+<button type="button" data-preset="bear" aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Bear</button>
+<span data-out="casechip" style="display: none; padding: 6px 12px; border-radius: 8px; background: #E0F2FE; border: 1px solid #BAE0F7; color: #075985; font-size: 13px; font-weight: 600">Your case</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #F6F7F9; border-radius: 8px">
+<span style="font-size: 13px; font-weight: 600">Download to Excel:</span>
+<button type="button" data-export style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #1D4ED8; font: inherit; font-weight: 600; color: #FFFFFF; cursor: pointer">Your case: three statements, DCF and LBO</button>
+<a href="/api/workbook/model" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font-weight: 600; color: #101828; text-decoration: none; display: inline-flex; align-items: center">The price workbook</a>
+<a href="/api/workbook/data-pack" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font-weight: 600; color: #101828; text-decoration: none; display: inline-flex; align-items: center">The seller data pack</a>
+<span data-out="exportmsg" style="font-size: 12px; color: #475467"></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div data-out="pricecard" style="flex: 1 1 200px; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #101828"><span data-out="pricelabel" style="font-size: 12px; font-weight: 600">Base case · price · equity value</span><span data-out="price" style="font-size: 28px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">%CUR%3,671,443</span><span data-out="vsbase" style="font-size: 12px; color: #475467">Same as the base case</span></div>
+<div style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Cash flow value</span><span data-out="dcf" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace"></span><span data-out="dcfnote" style="font-size: 12px; color: #475467"></span></div>
+<div style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Enterprise value</span><span data-out="ev" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace">%CUR%5,707,668</span><span data-out="evx" style="font-size: 12px; color: #475467">5.6x FY2026 EBITDA</span></div>
+<div style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Buyer equity required</span><span data-out="buyer" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace">%CUR%3,671,443</span><span style="font-size: 12px; color: #475467">Price plus fees less new borrowing</span></div>
+<div style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Against the client's price</span><span data-out="vsclient" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace">−%CUR%328,557</span><span data-out="vsclientpct" style="font-size: 12px; color: #475467">8.2% below the client's price</span></div>
+</div>
+<p data-out="warn" style="display: none; margin: 0; font-size: 13px; color: #7A2E0E; background: #FFF4E5; border-radius: 8px; padding: 8px 12px"></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600">Forecast by year</span>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Forecast horizon<select data-in="horizon" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font-weight: 400"><option value="3" selected>3 years (FY2027 to FY2029)</option><option value="5">5 years (to FY2031)</option><option value="8">8 years (to FY2034)</option><option value="10">10 years (to FY2036)</option></select></label>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 6px 8px; text-align: left; font-weight: 600">Year</th><th scope="col" style="padding: 6px 8px; text-align: left; font-weight: 600">Revenue growth (%)</th><th scope="col" style="padding: 6px 8px; text-align: left; font-weight: 600">EBITDA margin (%)</th></tr></thead>
+<tbody data-out="yearrows"></tbody>
+</table>
+<span style="font-size: 12px; color: #475467">Presets set FY2027, FY2028 and FY2029; later years start equal to FY2029. Type any year to change it.</span>
+
+<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Price by multiples</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Forward P/E multiple (x)<input data-in="pe" type="number" step="0.1" value="3.8" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Forward P/S multiple (x)<input data-in="ps" type="number" step="0.01" value="0.24" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Forward EV/EBITDA multiple (x)<input data-in="eve" type="number" step="0.1" value="4.1" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">P/FCF multiple, cross-check only (x)<input data-in="pfcf" type="number" step="0.1" value="3.8" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Forward year for the multiples<select data-in="year" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font-weight: 400"><option value="2027">FY2027</option><option value="2028">FY2028</option><option value="2029" selected>FY2029</option></select></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Weight on P/E (%)<input data-in="wpe" type="number" step="1" value="33.3" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Weight on P/S (%)<input data-in="wps" type="number" step="1" value="33.3" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Weight on EV/EBITDA (%)<input data-in="wev" type="number" step="1" value="33.3" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+</div>
+
+<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Cash flow value · terminal value by exit multiple or by growth</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Terminal value by<select data-in="method" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"><option value="exit" selected>Exit multiple x EBITDA</option><option value="perp">Growth in perpetuity</option></select></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Exit multiple on terminal-year EBITDA (x)<input data-in="xm" type="number" step="0.5" value="5" min="0" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Terminal year<select data-in="tyear" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></select></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Long-run growth, perpetuity method (%)<input data-in="lg" type="number" step="0.5" value="3" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Discount rate (%)<input data-in="dr" type="number" step="1" value="18" min="0" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Cash tax rate on EBIT (%)<input data-in="ctax" type="number" step="0.5" value="23" min="0" max="100" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-weight: 400"></label>
+</div>
+<span style="font-size: 12px; color: #475467">The exit multiple method values the business at a multiple of EBITDA in the terminal year and discounts it back, with the free cash flow of the years before it. Pick FY2026 as the terminal year to value it at a multiple of the last actual EBITDA, with no forecast. Defaults: 5.0x is the middle of the 4.0x to 6.0x range; 18%, 3% and 23.0% are the valuation workpaper's inputs.</span>
+
+<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Write-down of work in progress and inventory</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Write-down of work in progress (%)<input data-in="wipwd" type="number" step="5" value="0" min="0" max="100" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Write-down of inventory (%)<input data-in="invwd" type="number" step="5" value="0" min="0" max="100" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB; font-weight: 400"></label>
+</div>
+<div data-no-source style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; color: #475467">Quick set:</span>
+<button type="button" data-wd="20" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #F7C98B; background: #FFF4E5; font: inherit; font-size: 13px; font-weight: 600; color: #7A2E0E; cursor: pointer">Client's 20% on both</button>
+<button type="button" data-wd="0" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #344054; cursor: pointer">No write-down</button>
+</div>
+
+<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Deal terms</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Transaction fees and costs (%CUR%)<input data-in="fees" type="text" inputmode="numeric" autocomplete="off" value="0" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; text-align: right; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">New acquisition borrowing (%CUR%)<input data-in="debt" type="text" inputmode="numeric" autocomplete="off" value="0" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; text-align: right; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Client's indicative price (%CUR%)<input data-in="client" type="text" inputmode="numeric" autocomplete="off" value="4,000,000" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; text-align: right; font-weight: 400"></label>
+</div>
+<span style="font-size: 12px; color: #475467">Shaded fields are the key levers. Click any number to see how it is worked out and its workpaper cell. A write-down comes off the price and the cash flow value dollar for dollar, as a closing working-capital adjustment.</span>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">How the price is built · %CUR%</span>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Forward revenue</th><td data-out="rev" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">13,209,357</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Forward EBITDA · all amortization added back</th><td data-out="ebitda" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">1,453,029</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Forward net income</th><td data-out="ni" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">1,032,339</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Forward free cash flow</th><td data-out="fcf" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">923,053</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Equity value by P/E</th><td data-out="epe" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">3,922,889</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Equity value by P/S</th><td data-out="eps" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">3,170,246</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Equity value by EV/EBITDA, after net debt</th><td data-out="eev" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">3,921,195</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Weighted average</th><td data-out="wavg" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">3,671,443</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Less write-down of work in progress and inventory</th><td data-out="short" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">0</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Price</th><td data-out="price2" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600">3,671,443</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Cross-check: equity value by P/FCF</th><td data-out="efcf" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">3,507,601</td></tr>
+</tbody>
+</table>
+<span style="font-size: 13px; font-weight: 600">Cash flow value · %CUR%</span>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; text-align: left; font-weight: 600">Line</th><th scope="col" style="padding: 8px; text-align: right; font-weight: 600">Exit multiple</th><th scope="col" style="padding: 8px; text-align: right; font-weight: 600">Growth in perpetuity</th></tr></thead>
+<tbody data-out="dcfrows"></tbody>
+</table>
+<span style="font-size: 13px; font-weight: 600">Write-down of work in progress and inventory · price after the write-down · %CUR%</span>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 12px; min-width: 420px">
+<thead data-out="wdhead"></thead>
+<tbody data-out="wdrows"></tbody>
+</table>
+</div>
+<span data-out="wdnote" style="font-size: 12px; color: #475467"></span>
+<span style="font-size: 13px; font-weight: 600">Fixed figures from the workpaper · %CUR%</span>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2026 revenue</th><td data-fix="rev0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">11,743,070.37</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2026 EBITDA · all amortization added back</th><td data-fix="ebitda0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">1,012,858.59</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2026 net income</th><td data-fix="ni0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">859,638.11</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2025 amortization, all lines · its ratio to revenue is held</th><td data-fix="am0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">168,802</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2025 revenue · for the amortization ratio</th><td data-fix="rev25" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">9,060,135</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Interest and bank charges, FY2026, held</th><td data-fix="int" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">131,620.48</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2025 income before income taxes · for the tax rate</th><td data-fix="pt0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">608,205</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2025 income taxes · for the tax rate</th><td data-fix="tax0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">24,300</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Net debt at Jun 30, 2026, deducted</th><td data-fix="nd" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">2,036,225.27</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">FY2026 operating working capital</th><td data-fix="nwc0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">2,526,035.45</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Work in progress at Jun 30, 2026</th><td data-fix="wip0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">2,068,430.55</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 8px; text-align: left; font-weight: 600">Inventory at Jun 30, 2026</th><td data-fix="inv0" style="padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace">1,263,905.18</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">Forecast path · %CUR% · the price uses the forward year above; later years show the earnings path</span>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr data-out="pathhead" style="color: #475467"></tr></thead>
+<tbody data-out="pathrows"></tbody>
+</table>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">This panel repeats the formulas of MNA_Data_ProjectThermostatPriceScenarios_draft_v10_XC (tabs Price &amp; Scenarios, Cash flow value and Write-down sensitivity) and extends the forecast to the horizon you choose. It starts from the FY2026 actual. EBITDA adds back all amortization. Interest and working-capital ratios are held at FY2026; amortization is charged at its FY2025 ratio to revenue and income tax at the FY2025 effective rate, because FY2026 has no amortization and no DEF income tax booked; capital expenditure equals amortization. The cash flow value uses free cash flow before interest, with cash tax on EBIT at the rate you set. Existing debt stays with the business, which is why net debt is deducted from enterprise value. "This dashboard, with formulas" downloads your current inputs as an Excel workbook that recalculates when you change them. What you set is kept for this browser tab, so it is still here when you come back from another screen; nothing is saved to the workpaper or sent anywhere, and "Base" puts everything back.</p>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('live-dash');
+  if (!root) return;
+  var q = function (sel) { return root.querySelector(sel); };
+  var num = function (t) { return parseFloat(String(t).replace(/[^0-9.\-]/g, '')) || 0; };
+  var grp = function (v) { return Math.round(Math.abs(v)).toLocaleString('en-CA'); };
+  /* carry_live.html keeps what is typed while the reader moves between screens; without it the panel still works. */
+  var C = window.mnaCarry || { get: function () { return {}; }, set: function () {}, money: function (el, on) {
+    el.addEventListener('input', function () { var d = el.value.replace(/[^0-9]/g, ''); el.value = d ? parseInt(d, 10).toLocaleString('en-CA') : ''; if (on) on(num(el.value)); });
+    return { set: function (v) { el.value = grp(v); }, get: function () { return num(el.value); } }; } };
+  var fix = {};
+  root.querySelectorAll('[data-fix]').forEach(function (el) { fix[el.getAttribute('data-fix')] = num(el.textContent); });
+  var baseMargin = fix.ebitda0 / fix.rev0 * 100;
+  var presets = {
+    base: { g: [4, 4, 4], m: [9.4, 10.2, 11] },
+    bull: { g: [6, 8, 8], m: [10, 11.4, 12.3] },
+    bear: { g: [0, 0, 0], m: [baseMargin, baseMargin, baseMargin] }
+  };
+  var SKIN = {   // base white, bull green, bear red (client, 4 Oct 2026); blue is the reader's own case
+    base: { name: 'Base case', off: ['#FFFFFF', '#101828', '#D0D5DD'], on: ['#FFFFFF', '#101828', '#101828'], card: ['#FFFFFF', '#101828', '#101828'] },
+    bull: { name: 'Bull case', off: ['#DCFCE7', '#166534', '#166534'], on: ['#166534', '#FFFFFF', '#166534'], card: ['#DCFCE7', '#166534', '#166534'] },
+    bear: { name: 'Bear case', off: ['#FDE7E7', '#991B1B', '#991B1B'], on: ['#991B1B', '#FFFFFF', '#991B1B'], card: ['#FDE7E7', '#991B1B', '#991B1B'] },
+    mine: { name: 'Your case', card: ['#E0F2FE', '#BAE0F7', '#075985'] }
+  };
+  var MAXY = 10, third = 100 / 3;
+  var NUMS = ['pe', 'ps', 'eve', 'pfcf', 'wpe', 'wps', 'wev', 'xm', 'lg', 'dr', 'ctax', 'wipwd', 'invwd'];
+  var DEF = { year: '2029', method: 'exit', tyear: 2029, horizon: 3 };
+  NUMS.forEach(function (k) { DEF[k] = parseFloat(q('[data-in="' + k + '"]').getAttribute('value')); });
+  DEF.wpe = DEF.wps = DEF.wev = third;
+  var exact = {}, shown = {};
+  var cell = 'font: inherit; font-size: 14px; min-height: 36px; width: 100%; box-sizing: border-box; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFBEB';
+  var rowsEl = q('[data-out="yearrows"]'), html = '';
+  for (var i = 0; i < MAXY; i++) {
+    html += '<tr data-yr="' + i + '" style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 6px 8px; text-align: left; font-weight: 600">FY' + (2027 + i) + '</th>' +
+      '<td style="padding: 4px 8px"><input data-in="g' + i + '" type="number" step="0.5" aria-label="Revenue growth FY' + (2027 + i) + '" style="' + cell + '"></td>' +
+      '<td style="padding: 4px 8px"><input data-in="m' + i + '" type="number" step="0.1" aria-label="EBITDA margin FY' + (2027 + i) + '" style="' + cell + '"></td></tr>';
+  }
+  rowsEl.innerHTML = html;
+  function setField(k, v) {   // shows one decimal and keeps the exact value until the reader types over it
+    var el = q('[data-in="' + k + '"]');
+    el.value = String(Math.round(v * 100) / 100 === Math.round(v * 10) / 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100);
+    exact[k] = v; shown[k] = el.value;
+  }
+  function applyPreset(p) {
+    for (var i = 0; i < MAXY; i++) { setField('g' + i, p.g[Math.min(i, 2)]); setField('m' + i, p.m[Math.min(i, 2)]); }
+  }
+  function val(k) {
+    var el = q('[data-in="' + k + '"]');
+    if (k in exact && el.value === shown[k]) return exact[k];
+    return parseFloat(el.value) || 0;
+  }
+  var wpClient = num(q('[data-in="client"]').getAttribute('value'));
+  var boxes = {
+    fees: C.money(q('[data-in="fees"]')), debt: C.money(q('[data-in="debt"]')),
+    client: C.money(q('[data-in="client"]'), function (v) { C.set({ client: (v > 0 && Math.abs(v - wpClient) > 0.5) ? v : null }); })
+  };
+  function fillTerminal(h, keep) {
+    var sel = q('[data-in="tyear"]'), o = '';
+    for (var y = 2026; y <= 2026 + h; y++) o += '<option value="' + y + '">FY' + y + (y === 2026 ? ' (actual, no forecast)' : '') + '</option>';
+    sel.innerHTML = o;
+    sel.value = String(Math.max(2026, Math.min(keep, 2026 + h)));
+  }
+  function defaults() {
+    NUMS.forEach(function (k) { setField(k, DEF[k]); });
+    q('[data-in="year"]').value = DEF.year; q('[data-in="method"]').value = DEF.method; q('[data-in="horizon"]').value = String(DEF.horizon);
+    fillTerminal(DEF.horizon, DEF.tyear);
+    boxes.fees.set(0); boxes.debt.set(0);
+  }
+  var fmt = function (v) { var s = grp(v); return v < -0.5 ? '(' + s + ')' : s; };
+  var cad = function (v) { return (v < -0.5 ? '−' : '') + '%CUR%' + grp(v); };
+  var p1 = function (v) { return (Math.round(v * 10) / 10).toFixed(1) + '%'; };
+  var out = function (k, t, how) {
+    var el = q('[data-out="' + k + '"]');
+    el.textContent = t;
+    if (how) el.setAttribute('data-how', how); else if (how === '') el.removeAttribute('data-how');
+  };
+  function model(a) {
+    var t = fix.pt0 > 0 ? fix.tax0 / fix.pt0 : 0, am = fix.rev25 > 0 ? fix.am0 / fix.rev25 : 0, wc = fix.nwc0 / fix.rev0, ys = [], prev = fix.rev0, cum = 0;
+    var fi = a.year === '2027' ? 0 : (a.year === '2028' ? 1 : 2);
+    var T = Math.max(0, Math.min(a.tyear - 2026, MAXY)), n = Math.max(a.horizon, fi + 1, T);
+    for (var i = 0; i < n; i++) {
+      var rev = prev * (1 + a.g[i] / 100), ebitda = rev * a.m[i] / 100, amort = am * rev, pt = ebitda - amort - fix.int;
+      var ni = pt - Math.max(0, pt) * t, dwc = wc * (rev - prev), fcf = ni - dwc;
+      var ufcf = ebitda - Math.max(0, ebitda - amort) * a.ctax / 100 - dwc - amort;   // before interest; capital spending equals amortization
+      cum += fcf;
+      ys.push({ fy: 2027 + i, rev: rev, g: a.g[i], ebitda: ebitda, m: a.m[i], ni: ni, fcf: fcf, cum: cum, ufcf: ufcf, amort: amort });
+      prev = rev;
+    }
+    var f = ys[fi];
+    var epe = a.pe * f.ni, eps = a.ps * f.rev, eev = a.eve * f.ebitda - fix.nd;
+    var wavg = (a.wpe * epe + a.wps * eps + a.wev * eev) / 100;
+    var short = a.wipwd / 100 * fix.wip0 + a.invwd / 100 * fix.inv0;
+    var price = wavg - short;
+    var r = a.dr / 100, g = a.lg / 100, pv = 0;
+    for (var j = 0; j < T; j++) pv += ys[j].ufcf / Math.pow(1 + r, j + 1);
+    var te = T ? ys[T - 1].ebitda : fix.ebitda0, tu = T ? ys[T - 1].ufcf : null, df = 1 / Math.pow(1 + r, T);
+    var tvx = a.xm * te, evx = pv + tvx * df;
+    var tvg = (T === 0 || r <= g) ? null : Math.max(0, tu) * (1 + g) / (r - g), evg = tvg === null ? null : pv + tvg * df;
+    return { ys: ys, f: f, epe: epe, eps: eps, eev: eev, wavg: wavg, short: short, price: price, ev: price + fix.nd, efcf: a.pfcf * f.fcf,
+      T: T, pv: pv, te: te, tu: tu, df: df, tvx: tvx, evx: evx, eqx: evx - fix.nd - short, tvg: tvg, evg: evg, eqg: evg === null ? null : evg - fix.nd - short,
+      gx: (T === 0 || tvx + tu <= 0) ? null : (tvx * r - tu) / (tvx + tu), xg: (tvg === null || te <= 0) ? null : tvg / te, t: t, am: am, wc: wc };
+  }
+  function read() {
+    var a = { year: q('[data-in="year"]').value, horizon: parseInt(q('[data-in="horizon"]').value, 10) || 3, g: [], m: [] };
+    for (var i = 0; i < MAXY; i++) { a.g.push(val('g' + i)); a.m.push(val('m' + i)); }
+    NUMS.forEach(function (k) { a[k] = val(k); });
+    a.wipwd = Math.max(0, Math.min(100, a.wipwd)); a.invwd = Math.max(0, Math.min(100, a.invwd));
+    a.dr = Math.max(0, a.dr); a.ctax = Math.max(0, Math.min(100, a.ctax));
+    a.fees = boxes.fees.get(); a.debt = boxes.debt.get(); a.client = boxes.client.get();
+    a.method = q('[data-in="method"]').value; a.tyear = parseInt(q('[data-in="tyear"]').value, 10) || DEF.tyear;
+    return a;
+  }
+  var near = function (x, y) { return Math.abs(x - y) < 0.005; };
+  function caseOf(a) {   // which case the inputs amount to: a preset, or the reader's own
+    var std = NUMS.every(function (k) { return near(a[k], DEF[k]); }) && a.year === DEF.year && a.method === DEF.method && a.tyear === DEF.tyear && !a.fees && !a.debt;
+    if (!std) return 'mine';
+    for (var name in presets) {
+      var p = presets[name], same = true;
+      for (var i = 0; i < Math.max(3, a.horizon); i++) if (!near(a.g[i], p.g[Math.min(i, 2)]) || !near(a.m[i], p.m[Math.min(i, 2)])) same = false;
+      if (same) return name;
+    }
+    return 'mine';
+  }
+  var baseArgs = function () { var a = { g: presets.base.g, m: presets.base.m, horizon: 3, year: DEF.year, tyear: DEF.tyear, method: DEF.method }; NUMS.forEach(function (k) { a[k] = DEF[k]; }); return a; };
+  var basePrice = model(baseArgs()).price, lastKept = '';
+  function keepForTab(a, m, c) {
+    var dash = null, mine = null, sel = a.method === 'exit' ? m.eqx : m.eqg;
+    if (c === 'mine') {
+      dash = { g: a.g, m: a.m, year: a.year, horizon: a.horizon, method: a.method, tyear: a.tyear, fees: a.fees, debt: a.debt };
+      NUMS.forEach(function (k) { dash[k] = a[k]; });
+      mine = { price: m.price, ev: m.ev, evx: fix.ebitda0 > 0 ? m.ev / fix.ebitda0 : 0, buyer: m.price + a.fees - a.debt, fees: a.fees, debt: a.debt, dcf: sel,
+        method: a.method === 'exit' ? 'Exit multiple' : 'Growth in perpetuity', tyear: a.tyear, xm: a.xm, lg: a.lg, dr: a.dr, ctax: a.ctax,
+        g: a.g.slice(0, a.horizon), m: a.m.slice(0, a.horizon), year: a.year, rev: m.f.rev, ebitda: m.f.ebitda, pe: a.pe, ps: a.ps, eve: a.eve,
+        wpe: a.wpe, wps: a.wps, wev: a.wev, wipwd: a.wipwd, invwd: a.invwd, short: m.short };
+    } else if (c !== 'base') dash = { preset: c };
+    var s = JSON.stringify([dash, mine]);
+    if (s !== lastKept) { lastKept = s; C.set({ dash: dash, mine: mine }); }
+  }
+  function paint(c) {
+    root.querySelectorAll('[data-preset]').forEach(function (b) {
+      var k = b.getAttribute('data-preset'), on = k === c, s = SKIN[k][on ? 'on' : 'off'];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = s[0]; b.style.color = s[1]; b.style.border = '1px solid ' + s[2]; b.style.boxShadow = on ? 'inset 0 0 0 2px ' + s[2] : 'none';
+    });
+    q('[data-out="casechip"]').style.display = c === 'mine' ? 'inline-block' : 'none';
+    var card = q('[data-out="pricecard"]'), k = SKIN[c].card;
+    card.style.background = k[0]; card.style.border = '1px solid ' + k[1];
+    var lab = q('[data-out="pricelabel"]');
+    lab.textContent = SKIN[c].name + ' · price · equity value'; lab.style.color = k[2];
+  }
+  function render() {
+    var a = read(), m = model(a), c = caseOf(a), fy = 'FY' + a.year, ty = 'FY' + a.tyear, sh = m.short > 0.5;
+    rowsEl.querySelectorAll('[data-yr]').forEach(function (tr) { tr.hidden = parseInt(tr.getAttribute('data-yr'), 10) >= a.horizon; });
+    paint(c);
+    var wd = sh ? ', less the write-down of ' + fmt(m.short) : '';
+    var built = 'Weighted average of three values on ' + fy + ' figures: ' + p1(a.wpe) + ' x ' + fmt(m.epe) + ' (P/E) + ' + p1(a.wps) + ' x ' + fmt(m.eps) + ' (P/S) + ' + p1(a.wev) + ' x ' + fmt(m.eev) + ' (EV/EBITDA after net debt) = ' + fmt(m.wavg) + wd + '.';
+    out('price', cad(m.price), built); out('price2', fmt(m.price), built); out('wavg', fmt(m.wavg), built.replace(wd, ''));
+    out('short', sh ? '(' + fmt(m.short) + ')' : '0', p1(a.wipwd) + ' of work in progress ' + fmt(fix.wip0) + ' plus ' + p1(a.invwd) + ' of inventory ' + fmt(fix.inv0) + ', taken off the price dollar for dollar.');
+    out('ev', cad(m.ev), 'Price ' + fmt(m.price) + ' plus net debt of ' + fmt(fix.nd) + ' at Jun 30, 2026, which stays with the business.');
+    out('evx', fix.ebitda0 > 0 ? (m.ev / fix.ebitda0).toFixed(1) + 'x FY2026 EBITDA' : '');
+    out('buyer', cad(m.price + a.fees - a.debt), 'Price ' + fmt(m.price) + ' plus fees ' + fmt(a.fees) + ' less new borrowing ' + fmt(a.debt) + '.');
+    var d = m.price - basePrice;
+    out('vsbase', Math.abs(d) < 0.5 ? 'Same as the base case' : (d > 0 ? '+' : '−') + (Math.abs(d) / basePrice * 100).toFixed(1) + '% against the base case (' + cad(basePrice) + ')');
+    var cl = m.price - a.client;
+    out('vsclient', a.client > 0 ? (cl >= 0 ? '+' : '') + cad(cl) : 'No client price', a.client > 0 ? 'Price ' + fmt(m.price) + ' less the client’s price ' + fmt(a.client) + '.' : '');
+    out('vsclientpct', a.client > 0 ? (Math.abs(cl) / a.client * 100).toFixed(1) + '% ' + (cl >= 0 ? 'above' : 'below') + " the client's price" : '');
+    var gs = a.g.slice(0, m.ys.indexOf(m.f) + 1).map(p1).join(', ');
+    out('rev', fmt(m.f.rev), 'FY2026 revenue ' + fmt(fix.rev0) + ' grown by ' + gs + ' to ' + fy + '.');
+    out('ebitda', fmt(m.f.ebitda), fy + ' revenue ' + fmt(m.f.rev) + ' x EBITDA margin ' + p1(m.f.m) + '.');
+    out('ni', fmt(m.f.ni), 'EBITDA ' + fmt(m.f.ebitda) + ' less amortization ' + fmt(m.f.amort) + ' (' + p1(m.am * 100) + ' of revenue), less interest ' + fmt(fix.int) + ', less income tax at ' + p1(m.t * 100) + ' of what is left.');
+    out('fcf', fmt(m.f.fcf), 'Net income ' + fmt(m.f.ni) + ' less the rise in working capital: ' + p1(m.wc * 100) + ' of the increase in revenue. Capital spending equals amortization.');
+    out('epe', fmt(m.epe), a.pe + 'x P/E x ' + fy + ' net income ' + fmt(m.f.ni) + '.');
+    out('eps', fmt(m.eps), a.ps + 'x P/S x ' + fy + ' revenue ' + fmt(m.f.rev) + '.');
+    out('eev', fmt(m.eev), a.eve + 'x EV/EBITDA x ' + fy + ' EBITDA ' + fmt(m.f.ebitda) + ' = ' + fmt(a.eve * m.f.ebitda) + ', less net debt ' + fmt(fix.nd) + '.');
+    out('efcf', fmt(m.efcf), a.pfcf + 'x P/FCF x ' + fy + ' free cash flow ' + fmt(m.f.fcf) + '. A cross-check: it is not in the price.');
+
+    /* cash flow value: both terminal-value methods side by side; the selected one is the headline */
+    var exit = a.method === 'exit', sel = exit ? m.eqx : m.eqg, na = function (v, f) { return v === null ? 'n/a' : (f || fmt)(v); };
+    out('dcf', sel === null ? 'n/a' : cad(sel), exit
+      ? 'Free cash flow to ' + ty + ' discounted at ' + p1(a.dr) + ' (' + fmt(m.pv) + ') plus ' + a.xm + 'x ' + ty + ' EBITDA ' + fmt(m.te) + ' discounted (' + fmt(m.tvx * m.df) + '), less net debt ' + fmt(fix.nd) + wd + '.'
+      : 'Free cash flow to ' + ty + ' discounted at ' + p1(a.dr) + ' (' + fmt(m.pv) + ') plus the ' + ty + ' free cash flow growing ' + p1(a.lg) + ' for ever, discounted (' + na(m.tvg === null ? null : m.tvg * m.df) + '), less net debt ' + fmt(fix.nd) + wd + '.');
+    var dd = sel === null ? null : sel - m.price;
+    out('dcfnote', (exit ? a.xm + 'x ' + ty + ' EBITDA' : p1(a.lg) + ' growth for ever from ' + ty) + ', discounted at ' + p1(a.dr) +
+      (dd === null ? ' · pick FY2027 or later for this method' : ' · ' + cad(Math.abs(dd)) + (dd >= 0 ? ' above' : ' below') + ' the price by multiples'));
+    var td = "padding: 8px; text-align: right; font-family: 'IBM Plex Mono', monospace", th = 'padding: 8px; text-align: left; font-weight: 600';
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    var row = function (label, x, g, hx, hg, bold) {
+      var c2 = function (v, h, on) { return '<td' + (h ? ' data-how="' + esc(h) + '"' : '') + ' style="' + td + (bold ? '; font-weight: 600' : '') + (on ? '; background: #FFFBEB' : '') + '">' + v + '</td>'; };
+      return '<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="' + th + (bold ? '; font-weight: 600' : '') + '">' + label + '</th>' + c2(x, hx, bold && exit) + c2(g, hg, bold && !exit) + '</tr>';
+    };
+    var hpv = 'Unlevered free cash flow of each year to ' + ty + ' (EBITDA less cash tax at ' + p1(a.ctax) + ' of EBIT, less the rise in working capital, less capital spending), discounted at ' + p1(a.dr) + ' a year from Jun 30, 2026.';
+    q('[data-out="dcfrows"]').innerHTML =
+      row('Present value of free cash flow to ' + ty, fmt(m.pv), fmt(m.pv), hpv, hpv) +
+      row('Terminal value at ' + ty, fmt(m.tvx), na(m.tvg), a.xm + 'x ' + ty + ' EBITDA ' + fmt(m.te) + '.',
+        m.tvg === null ? 'Needs a forecast year and a discount rate above the growth rate.' : ty + ' free cash flow ' + fmt(m.tu) + ' x (1 + ' + p1(a.lg) + ') / (' + p1(a.dr) + ' − ' + p1(a.lg) + ').') +
+      row('Enterprise value', fmt(m.evx), na(m.evg), 'Present value of free cash flow ' + fmt(m.pv) + ' plus terminal value ' + fmt(m.tvx) + ' x discount factor ' + m.df.toFixed(4) + '.',
+        m.evg === null ? '' : 'Present value of free cash flow ' + fmt(m.pv) + ' plus terminal value ' + fmt(m.tvg) + ' x discount factor ' + m.df.toFixed(4) + '.') +
+      row('Less net debt' + (sh ? ' and write-down' : ''), '(' + fmt(fix.nd + m.short) + ')', m.evg === null ? 'n/a' : '(' + fmt(fix.nd + m.short) + ')',
+        'Net debt ' + fmt(fix.nd) + (sh ? ' plus the write-down of ' + fmt(m.short) : '') + '.', '') +
+      row('Equity value', fmt(m.eqx), na(m.eqg), 'Enterprise value ' + fmt(m.evx) + ' less ' + fmt(fix.nd + m.short) + '.', m.eqg === null ? '' : 'Enterprise value ' + fmt(m.evg) + ' less ' + fmt(fix.nd + m.short) + '.', true) +
+      row('What it implies', m.gx === null ? 'n/a' : p1(m.gx * 100) + ' growth for ever', m.xg === null ? 'n/a' : m.xg.toFixed(1) + 'x ' + ty + ' EBITDA',
+        'The growth rate at which the perpetuity method gives the same terminal value as the exit multiple.', 'The terminal value of the perpetuity method as a multiple of ' + ty + ' EBITDA.');
+
+    /* write-down grid: price after the write-down, at the weighted average above */
+    var steps = [0, 10, 20, 30, 40, 50], hs = 'padding: 6px; text-align: right; font-weight: 500';
+    q('[data-out="wdhead"]').innerHTML = '<tr data-no-source style="color: #475467"><th scope="col" style="padding: 6px; text-align: left; font-weight: 600">WIP ↓ · inventory →</th>' + steps.map(function (s) { return '<th scope="col" style="' + hs + '; font-weight: 600">' + s + '%</th>'; }).join('') + '</tr>';
+    q('[data-out="wdrows"]').innerHTML = steps.map(function (w) {
+      return '<tr style="border-top: 1px solid #EEF0F3"><th scope="row" data-no-source style="padding: 6px; text-align: left; font-weight: 600">' + w + '%</th>' + steps.map(function (s) {
+        var v = m.wavg - (w / 100 * fix.wip0 + s / 100 * fix.inv0), on = near(a.wipwd, w) && near(a.invwd, s), client = w === 20 && s === 20;
+        return '<td data-how="' + esc(fmt(m.wavg) + ' less ' + w + '% of work in progress ' + fmt(fix.wip0) + ' and ' + s + '% of inventory ' + fmt(fix.inv0) + '.') +
+          '" style="padding: 6px; text-align: right; font-family: \'IBM Plex Mono\', monospace' + (on ? '; background: #101828; color: #FFFFFF; font-weight: 600' : (client ? '; background: #FFF4E5; font-weight: 600' : '')) + '">' + fmt(v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var wc30 = fix.nwc0 - 0.2 * (fix.wip0 + fix.inv0);
+    out('wdnote', (sh ? 'Operating working capital of ' + cad(fix.nwc0) + ' becomes ' + cad(fix.nwc0 - m.short) + ' after the write-down you set (' + cad(m.short) + ').'
+      : 'Operating working capital is ' + cad(fix.nwc0) + ' with no write-down; at 20% on both it would be ' + cad(wc30) + '.') +
+      ' The shaded cell is the client\u2019s working assumption of 20% on both; the dark cell is what you set.');
+
+    var ys = m.ys.slice(0, a.horizon), thp = 'padding: 6px 8px; text-align: right; font-weight: 600', tdp = 'padding: 6px 8px; text-align: right; font-family: \'IBM Plex Mono\', monospace';
+    q('[data-out="pathhead"]').innerHTML = '<th scope="col" style="padding: 6px 8px; text-align: left; font-weight: 600">Line</th><th scope="col" style="' + thp + '; font-weight: 600">FY2026</th>' +
+      ys.map(function (y) { return '<th scope="col" style="' + thp + '; font-weight: 600">FY' + y.fy + (String(y.fy) === a.year ? ' ●' : '') + (y.fy === a.tyear ? ' ◆' : '') + '</th>'; }).join('');
+    var line = function (label, first, pick, pct) {
+      return '<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 6px 8px; text-align: left; font-weight: 600">' + label + '</th><td style="' + tdp + '">' + first + '</td>' +
+        ys.map(function (y) { var v = pick(y); return '<td style="' + tdp + '">' + (pct ? v.toFixed(1) + '%' : fmt(v)) + '</td>'; }).join('') + '</tr>';
+    };
+    q('[data-out="pathrows"]').innerHTML =
+      line('Revenue', fmt(fix.rev0), function (y) { return y.rev; }) +
+      line('Revenue growth', '', function (y) { return y.g; }, true) +
+      line('EBITDA', fmt(fix.ebitda0), function (y) { return y.ebitda; }) +
+      line('EBITDA margin', baseMargin.toFixed(1) + '%', function (y) { return y.m; }, true) +
+      line('Net income', fmt(fix.ni0), function (y) { return y.ni; }) +
+      line('Free cash flow', '', function (y) { return y.fcf; }) +
+      line('Cumulative free cash flow', '', function (y) { return y.cum; }) +
+      line('Free cash flow before interest · for the cash flow value', '', function (y) { return y.ufcf; }) +
+      '<tr><td colspan="' + (ys.length + 2) + '" style="padding: 6px 8px; font-size: 12px; color: #475467">● forward year for the multiples · ◆ terminal year for the cash flow value</td></tr>';
+    var w = a.wpe + a.wps + a.wev, warn = q('[data-out="warn"]'), msg = [];
+    if (Math.abs(w - 100) > 0.01) msg.push('The three weights add to ' + w.toFixed(1) + '%. They must add to 100%.');
+    if (!exit && a.tyear > 2026 && a.dr <= a.lg) msg.push('The discount rate must be above the long-run growth rate for the perpetuity method.');
+    warn.style.display = msg.length ? 'block' : 'none'; warn.textContent = msg.join(' ');
+    keepForTab(a, m, c);
+    return a;
+  }
+  root.addEventListener('input', render);
+  root.addEventListener('change', function (e) {
+    if (e.target.matches && e.target.matches('[data-in="horizon"]')) fillTerminal(parseInt(e.target.value, 10) || 3, parseInt(q('[data-in="tyear"]').value, 10) || DEF.tyear);
+    render();
+  });
+  root.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-preset]'), wd = e.target.closest('[data-wd]');
+    if (p) { defaults(); applyPreset(presets[p.getAttribute('data-preset')]); render(); }
+    else if (wd) { var s = parseFloat(wd.getAttribute('data-wd')); setField('wipwd', s); setField('invwd', s); render(); }
+  });
+  document.addEventListener('mna:carry', function (e) {   // the client's price changed on this page's bar or was put back
+    var c = (e.detail && typeof e.detail.client === 'number' && e.detail.client > 0) ? e.detail.client : wpClient;
+    if (Math.abs(boxes.client.get() - c) > 0.5 && document.activeElement !== q('[data-in="client"]')) { boxes.client.set(c); render(); }
+  });
+  q('[data-export]').addEventListener('click', function () {
+    var a = read(), years = [];
+    for (var i = 0; i < a.horizon; i++) years.push({ g: a.g[i], m: a.m[i] });
+    var body = { years: years, year: a.year, tyear: String(a.tyear), method: a.method, levers: {} };   // the starting figures are the server's own, from the workpaper
+    ['pe', 'ps', 'eve', 'pfcf', 'wpe', 'wps', 'wev', 'wipwd', 'invwd', 'fees', 'debt', 'client', 'dr', 'xm', 'lg', 'ctax'].forEach(function (k) { body.levers[k] = a[k]; });
+    out('exportmsg', 'Preparing the workbook…');
+    fetch('/api/export/model', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (r.status === 401) { location.href = '/auth/login?next=' + encodeURIComponent(location.pathname); throw new Error('sign in'); }
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.href = url; link.download = 'Project_Thermostat_your_case_model_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        out('exportmsg', 'Downloaded.');
+      })
+      .catch(function (e) { out('exportmsg', 'Could not build the workbook (' + e.message + ').'); });
+  });
+
+  /* start: defaults and the base case, then whatever this browser tab last held */
+  defaults(); applyPreset(presets.base);
+  var st = C.get(), kept = st.dash;
+  if (typeof st.client === 'number' && st.client > 0) boxes.client.set(st.client);
+  if (kept && kept.preset && presets[kept.preset]) applyPreset(presets[kept.preset]);
+  else if (kept && kept.g && kept.m) {
+    NUMS.forEach(function (k) { if (typeof kept[k] === 'number') setField(k, kept[k]); });
+    for (var y = 0; y < MAXY; y++) { if (typeof kept.g[y] === 'number') setField('g' + y, kept.g[y]); if (typeof kept.m[y] === 'number') setField('m' + y, kept.m[y]); }
+    if (/^202[789]$/.test(kept.year)) q('[data-in="year"]').value = kept.year;
+    if (kept.method === 'perp' || kept.method === 'exit') q('[data-in="method"]').value = kept.method;
+    if ([3, 5, 8, 10].indexOf(kept.horizon) >= 0) q('[data-in="horizon"]').value = String(kept.horizon);
+    fillTerminal(parseInt(q('[data-in="horizon"]').value, 10), parseInt(kept.tyear, 10) || DEF.tyear);
+    boxes.fees.set(kept.fees || 0); boxes.debt.set(kept.debt || 0);
+  }
+  render();
+})();
+</script>

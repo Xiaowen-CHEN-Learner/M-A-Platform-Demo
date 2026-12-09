@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Templates &amp; checklists — Diligence Workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Workspace" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Projects</a>
+<a href="Repository.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Deal repository</a>
+<a href="Templates.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600">Templates &amp; checklists</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Diligence Workspace</span><h1 style="margin: 0; font-size: 26px; font-weight: 700">Templates &amp; checklists</h1><span style="font-size: 12px; color: #475467; font-family: 'IBM Plex Mono', monospace">Reusable across projects · built from the Project Thermostat pilot</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #D0D5DD; font: inherit; font-weight: 600; color: #475467">New template</button></div></header>
+
+<section aria-labelledby="s2-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s2-h" style="margin: 0; font-size: 16px; font-weight: 600">Workpaper templates</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Template</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Module</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Structure</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Proven on</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Financial data pack</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">04</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">README · Facts (one row per reported number) · Wide (rebuilt by SUMIFS) · Checks · Combined · QoE_Issues · ModelInputMap</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Project Thermostat v01</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Comparables sheet</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">06</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">README · Peers · Transactions · Benchmarks · Exclusions · Sources</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Project Thermostat v01</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Acquisition model</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">05</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Reference workbook; Base, Downside, Upside cases; returns and debt schedule</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Template</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Seller question and document list</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">03 / 04</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">One row per QoE issue: finding, why it matters, request, priority, status</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Project Thermostat (13 questions)</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">IC memo</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">10</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Summary · business · fit · financials · QoE · valuation · comparables · legal · workforce · risks</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Outline only</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s3-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s3-h" style="margin: 0; font-size: 16px; font-weight: 600">Naming and versioning</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Rule</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Detail</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">File name</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">MNA_[SECTION]_[DELIVERABLE]_[STAGE]_v##_[INITIALS]</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Stages</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">draft → review → final</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">New version</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Copy to the next version number; move the prior one to 99_Archive. Never overwrite.</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Format</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Native Google formats; Office copies on request</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Change log line</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">[Date] · [Workstream] · [What Changed] · [Approved By]</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s4-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s4-h" style="margin: 0; font-size: 16px; font-weight: 600">Evidence status vocabulary</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Meaning</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">verified_public_record</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Regulator, filing or a party&#x27;s own press release</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">company_claim</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">The firm&#x27;s own website, teaser or posting</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">management_provided_unreconciled</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Seller figures not yet tied to tax returns, bank statements or a ledger</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">requires_verification</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not yet checked, or an assumption</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">secondary_report</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Third-party commentary; never used in valuation</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">not_found_in_scoped_search</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Searched the defined sources; nothing found</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">unverified_allegation</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Reported but unproven; never shown as fact</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s5-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s5-h" style="margin: 0; font-size: 16px; font-weight: 600">Project intake checklist</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Step</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Check</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Owner</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">1</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Code the target; record the anonymity rule for the project</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Deal lead</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">2</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Confirm NDA status and what it allows (hosting, AI processing)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Deal lead</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">3</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Classify data: T1 public, T2 confidential, T3 restricted</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Deal lead</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">4</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">If personal information arrives: the agreement and the assessment privacy law requires, before it is shared or moved</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Counsel</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">5</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">File seller documents in 01_Research_and_Notes; log the change</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Analyst</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">6</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Extract facts to the data pack; run checks</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Document intelligence (Claude)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s6-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s6-h" style="margin: 0; font-size: 16px; font-weight: 600">QoE checklist</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Area</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Standard question</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Revenue</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Trend, run-rate, backlog, customer concentration</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Margin</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Job-level margin; pricing vs mix vs cut-off</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Working capital</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AR aging, WIP by job, inventory count; normal peg</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Liquidity</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AP aging, supplier terms, credit line and covenants</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Owner flows</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Dividends, shareholder loans, related parties, owner pay</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Debt</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Agreements, guarantees, change of control, payoff letters</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Intercompany and structure</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Entity chart; balances mirror</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">EBITDA definition</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Which add-backs; seller bridge</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Normalization</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">One-off and owner costs, approved at G3</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Taxes</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Returns, assessments, loss carryforwards</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Source quality</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Accountant&#x27;s engagement level; year-ends</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Recurring revenue</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Split by type; renewal rates</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s6b-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s6b-h" style="margin: 0; font-size: 16px; font-weight: 600">Ledger-level QoE at disclosure</h2>
+<p style="margin: 0; line-height: 1.55">Books and records to request when the seller discloses, each tied to the test it feeds. Ask for accounting-software exports, not PDFs. Request totals or role-coded versions first: most tests need totals, not names.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Request</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Document</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Feeds</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-01</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Trial balances, monthly</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">All tests; ties the ledger to the statements</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-02</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">General ledger detail, all accounts</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Proof of cash; EBITDA definition; adjustments</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-03</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Bank and credit-line statements, every account</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Proof of cash</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-04</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Month-end bank reconciliations</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Proof of cash</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-05</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Accountant's year-end entries and final statements</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Replaces preliminary figures</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-06</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Fixed asset register, amortization by asset</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">EBITDA definition; capex run-rate</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-07</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">WIP schedule by job (% complete, billed, holdback)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Working-capital peg; revenue recognition</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-08</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Inventory count sheets and valuation</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Working-capital peg</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-09</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AR aging, holdbacks separate</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Working-capital peg; revenue quality</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-10</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">AP aging and supplier terms</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Working-capital peg; supplier stretch</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-11</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Payroll totals by month (no names)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Payroll adjustments</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-12</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Source-deduction remittance statements</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Payroll; unpaid remittances as debt-like</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-13</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Sales tax returns and payments</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Revenue tie-out; sales tax treatment</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-14</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Income tax returns and assessments</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Revenue tie-out; tax exposure</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-15</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Loan statements, payoff letters, covenant certificates</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Debt-like items; net debt</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-16</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Intercompany and related-party reconciliation</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Debt-like items; combined view</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-17</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owner pay, withdrawals and personal expenses, by role</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Normalization; owner balances</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-18</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Monthly revenue split: billed vs WIP, by type</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Revenue quality; recurring share</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-19</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Backlog and signed-not-started contracts</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Run-rate; forecast base</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">LR-20</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Reconciliations for balances with unexpected signs</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Misposting review; net debt</td></tr>
+</tbody>
+</table>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Template</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">What it does</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Proof of cash</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">24 months of bank receipts and payments against the ledger, then cash receipts tied to reported revenue</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Working-capital peg</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Monthly trade working capital (receivables, holdbacks, WIP, inventory, prepaids less payables, accruals, advances); peg = average of the last 12 month-ends</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Debt-like items</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Every debt and debt-like item at the reference date, with the document that confirms it</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">EBITDA definition</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Which amortization is added back, tested on the fixed asset register and ledger</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467; line-height: 1.5">First used on Project Thermostat: MNA_Data_ProjectThermostatDisclosureReview_draft_v01_AP (LedgerRequests, ProofOfCash, NWCPeg, DebtLike and EBITDAQuestion tabs), with each request tied to its QoE question. Payroll, owner and bank files can hold personal information: nothing is uploaded until the privacy sign-off.</p>
+</section>
+
+
+<section aria-labelledby="integ-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="integ-h" style="margin: 0; font-size: 16px; font-weight: 600">Post-close integration checklist</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Area</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">What to plan</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Client system</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Customers</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Load customer and site list; assign account owners</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">CRM</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Open jobs</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Move open jobs, WIP and schedules</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Project management</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Estimating</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Align price lists and quote templates</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Takeoffs and quotes</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Pipeline</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Bring open opportunities into one pipeline</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Sales management</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Books</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Map chart of accounts; first month-end close</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Accounting</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">People</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Licences, certifications and payroll cut-over</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Workforce</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not started</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Generic checklist for any deal. Fill it from the client systems after close; never before signing.</p>
+</section>
+
+
+<section aria-labelledby="s7-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s7-h" style="margin: 0; font-size: 16px; font-weight: 600">Gate checklists</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Gate</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Closes when</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">G1 · Architecture, privacy &amp; source permissions</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Workbook hash verified; residency position confirmed by counsel; client file-storage country known; data-handling policy; approver roles</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">G2 · Historical &amp; model inputs</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Facts reviewed; checks pass; seller documents received; model set up for the deal</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">G3 · Material adjustments &amp; valuation</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">EBITDA definition, normalization and owner-flow treatment approved</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">G4 · Production release &amp; IC memo</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G1–G3 closed; no open critical exceptions; red-team sign-off</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

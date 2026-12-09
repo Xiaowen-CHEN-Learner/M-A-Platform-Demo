@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leadership &amp; key people — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Project Thermostat / Leadership &amp; key people</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Leadership &amp; key people · DEF + UVW</h1>
+<span style="font-size: 12px; color: #475467; font-family: 'IBM Plex Mono', monospace">Source: data pack v01 (signals only) · no leadership information received</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #D0D5DD; font: inherit; font-weight: 600; color: #475467">Send questions (G2)</button></div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>What leaves with the owners, and who runs it after close?</b> In a small owner-run business, customers, pricing and licences often sit with one or two people. Nothing here is assessed yet; the package only shows signals.</span>
+</div>
+
+<section aria-label="Key questions" style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">Owners and managers</span><span style="font-size: 20px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">Not disclosed</span><span style="font-size: 12px; color: #475467">No org chart in the package (L-01)</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">Other ventures</span><span style="font-size: 20px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">Signals only</span><span style="font-size: 12px; color: #475467">Two entities, intercompany, owner flows (L-03)</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">Licences held personally</span><span style="font-size: 20px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">Not disclosed</span><span style="font-size: 12px; color: #475467">Right to operate may depend on a named person (L-04)</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">Transition plan</span><span style="font-size: 20px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">Not disclosed</span><span style="font-size: 12px; color: #475467">Owner intentions after close (L-06)</span></div>
+</section>
+
+<section aria-labelledby="lead-sig-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="lead-sig-h" style="margin: 0; font-size: 16px; font-weight: 600">Signals in the package</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Signal</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">What it may mean</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Where</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Evidence status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Two entities in the package (DEF and UVW)</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owners run more than one business; time and loyalties may be split</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Financials</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FEF3C7; color: #92400E; white-space: nowrap">management_provided_unreconciled</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Intercompany balance with no mirror (FY2022 UVW advance to parent)</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Money moves between owner entities; related-party dealings</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Financials · Q-08</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FEF3C7; color: #92400E; white-space: nowrap">management_provided_unreconciled</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Owner flows: dividends and shareholder balances</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owner economics sit partly outside salaries</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Financials · Q-06</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FEF3C7; color: #92400E; white-space: nowrap">management_provided_unreconciled</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Owner pay not disclosed</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Adjusted EBITDA depends on normalizing it</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Workforce · Q-10</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">requires_verification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Signals are from the seller data pack v01 and are unreconciled. None identifies a person.</p>
+</section>
+
+<section aria-labelledby="lead-dep-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="lead-dep-h" style="margin: 0; font-size: 16px; font-weight: 600">Key-person dependency map</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Area</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Question</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Customer relationships</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Who owns the top 10 accounts and service contracts?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Pricing and quoting</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Who prices jobs and approves quotes?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Scheduling and field supervision</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Who runs daily dispatch and site supervision?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Supplier terms</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Are supplier accounts and terms tied to an owner?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Licences and certifications</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Is any licence or certification held in a person&#x27;s name?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Banking and guarantees</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Do owners personally guarantee the debt or credit line?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Not assessed</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="lead-q-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="lead-q-h" style="margin: 0; font-size: 16px; font-weight: 600">Questions for the seller (draft)</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">ID</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Question</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Why it matters</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-01</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Org chart with roles, tenure and time spent, by entity</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Who actually runs the business</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-02</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Second-tier managers and their tenure</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Depth below the owners</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-03</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Other businesses the owners own or manage, and any dealings with DEF or UVW</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Focus, related parties, non-compete scope</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-04</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Licences and certifications held personally, and what happens if that person leaves</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Right to operate after close</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-05</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Personal guarantees on debt, leases or bonds</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Release at closing; payoff terms (Q-07)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-06</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owners&#x27; plans after close: stay, transition length, role</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Transition, earnout and retention terms</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-07</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Owner pay and benefits by person, by year</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Normalization in the QoE bridge (Q-10)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">L-08</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Willingness to sign a non-compete and non-solicit</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Protects customers and staff</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Not sent</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Held until G2. Ask counsel first: answers will contain personal information (see the data-location memo).</p>
+</section>
+
+<section aria-labelledby="lead-feed-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="lead-feed-h" style="margin: 0; font-size: 16px; font-weight: 600">How findings feed the deal</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Finding</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Feeds</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Owner pay</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">QoE bridge: owner pay normalization (Financials)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Pending</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Key-person dependency</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Deal terms: transition period, earnout, retention</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Pending</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Other ventures and related parties</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Legal: related-party review, non-compete scope</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Pending</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Licences held personally</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Closing condition: licence transfer or new qualified person</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Pending</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Personal guarantees</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Closing: release and payoff</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Pending</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">No names or personal details are recorded on this screen. Findings are kept on the Drive, after the privacy steps in the data-handling policy.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

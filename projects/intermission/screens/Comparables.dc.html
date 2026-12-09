@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comparables · Project Intermission</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font: 14px/1.55 Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Intermission</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Intermission</span><span style="font-size: 12px; color: #98A2B3">Cinema acquisition · fictional coursework scenario</span></a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="../Settings.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+<a href="QA.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Q&amp;A</a>
+<a href="Sources.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Sources</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Fictional scenario for coursework. ABC Cinemas, XYZ Realty, Buyer Co. and the peers are invented. Market data is real and cited.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Client: Buyer Co. / Deals / Project Intermission</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Comparables · cinema peers in New York, Westchester and New Jersey</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="padding: 6px 10px; border-radius: 999px; background: #E8EEFC; color: #1E40AF; font-weight: 600; font-size: 12px">Coursework · pre-G1</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Cinemas · Northern NJ, Westchester, Central NJ</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Fictional scenario</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Open comparables sheet</button>
+</div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>No regional deal multiple yet.</b> No cinema sale in this region discloses a price. The ranges below are broker and adviser rules of thumb: they set the width of the price range on Valuation and model and are not evidence of what this deal should cost.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">ABC adjusted EBITDA margin</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">9.7%</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">FY2025, $915,820 on $9,450,000</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">MNA_Data_ProjectIntermission_PriceScenarios_v02 › History</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Public Circuit A margin</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">18.5%</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">U.S. segment FY2025, derived by us</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Source S4</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">ABC film rent</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">53.0%</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">Of admissions. Circuit A: 58.0% (Q-13)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Seller summary · S4</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Site 1 rent below market</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">$180,000</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">A year, $380,000 paid against $560,000 (Q-02)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Rent schedule · analyst estimate</span>
+</div>
+</div>
+
+<section aria-labelledby="peers-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="peers-h" style="margin: 0; font-size: 16px; font-weight: 600">Closest peers · nine fictional · 88 screens</h2><a href="Geography.dc.html" style="font-size: 13px; font-weight: 600">See the map</a></div>
+<p style="margin: 0; font-size: 13px; color: #475467">Invented for the scenario to give local context. They are not priced and carry no financials.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">ID</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Peer</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Region</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Screens</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Format</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Label</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-01</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 1</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Westchester</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">14</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Dine-in premium multiplex</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-02</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 2</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Westchester</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">8</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Independent multiplex</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-03</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 3</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Westchester</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">5</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Arthouse</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-04</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 4</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Northern NJ</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">12</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Family-owned multiplex</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-05</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 5</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Northern NJ</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">10</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Dine-in</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-06</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 6</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Northern NJ</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">6</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Nonprofit arthouse</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-07</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 7</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Central NJ</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">16</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Regional chain site</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-08</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 8</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Central NJ</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">8</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Independent multiplex</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">CP-09</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Peer 9</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">New York City</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">9</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Boutique</td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">fictional_scenario</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">How many ABC patrons live near each peer has not been measured. Each region is on <a href="Geography.dc.html" style="font-weight: 600">Reputation and geography</a>.</p>
+</section>
+
+<section aria-labelledby="circuit-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="circuit-h" style="margin: 0; font-size: 16px; font-weight: 600">A public circuit as a yardstick</h2>
+<p style="margin: 0; font-size: 13px; color: #475467">Public Circuit A is a listed national chain. Its U.S. segment for FY2025 is the closest published benchmark for how a scaled operator earns money.<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S4</a></p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Measure</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Public Circuit A, U.S. FY2025</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">ABC FY2025</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Reading</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Average ticket</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">$10.52</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">$12.60</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">ABC prices higher, as expected in this region</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Concessions per patron</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">$8.30</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">$9.10</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">ABC above, plausible for a boutique format</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Film rental as % of admissions</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">58.0% (derived, includes advertising)</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">53.0%</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">ABC is lower. Booking terms need checking (Q-13)</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Concession cost as % of concession sales</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">18.9% (derived)</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">20.0%</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Close</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Adjusted EBITDA margin</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">18.5% (derived)</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">9.7%</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Scale and rents explain much of the gap</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Capex</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">$161.4M, about 6% of revenue (derived)</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5"><span style="font-family: 'IBM Plex Mono', monospace">3.5% of revenue modeled</span></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">ABC's catch-up is priced separately (Q-04)</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Derived ratios are calculated by us from reported figures. Attendance was 120.3M and revenue $2,502.2M for the segment.<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S4</a></p>
+</section>
+
+<section aria-labelledby="yard-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="yard-h" style="margin: 0; font-size: 16px; font-weight: 600">What private sales have traded at</h2><a href="Model.dc.html" style="font-size: 13px; font-weight: 600">Open the model</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Yardstick</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Range</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">How the model uses it</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Adjusted EBITDA multiple, small theaters</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">3x to 6x<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S18</a></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Base 5.0x on FY2026E, tested 4x to 6x</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Price per screen</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">$200,000 to $500,000<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S18</a></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Base $330,000, tested $250,000 to $400,000</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Revenue multiple</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">0.3x to 0.6x<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S18</a></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Cross-check only</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Private deals 2012 to 2016 (median MVIC/EBITDA)</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">9.3x, range 7.4x to 11.3x<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S19</a></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Dated and larger deals. Not used</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap">Public Circuit A EV/EBITDA</th><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">about 10.5x<a href="Sources.dc.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-decoration: none; color: #2A55B8; border: 1px solid #E4E7EC; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px">S5</a></td><td style="padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5">Scale, liquidity and balance sheet differ. Not used</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">The multiple and per-screen inputs are on the Assumptions sheet of MNA_Data_ProjectIntermission_PriceScenarios_v02. They come from broker guides and a valuation firm, not from closed transactions in this region.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

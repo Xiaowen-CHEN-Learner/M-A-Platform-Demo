@@ -1,0 +1,6 @@
+.git
+.github
+site
+**/__pycache__
+infra
+*.md

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deal overview — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Client: Building Controls Company / Deals / Project Thermostat</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">DEF / UVW — deal overview</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="padding: 6px 10px; border-radius: 999px; background: #E8EEFC; color: #1E40AF; font-weight: 600; font-size: 12px">Pilot · pre-P1</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">HVAC, refrigeration, maintenance · Alberta</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #EEF0F3; color: #344054; font-size: 12px">Redacted seller data</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Export brief</button>
+</div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>Seller-provided, unreconciled.</b> Figures come from redacted FY2022–FY2025 statements and the seller's FY2026 account-level statements (status <span style="font-family: 'IBM Plex Mono', monospace">management_provided_unreconciled</span>), not yet tied to tax returns, bank statements or the GL. The price below is an indicative analyst estimate; the gated valuation has not been run.</span>
+</div>
+
+<div id="live-slot"></div>
+
+<section aria-labelledby="price-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="price-h" style="margin: 0; font-size: 16px; font-weight: 600">Indicative price · base, bull and bear cases</h2><a href="Model.dc.html" style="font-size: 13px; font-weight: 600">Open the model</a></div>
+<div data-case="base" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #FFFFFF; border: 1px solid #101828; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #344054">Base case · price for 100% of DEF + UVW · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">C$3,671,443</span>
+<span style="font-size: 13px; color: #475467">Enterprise value C$5,707,668 · 5.6x FY2026 EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required C$3,671,443 · no new borrowing assumed</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="base">C$328,557</span> <span data-cp="dir" data-of="base">below</span> the client's <span data-cp="price">C$4,000,000</span> (<span data-cp="pct" data-of="base">−8.2%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the base price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Revenue grows 4.0% a year for three years:</b> from C$11,743,070 in FY2026 to C$13,209,357 in FY2029, with the buyer owning the business. FY2026 actual growth was +29.6%, including a C$1,046,656 change in work in progress (Q-15).</li>
+<li style="line-height: 1.5"><b>EBITDA margin rises from 8.6% to 9.4%, 10.2% then 11.0%:</b> FY2029 EBITDA of C$1,453,029, with all amortization added back, and net income of C$1,032,339.</li>
+<li style="line-height: 1.5"><b>Three multiples on FY2029 figures, weighted one third each:</b> 3.8x P/E gives C$3,922,889; 0.24x P/S gives C$3,170,246; 4.1x EV/EBITDA gives C$5,957,420 of enterprise value, or C$3,921,195 after net debt.</li>
+<li style="line-height: 1.5"><b>Net debt of C$2,036,225 is deducted:</b> line of credit and term debt less cash at Jun 30, 2026.</li>
+<li style="line-height: 1.5"><b>Everything else is held:</b> interest and working-capital ratios at FY2026; amortization at its FY2025 ratio to revenue and income tax at the FY2025 effective rate, because FY2026 has no amortization and no DEF income tax booked (Q-16). Capital expenditure equals amortization, debt is not repaid and no dividends are paid.</li>
+</ol>
+</div>
+</div>
+<div data-case="bull" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #DCFCE7; border: 1px solid #166534; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #166534">Bull case · price for 100% of DEF + UVW · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">C$4,606,072</span>
+<span style="font-size: 13px; color: #475467">Enterprise value C$6,642,298 · 6.6x FY2026 EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required C$4,606,072 · no new borrowing assumed</span>
+<span style="font-size: 13px; color: #475467">+25.5% against the base case</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="bull">C$606,072</span> <span data-cp="dir" data-of="bull">above</span> the client's <span data-cp="price">C$4,000,000</span> (<span data-cp="pct" data-of="bull">+15.2%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the bull price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Revenue grows 6.0%, 8.0% then 8.0%:</b> from C$11,743,070 in FY2026 to C$14,518,944 in FY2029, after consolidation into the buyer's group.</li>
+<li style="line-height: 1.5"><b>EBITDA margin rises from 8.6% to 10.0%, 11.4% then 12.3%:</b> FY2029 EBITDA of C$1,785,830, with all amortization added back, and net income of C$1,328,419.</li>
+<li style="line-height: 1.5"><b>The same three multiples on FY2029 figures, weighted one third each:</b> 3.8x P/E gives C$5,047,992; 0.24x P/S gives C$3,484,547; 4.1x EV/EBITDA gives C$7,321,904 of enterprise value, or C$5,285,678 after net debt.</li>
+<li style="line-height: 1.5"><b>Net debt and everything else as in the base case:</b> net debt of C$2,036,225 is deducted; interest, working-capital ratios, amortization and the tax rate are held the same way.</li>
+</ol>
+</div>
+</div>
+<div data-case="bear" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 260px; background: #FDE7E7; border: 1px solid #991B1B; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #991B1B">Bear case · price for 100% of DEF + UVW · equity value</span>
+<span style="font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">C$2,450,522</span>
+<span style="font-size: 13px; color: #475467">Enterprise value C$4,486,747 · 4.4x FY2026 EBITDA</span>
+<span style="font-size: 13px; color: #475467">Buyer equity required C$2,450,522 · no new borrowing assumed</span>
+<span style="font-size: 13px; color: #475467">−33.3% against the base case</span>
+<span style="font-size: 13px; color: #475467"><span data-cp="gap" data-of="bear">C$1,549,478</span> <span data-cp="dir" data-of="bear">below</span> the client's <span data-cp="price">C$4,000,000</span> (<span data-cp="pct" data-of="bear">−38.7%</span>)</span>
+<a href="Model.dc.html" style="font-size: 13px; font-weight: 600">See how this price is built</a>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">What the bear price assumes</span>
+<ol style="margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li style="line-height: 1.5"><b>Revenue stays at the FY2026 level:</b> C$11,743,070 in each of FY2027, FY2028 and FY2029.</li>
+<li style="line-height: 1.5"><b>EBITDA margin stays at 8.6%:</b> FY2029 EBITDA of C$1,012,859, the same as FY2026, and net income of C$635,982 once amortization is charged again.</li>
+<li style="line-height: 1.5"><b>The same three multiples on FY2029 figures, weighted one third each:</b> 3.8x P/E gives C$2,416,733; 0.24x P/S gives C$2,818,337; 4.1x EV/EBITDA gives C$4,152,720 of enterprise value, or C$2,116,495 after net debt.</li>
+<li style="line-height: 1.5"><b>Net debt and everything else as in the base case:</b> net debt of C$2,036,225 is deducted; interest, working-capital ratios, amortization and the tax rate are held the same way.</li>
+</ol>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">The three cases differ only in revenue growth and margin, so the difference between them comes from operations. They were re-based on 4 Oct 2026 at the valuation lead's direction, on the FY2026 actual: the growth rates and margin steps of 19 Sep 2026 now start from FY2026, the estimates cover FY2027 to FY2029 and the multiples apply to FY2029. On 19 Sep 2026, from FY2025, the base case was C$3,184,270. The FY2026 figures are as the seller reported them (Q-14 to Q-17); the DCF and LBO model on the Financials screen, which adjusts FY2026 for those questions, gives less: C$1,128,237 to C$2,442,186 in its Base (Street) scenario, at exit multiples of 4.0x to 6.0x. As a cross-check on cash flow from these same forecasts, 5.0x FY2029 EBITDA discounted at 18% gives C$3,909,783 in the base case, C$5,055,318 in the bull case and C$2,375,484 in the bear case; with growth in perpetuity instead, C$2,915,170 in the base case (<a href="Model.dc.html" style="font-weight: 600">Valuation &amp; model</a>). Open the model to see each case's income statement, balance sheet and cash flow, and the valuation matrices. In the deployed app, click a price to see the workpaper cell behind it. All three prices: workpaper MNA_Data_ProjectThermostatPriceScenarios_draft_v10_XC · <span style="font-family: 'IBM Plex Mono', monospace">requires_verification</span></p>
+</section>
+
+<section aria-labelledby="buy-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="buy-h" style="margin: 0; font-size: 16px; font-weight: 600">Our price against the client's price · buyer equity required · C$</h2><a href="Dashboard.dc.html" style="font-size: 13px; font-weight: 600">Open the adjustable dashboard</a></div>
+<div style="overflow-x: auto">
+<svg viewBox="0 0 960 140" width="100%" role="img" aria-labelledby="ffm-t ffm-d" style="display: block; height: auto; min-width: 640px; font-family: Inter, system-ui, sans-serif">
+<title id="ffm-t">Our price range against the client's price, equity value, C$</title>
+<desc id="ffm-d">Our price ranges from 2,450,522 in the bear case to 4,606,072 in the bull case, with the base case at 3,671,443. The client's price is 4,000,000.</desc>
+<path d="M300 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="300" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">0</text>
+<path d="M362 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="362" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">500k</text>
+<path d="M425 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="425" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">1,000k</text>
+<path d="M487 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="487" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">1,500k</text>
+<path d="M550 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="550" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">2,000k</text>
+<path d="M612 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="612" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">2,500k</text>
+<path d="M674 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="674" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">3,000k</text>
+<path d="M737 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="737" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">3,500k</text>
+<path d="M799 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="799" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">4,000k</text>
+<path d="M862 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="862" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">4,500k</text>
+<path d="M924 36V110" style="stroke: #EEF0F3; stroke-width: 1"></path>
+<text x="924" y="128" text-anchor="middle" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace">5,000k</text>
+<text x="0" y="73" style="font-size: 13px; font-weight: 700; fill: #101828">Our price</text>
+<text x="0" y="89" style="font-size: 12px; fill: #475467">Bear to bull · base marked</text>
+<rect x="606" y="66" width="269" height="18" rx="3" style="fill: #1D4ED8; stroke: #1D4ED8; stroke-width: 1.5"></rect>
+<path d="M758 62V88" style="stroke: #101828; stroke-width: 3"></path>
+<path d="M758 66V84" style="stroke: #FFFFFF; stroke-width: 1.5"></path>
+<path d="M799 22V110" style="stroke: #9A3412; stroke-width: 2; stroke-dasharray: 5 4"></path>
+<text x="600" y="79" text-anchor="end" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Bear 2,450,522</text>
+<text x="881" y="79" style="font-size: 12px; fill: #475467; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Bull 4,606,072</text>
+<text x="758" y="58" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #101828; font-family: 'IBM Plex Mono', monospace; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Base 3,671,443</text>
+<text x="805" y="32" style="font-size: 12px; font-weight: 600; fill: #9A3412; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round">Client's price · 4,000,000</text>
+</svg>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467">Bar runs from the bear case to the bull case; the dark mark is the base case. Each method's range is on <a href="Model.dc.html" style="font-weight: 600">Valuation &amp; model</a>.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Case</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Our price · equity value</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Buyer equity required</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">Client's indicative price</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Our price less client's</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; background: #FFF4E5; color: #7A2E0E">Difference</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #FFFFFF; border: 1px solid #101828"></span>Base case</th><td data-cpk="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">3,671,443</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">3,671,443</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">4,000,000</td><td data-cp="sgap" data-of="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">(328,557)</td><td data-cp="pct" data-of="base" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; background: #FFF4E5">−8.2%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #DCFCE7; border: 1px solid #166534"></span>Bull case</th><td data-cpk="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">4,606,072</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">4,606,072</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">4,000,000</td><td data-cp="sgap" data-of="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">606,072</td><td data-cp="pct" data-of="bull" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">+15.2%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top"><span style="display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #FDE7E7; border: 1px solid #991B1B"></span>Bear case</th><td data-cpk="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">2,450,522</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">2,450,522</td><td data-cp="price" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">4,000,000</td><td data-cp="sgap" data-of="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">(1,549,478)</td><td data-cp="pct" data-of="bear" style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap; background: #FFF4E5">−38.7%</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>Client's price.</b> <span data-cp="price">C$4,000,000</span> <span data-cp-src>is the price the client named on 4 Oct 2026 as where it may go; the valuation lead set it as the working figure on 5 Oct 2026.</span> It replaces the “around 3 million” given at the 6 Sep 2026 kickoff. The basis is taken as the valuation lead confirmed it for the earlier figure on 13 Sep 2026 (Canadian dollars, 100% of the equity, the existing debt comes with the business) and is still to be confirmed for this one. It is a working figure, not a confirmed price: in the deployed app, type another in the bar at the top of this screen or on the dashboard, and every comparison follows. At a client's price of <span data-cp="price">C$4,000,000</span>, with net debt of <span data-cpk="nd">C$2,036,225</span> staying in DEF / UVW, enterprise value is <span data-cp="ev">C$6,036,225</span>, or <span data-cp="evx">6.0x</span> FY2026 EBITDA, against 5.6x in our base case, 6.6x in our bull case and 4.4x in our bear case. <span style="font-family: 'IBM Plex Mono', monospace">company_claim</span></p>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>Debt and funding.</b> Existing debt stays with the business. The terms of the FY2026 loans are not disclosed (Q-20), so the forecast holds the line of credit and term debt at their Jun 30, 2026 balances and lets cash build. Debt is priced in: net debt of C$2,036,225 is deducted from enterprise value. No new acquisition borrowing or fees are assumed, so buyer equity required equals the price. If the existing net debt were repaid at closing instead, the buyer would fund C$5,707,668 in the base case.</p>
+<p style="margin: 0; font-size: 12px; color: #475467"><b>EBITDA and D&amp;A.</b> EBITDA adds back all amortization of tangible capital assets, as the client requires: C$10,890 in operating expenses (DEF's “Amortization of other tangible capital assets”, C$8,140, and UVW's amortization, C$2,750) and C$157,912 of vehicle, furniture and equipment amortization inside DEF's direct costs. FY2025 EBITDA is C$895,407; before the direct-cost add-back it was C$737,495. Working basis set by the valuation lead on 12 Sep 2026. The seller has not yet confirmed which amortization its teaser adds back (Q-09). FY2026 has no amortization booked, so its EBITDA of <span data-cpk="ebitda">C$1,012,859</span> is the same on either basis (Q-16). Workpaper: MNA_Data_ProjectThermostatPriceScenarios_draft_v10_XC · <span style="font-family: 'IBM Plex Mono', monospace">requires_verification</span></p>
+</section>
+
+<section aria-labelledby="why-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="why-h" style="margin: 0; font-size: 16px; font-weight: 600">Acquisition rationale</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Building Controls Company wants to expand its business into commercial HVAC service and to take on the platform that DEF / UVW has built.</p>
+<p style="margin: 0; font-size: 12px; color: #475467">Stated by the team for the client, 12 Sep 2026; the platform is the one the target built · <span style="font-family: 'IBM Plex Mono', monospace">company_claim</span>. Expected benefits are not yet quantified and are not in the price.</p>
+</section>
+
+<section aria-labelledby="kpi-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="kpi-h" style="margin: 0; font-size: 16px; font-weight: 600">Financial snapshot · FY2026 (year ended Jun 30, 2026)</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Combined revenue</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">C$11.74m</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">+29.6% vs FY2025 · DEF +32.7%, UVW +7.7% · includes C$1.05m of change in work in progress (Q-15)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">FY2026 data pack v01 · management_provided_unreconciled</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">EBITDA (all amortization added back)</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">C$1.01m</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">8.6% margin · no amortization booked, so one basis only (Q-16) · FY2025: C$895k, 9.9%</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">FY2026 data pack v01 · management_provided_unreconciled</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Maintenance (UVW) share of revenue</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">10.3%</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">Down from 12.4% in FY2025 · UVW revenue C$1.21m</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">FY2026 data pack v01 · management_provided_unreconciled</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">DEF days to collect</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">72</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">100 in FY2025 · 80 without the change in work in progress in revenue (Q-15)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">FY2026 data pack v01 · management_provided_unreconciled</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Paid out to owners</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">C$169k</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #9A3412; font-size: 12px; font-weight: 700">REVIEW</span>
+</div>
+<span style="font-size: 12px; color: #475467">UVW owners' withdrawals (Q-21) · C$438k in FY2025 (Q-06)</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">FY2026 data pack v01 · management_provided_unreconciled</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #101828">Data pack checks</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">40 / 40</span>
+
+</div>
+<span style="font-size: 12px; color: #475467">All statements tie · 512 facts extracted</span>
+<span style="font-size: 12px; color: #475467; border-top: 1px solid #EEF0F3; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; overflow-wrap: anywhere">Data pack v01 · Checks tab</span>
+</div>
+
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+
+<section aria-labelledby="gates-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="gates-h" style="margin: 0; font-size: 16px; font-weight: 600">Approval gates</h2><a href="Approvals.dc.html" style="font-size: 13px; font-weight: 600">Open queue</a></div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G1</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Platform controls (audit log and roles)</span><span style="font-size: 12px; color: #475467">Audit log live (5 Oct); roles switched on (6 Oct)</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #DCFCE7; color: #166534">Closed</span>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">P1</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Policy sign-off</span><span style="font-size: 12px; color: #475467">Canada-only processing (counsel to confirm), client file-storage timing, data-handling policy and approver roles open</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FFF4E5; color: #9A3412">Open</span>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G2</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Historical &amp; model inputs</span><span style="font-size: 12px; color: #475467">512 / 512 facts reviewed (17 Sep); seller documents and two-entity setup open</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E8EEFC; color: #1E40AF">Pending</span>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G3</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Material adjustments &amp; valuation</span><span style="font-size: 12px; color: #475467">EBITDA definition and owner flows unresolved</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Not started</span>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'IBM Plex Mono', monospace">G4</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Release &amp; IC memo</span><span style="font-size: 12px; color: #475467">Blocked until G1–G3 close and P1 is signed off</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0F3; color: #344054">Locked</span>
+</div>
+
+</section>
+
+<section aria-labelledby="ev-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="ev-h" style="margin: 0; font-size: 16px; font-weight: 600">Fact review</h2><a href="Evidence.dc.html" style="font-size: 13px; font-weight: 600">Open register</a></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 30px; font-weight: 700; font-family: 'IBM Plex Mono', monospace">512 / 512</span><span style="color: #475467">extracted facts reviewed</span></div>
+<div role="img" aria-label="512 facts, all reviewed" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #1D4ED8"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+<span>Source documents · 4</span>
+<span>Arithmetic checks · 40 / 40 PASS</span>
+<span>QoE issues open · 13</span>
+<span>High priority · 7</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467; line-height: 1.5">Analyst review done 17 Sep: all 512 facts match the seller PDF. They stay management_provided_unreconciled until the seller supplies tax returns, bank statements and the GL.</p>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+
+<section aria-labelledby="sc-h" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="sc-h" style="margin: 0; font-size: 16px; font-weight: 600">Combined history · C$ thousands</h2><a href="Model.dc.html" style="font-size: 13px; font-weight: 600">Open model setup</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px">
+<thead><tr style="text-align: right; color: #475467"><th scope="col" style="text-align: left; padding: 8px 6px; font-weight: 600">Line</th><th scope="col" style="padding: 8px 6px; font-weight: 600">FY2022</th><th scope="col" style="padding: 8px 6px; font-weight: 600">FY2023</th><th scope="col" style="padding: 8px 6px; font-weight: 600">FY2024</th><th scope="col" style="padding: 8px 6px; font-weight: 600">FY2025</th><th scope="col" style="padding: 8px 6px; font-weight: 600">FY2026</th></tr></thead>
+<tbody style="font-family: 'IBM Plex Mono', monospace; text-align: right">
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="text-align: left; padding: 10px 6px; font-family: Inter, sans-serif; font-weight: 600">Revenue</th><td style="padding: 10px 6px">6,954</td><td style="padding: 10px 6px">8,759</td><td style="padding: 10px 6px">9,636</td><td style="padding: 10px 6px">9,060</td><td style="padding: 10px 6px">11,743</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="text-align: left; padding: 10px 6px; font-family: Inter, sans-serif; font-weight: 600">Gross profit</th><td style="padding: 10px 6px">1,484</td><td style="padding: 10px 6px">1,866</td><td style="padding: 10px 6px">2,364</td><td style="padding: 10px 6px">2,430</td><td style="padding: 10px 6px">n/a</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="text-align: left; padding: 10px 6px; font-family: Inter, sans-serif; font-weight: 600">EBITDA (teaser definition)</th><td style="padding: 10px 6px">(22)</td><td style="padding: 10px 6px">300</td><td style="padding: 10px 6px">667</td><td style="padding: 10px 6px">737</td><td style="padding: 10px 6px">n/a</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="text-align: left; padding: 10px 6px; font-family: Inter, sans-serif; font-weight: 600">EBITDA margin</th><td style="padding: 10px 6px">−0.3%</td><td style="padding: 10px 6px">3.4%</td><td style="padding: 10px 6px">6.9%</td><td style="padding: 10px 6px">8.1%</td><td style="padding: 10px 6px">n/a</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="text-align: left; padding: 10px 6px; font-family: Inter, sans-serif; font-weight: 600">Maintenance (UVW) share</th><td style="padding: 10px 6px">10.7%</td><td style="padding: 10px 6px">9.3%</td><td style="padding: 10px 6px">10.0%</td><td style="padding: 10px 6px">12.4%</td><td style="padding: 10px 6px">10.3%</td></tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 12px; color: #475467">DEF + UVW, simple sum, no eliminations. EBITDA excludes DEF vehicle amortization booked in direct costs; including it gives 895 in FY2025 (Q-09). FY2026 has no amortization booked and one payroll line, so gross profit and the teaser EBITDA are n/a; EBITDA with all amortization added back was 1,013, 8.6% of revenue (Q-16).</p>
+</div>
+</section>
+
+<section aria-labelledby="ex-h" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="ex-h" style="margin: 0; font-size: 16px; font-weight: 600">Open exceptions</h2>
+
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-03: WIP and receivables ballooned as revenue fell</span><span style="font-size: 12px; color: #475467">Seller request: WIP by job, AR aging</span></div>
+</div>
+
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-06: C$298.5k advance to a shareholder (UVW)</span><span style="font-size: 12px; color: #475467">Treat as debt-like until settled</span></div>
+</div>
+
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-09: EBITDA definition gives C$737k or C$895k</span><span style="font-size: 12px; color: #475467">Working basis C$895k (all amortization added back); seller to confirm</span></div>
+</div>
+
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-01: DEF revenue down 8.4% in FY2025</span><span style="font-size: 12px; color: #475467">FY2026 actuals received 30 Sep: C$11.74m as reported, unreconciled; backlog still requested</span></div>
+</div>
+
+<div style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F3">
+<span style="flex: none; padding: 2px 8px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #991B1B">HIGH</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Q-14 to Q-17: FY2026 is as the seller reported it</span><span style="font-size: 12px; color: #475467">Used as the FY2026 actual and for the price since 4 Oct 2026. No amortization or DEF income tax is booked and payroll may double count subcontract labour, so the price moves if the accountant's entries change the figures</span></div>
+</div>
+
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

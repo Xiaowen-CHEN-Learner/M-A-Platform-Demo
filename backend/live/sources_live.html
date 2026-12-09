@@ -1,0 +1,189 @@
+<style>
+[data-num] { cursor: help; text-decoration: underline dotted #93B4FF; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+[data-num]:hover, [data-num]:focus { background: #EFF4FF; outline: none; border-radius: 3px; }
+#src-pop { position: absolute; z-index: 50; font-family: Inter, system-ui, sans-serif; width: min(420px, calc(100vw - 24px)); background: #FFFFFF; border: 1px solid #C7D7FE; border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); padding: 14px; font-size: 13px; line-height: 1.45; color: #101828; }
+#src-pop h3 { margin: 0 0 6px; font-size: 14px; }
+#src-pop code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: #F6F7F9; padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+#src-pop .src-k { color: #475467; font-size: 12px; }
+#src-pop a { color: #1D4ED8; }
+#src-pop button { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; font-size: 18px; cursor: pointer; color: #475467; }
+#src-auth { margin-top: 4px; padding: 12px 8px 0; border-top: 1px solid #344054; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #98A2B3; }
+#src-auth a { display: flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid #475467; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; }
+#src-auth a:hover { background: #1D2939; }
+#src-files { margin: 24px 0 8px; padding: 16px; border: 1px solid #E4E7EC; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #101828; }
+#src-files h2 { margin: 0 0 4px; font-size: 15px; }
+#src-files .src-k { color: #475467; font-size: 12px; }
+#src-files table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+#src-files th, #src-files td { text-align: left; padding: 7px 8px; border-top: 1px solid #F2F4F7; vertical-align: top; }
+#src-files th { font-size: 12px; color: #475467; font-weight: 600; }
+#src-files a { color: #1D4ED8; text-decoration: none; }
+#src-files a:hover { text-decoration: underline; }
+#src-files .src-new { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #ECFDF3; color: #067647; font-size: 12px; font-weight: 600; }
+#src-files .src-old { color: #98A2B3; }
+#src-files button { border: 1px solid #D0D5DD; background: #FFFFFF; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #344054; }
+</style>
+<script>
+(function () {
+  // ---- Sign out, at the foot of the left navigation ----
+  var nav = document.querySelector('nav');
+  if (nav) {
+    var box = document.createElement('div');
+    box.id = 'src-auth';
+    box.innerHTML = '<span>Tip: click any underlined number to see where it comes from.</span><span data-who>Signed in</span><a href="/Settings.html#audit-log">Audit log</a><a href="/auth/logout">Sign out</a>';
+    nav.appendChild(box);
+    fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (me) { if (me && me.email) box.querySelector('[data-who]').textContent = 'Signed in as ' + me.email; });
+  }
+
+  // ---- Sources for this screen: every Drive file tied to this screen of this deal, picked up as it is added ----
+  var screenName = (location.pathname.split('/').pop() || 'Main').replace(/\.html$/, '');
+  var main = document.querySelector('main');
+  var NON_DEAL = { Projects: 1, Settings: 1, Templates: 1 };
+  if (main && !NON_DEAL[screenName]) {
+    var project = document.body.getAttribute('data-project') || '';
+    var panel = document.createElement('section');
+    panel.id = 'src-files';
+    panel.setAttribute('data-no-source', '');
+    panel.setAttribute('aria-label', 'Sources for this screen');
+    main.appendChild(panel);
+    var showOld = false;
+    var KIND = { 'application/vnd.google-apps.spreadsheet': 'Sheet', 'application/vnd.google-apps.document': 'Doc',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'Excel', 'application/pdf': 'PDF',
+      'application/vnd.google-apps.presentation': 'Slides' };
+    function e2(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function load(fresh) {
+      panel.innerHTML = '<h2>Sources for this screen</h2><p class="src-k" style="margin: 0">Looking in the project folder…</p>';
+      var url = '/api/sources?screen=' + encodeURIComponent(screenName) + '&project=' + encodeURIComponent(project) +
+        (showOld ? '&old=1' : '') + (fresh ? '&fresh=1' : '');
+      fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        var week = Date.now() - 7 * 864e5;
+        var rows = d.files.map(function (f) {
+          var t = new Date(f.modifiedTime), isNew = t.getTime() > week;
+          return '<tr' + (f.superseded ? ' class="src-old"' : '') + '><td><a href="' + e2(f.webViewLink) + '" target="_blank" rel="noopener">' + e2(f.name) + '</a>' +
+            (isNew && !f.superseded ? '<span class="src-new">New</span>' : '') + (f.superseded ? ' <span class="src-k">(older version)</span>' : '') +
+            '</td><td>' + e2(KIND[f.mimeType] || 'File') + '</td><td>' + e2(f.folder) + '</td><td>' + e2(t.toLocaleDateString('en-CA')) +
+            (f.editor ? '<br><span class="src-k">' + e2(f.editor) + '</span>' : '') + '</td></tr>';
+        }).join('');
+        panel.innerHTML = '<h2>Sources for this screen</h2><p class="src-k" style="margin: 0">' + e2(d.projectName) + ' · ' + d.files.length +
+          ' file' + (d.files.length === 1 ? '' : 's') + ' from the project folder, newest first. A file appears here when its name carries the deal and topic ' +
+          '(e.g. MNA_Data_Project&lt;Deal&gt;Financials_…), or when its Drive description says <code>project: …; screens: …</code>.</p>' +
+          (rows ? '<table><thead><tr><th>File</th><th>Type</th><th>Folder</th><th>Updated</th></tr></thead><tbody>' + rows + '</tbody></table>'
+                : '<p style="margin: 10px 0 0">No files are tied to this screen yet.</p>') +
+          '<p style="margin: 10px 0 0; display: flex; gap: 8px"><button type="button" data-act="old">' + (showOld ? 'Hide older versions' : 'Show older versions') +
+          '</button><button type="button" data-act="fresh">Check for new files</button></p>';
+      }).catch(function (err) {
+        panel.innerHTML = '<h2>Sources for this screen</h2><p class="src-k" style="margin: 0">Could not read the project folder (' + e2(err.message) + ').</p>';
+      });
+    }
+    panel.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-act]');
+      if (!b) return;
+      if (b.getAttribute('data-act') === 'old') showOld = !showOld;
+      load(b.getAttribute('data-act') === 'fresh');
+    });
+    load(false);
+  }
+
+  // ---- Click any number to see its source ----
+  var NUM = /^[−\-–]?\(?[−\-–]?(?:C?\$|US\$)?\s*\d[\d,]*(?:\.\d+)?\s*(?:%|x|k|K|M|m)?\)?$/;
+  var SKIP = 'nav, script, style, input, select, textarea, button, #src-pop, [data-no-source]';
+  var screen = (location.pathname.split('/').pop() || 'Main').replace(/\.html$/, '');
+  function mark(scope) {
+    (scope || document).querySelectorAll('main td, main th, main span, main strong, main b, main div, main p, main li').forEach(function (el) {
+      if (el.childElementCount || el.closest(SKIP)) return;
+      var t = el.textContent.trim();
+      if (t.length > 24 || !NUM.test(t) || !/\d/.test(t)) return;
+      if (/^(19|20)\d\d$/.test(t)) return; // a year, not a figure
+      el.setAttribute('data-num', '');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', t + ': show its source');
+    });
+  }
+  mark();
+  var dash = document.getElementById('live-dash');
+  if (dash) new MutationObserver(function () { mark(dash); }).observe(dash, { childList: true, subtree: true, characterData: true });
+
+  function context(el) {
+    var label = '', col = '';
+    var tr = el.closest('tr');
+    if (tr) {
+      var cells = Array.prototype.slice.call(tr.children);
+      label = cells.length ? cells[0].textContent.trim() : '';
+      var idx = cells.indexOf(el.closest('td, th'));
+      var table = el.closest('table');
+      var head = table && (table.querySelector('thead tr') || table.querySelector('tr'));
+      if (head && head !== tr && idx >= 0 && head.children[idx]) col = head.children[idx].textContent.trim();
+    } else {
+      var p = el.parentElement;
+      var first = p && Array.prototype.find.call(p.children, function (c) { return c !== el && c.textContent.trim(); });
+      label = first ? first.textContent.trim() : '';
+    }
+    var sec = el.closest('section');
+    var h = sec && sec.querySelector('h2, h3');
+    return { label: label.slice(0, 120), col: col.slice(0, 60), section: h ? h.textContent.trim() : '' };
+  }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function fmtVal(v) { return Math.abs(v) < 10 && v % 1 ? String(Math.round(v * 10000) / 10000) : Math.round(v).toLocaleString('en-CA'); }
+  var pop = null;
+  function close() { if (pop) { pop.remove(); pop = null; } }
+  function open(el) {
+    close();
+    var c = context(el), n = el.textContent.trim();
+    /* A table headed "C$ thousands" prints 6,954 for 6,953,795: ask for it in thousands so its cell is found. */
+    var ask = (/thousands/i.test(c.section) && /^[−\-–]?\(?[\d,]+(?:\.\d+)?\)?$/.test(n)) ? n.replace(/(\)?)$/, 'k$1') : n;
+    var howEl = el.closest('[data-how]'), how = howEl ? howEl.getAttribute('data-how') : '';   // set by a live panel on what it calculates
+    pop = document.createElement('div');
+    pop.id = 'src-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Source of ' + n);
+    pop.innerHTML = '<button type="button" aria-label="Close">×</button><h3>Where ' + esc(n) + ' comes from</h3><div class="src-k">' +
+      esc(c.label || c.section) + (c.col ? ' · ' + esc(c.col) : '') + '</div>' +
+      (how ? '<p style="margin: 8px 0 0"><b>How it is calculated.</b> ' + esc(how) + '</p>' : '') +
+      '<p data-look style="margin: 8px 0 0">Looking it up in the workpapers…</p>';
+    document.body.appendChild(pop);
+    var r = el.getBoundingClientRect();
+    pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+    pop.style.left = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12)) + 'px';
+    pop.querySelector('button').addEventListener('click', close);
+    var live = el.closest('#live-dash [data-out]');
+    var url = '/api/source?n=' + encodeURIComponent(ask) + '&screen=' + encodeURIComponent(screen) +
+      '&label=' + encodeURIComponent(c.label) + '&col=' + encodeURIComponent(c.col) +
+      '&project=' + encodeURIComponent(document.body.getAttribute('data-project') || '');
+    fetch(url, { credentials: 'same-origin' }).then(function (res) {
+      if (res.status === 401) { location.href = '/auth/login?next=' + encodeURIComponent(location.pathname); throw new Error('sign in'); }
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    }).then(function (d) {
+      if (!pop) return;
+      var body = '';
+      if (!d.matches.length) {
+        body = '<p style="margin: 8px 0 0">No workpaper cell holds this exact value' + (how ? ', because it comes from what is set on this screen. The figures it starts from are workpaper cells.' :
+          (live ? ': the dashboard calculates it live from the inputs you set above.' :
+          '. It is calculated on this screen, rounded differently, or typed from a source document; see the section&#x27;s source note.')) + '</p>' +
+          '<p class="src-k" style="margin: 6px 0 0">Searched: ' + esc(d.books.join(', ') || 'no workpaper found') + '</p>';
+      } else {
+        var m = d.matches[0];
+        body = '<p style="margin: 8px 0 4px"><b>' + esc(m.workbook) + '</b><br>' + esc(m.sheet) + ' · <code>' + esc(m.cell) + '</code> · <a href="' + esc(m.link) + '" target="_blank" rel="noopener">Open the cell</a></p>' +
+          '<div class="src-k">Row: ' + esc(m.label || '—') + (m.header ? ' · Column: ' + esc(m.header) : '') + ' · Value in workbook: ' + esc(fmtVal(m.value)) + '</div>' +
+          (m.formula ? '<p style="margin: 6px 0 0">Formula: <code>' + esc(m.formula) + '</code></p>' : '<p style="margin: 6px 0 0">Typed value (an input, not a formula).</p>') +
+          (m.basis ? '<p style="margin: 6px 0 0"><span class="src-k">Basis:</span> ' + esc(m.basis) + '</p>' : '') +
+          (m.qa ? '<p style="margin: 6px 0 0"><span class="src-k">Why this value (' + esc(m.qa.id) + '):</span> ' + esc(m.qa.why) + '</p>' : '') +
+          (live ? '<p class="src-k" style="margin: 6px 0 0">Matches the workpaper at the current inputs; it recalculates as you change them.</p>' : '') +
+          (d.matches.length > 1 ? '<p class="src-k" style="margin: 6px 0 0">Same value also in: ' + d.matches.slice(1).map(function (o) {
+            return '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">' + esc(o.sheet) + ' ' + esc(o.cell) + '</a>'; }).join(', ') + '</p>' : '');
+      }
+      pop.querySelector('p[data-look]').outerHTML = body;
+    }).catch(function (e) { var look = pop && pop.querySelector('p[data-look]'); if (look) look.textContent = 'Could not look up the workpaper cell (' + e.message + ').'; });
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-num]');
+    if (el) { e.preventDefault(); open(el); return; }
+    if (pop && !e.target.closest('#src-pop')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-num]')) { e.preventDefault(); open(e.target); }
+  });
+})();
+</script>

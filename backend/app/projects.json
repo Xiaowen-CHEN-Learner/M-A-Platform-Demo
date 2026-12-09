@@ -1,0 +1,32 @@
+{
+  "_about": "The one list of deals. Add a project here (and its screens under projects/<key>/screens, or screens/ for the default) and the app, menus and number look-ups pick it up; no code change. Workbooks are file-name prefixes in 02_Data_and_Models; the newest version is used. currency is the symbol the live panels print before amounts; currency_code (CAD, USD) is the deal's currency. Every figure for the deal is in it and nothing is converted; the repository compares revenue only between deals in the same currency.",
+  "default": "thermostat",
+  "projects": {
+    "thermostat": {
+      "name": "Project Thermostat",
+      "tagline": "Building Controls Company · demo deal",
+      "workbooks": {
+        "data-pack": "MNA_Data_ProjectThermostatFinancials_",
+        "model": "MNA_Data_ProjectThermostatPriceScenarios_",
+        "comparables": "MNA_Data_ProjectThermostatComparables_",
+        "valuation-fy2026": "MNA_Data_ProjectThermostatValuationFY2026_"
+      },
+      "currency": "C$",
+      "currency_code": "CAD"
+    },
+    "intermission": {
+      "name": "Project Intermission",
+      "tagline": "Cinema acquisition · fictional coursework scenario",
+      "workbooks": {
+        "data-pack": "MNA_Data_ProjectIntermissionFinancials_",
+        "model": "MNA_Data_ProjectIntermission_PriceScenarios_",
+        "comparables": "MNA_Data_ProjectIntermissionComparables_"
+      },
+      "currency": "$",
+      "currency_code": "USD"
+    }
+  },
+  "templates": {
+    "acquisition-model": "MNA_Data_AcquisitionModel_"
+  }
+}

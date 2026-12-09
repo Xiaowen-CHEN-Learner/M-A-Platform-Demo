@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evidence register — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">01</span>Deal overview</a>
+<a href="Evidence.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Project Thermostat / Research &amp; evidence</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Evidence register</h1>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600">Add finding</button>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 240px"><label for="q" style="font-size: 12px; color: #475467; font-weight: 600">Search claims, entities, sources</label><input id="q" type="search" placeholder="e.g. shareholder advance" style="min-height: 44px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; background: #FFFFFF; font-weight: 400"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="st" style="font-size: 12px; color: #475467; font-weight: 600">Evidence status</label><select id="st" style="min-height: 44px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; background: #FFFFFF; font-weight: 400"><option>All statuses</option><option>management_provided_unreconciled</option><option>verified_public_record</option><option>company_claim</option><option>unverified_allegation</option><option>not_found_in_scoped_search</option><option>requires_verification</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="md" style="font-size: 12px; color: #475467; font-weight: 600">Module</label><select id="md" style="min-height: 44px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; background: #FFFFFF; font-weight: 400"><option>All modules</option><option>03 Documents</option><option>04 Financials / QoE</option><option>08 Reputation</option></select></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<section aria-label="Findings" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="text-align: left; color: #475467; background: #F9FAFB"><th scope="col" style="padding: 12px; font-weight: 600">ID</th><th scope="col" style="padding: 12px; font-weight: 600">Claim</th><th scope="col" style="padding: 12px; font-weight: 600">Entity</th><th scope="col" style="padding: 12px; font-weight: 600">Status</th><th scope="col" style="padding: 12px; font-weight: 600">Review</th></tr></thead>
+<tbody>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0101</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">Combined FY2025 revenue C$9,060,135 (DEF 7,938,655 + UVW 1,121,480)</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF / UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985">management_provided_unreconciled</span></td>
+<td style="padding: 12px; vertical-align: top; color: #475467; line-height: 1.45">Confirmed by the valuation lead · 12 Sep 2026: DEF revenue + UVW revenue</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #F5F8FF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0102</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">FY2025 combined EBITDA is C$737,495 or C$895,407 depending on which amortization the teaser adds back</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF / UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDECEC; color: #991B1B">requires_verification</span></td>
+<td style="padding: 12px; vertical-align: top; color: #475467; line-height: 1.45">Working basis set by the valuation lead · 12 Sep 2026: add back all amortization of tangible capital assets (C$895,407). Seller to confirm (Q-09)</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0103</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">UVW advanced C$298,450 to a shareholder in FY2025</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985">management_provided_unreconciled</span></td>
+<td style="padding: 12px; vertical-align: top; color: #475467; line-height: 1.45">Not confirmed by the valuation lead · 12 Sep 2026. Stays open (QoE Q-06)</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0104</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">DEF WIP C$1,021,775 and receivables C$2,176,340 at Jun 30, 2025 (about 100 days)</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985">management_provided_unreconciled</span></td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap; color: #475467">QoE Q-03</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0105</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">Group provides 24/7 emergency service across Alberta</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF / UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054">company_claim</span></td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap; color: #475467">Unreviewed</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0106</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">Work performed by certified refrigeration mechanics and gas fitters (Alberta)</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054">company_claim</span></td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap; color: #475467">Unreviewed</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0107</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">UVW fiscal year-end is not stated; Jun 30 assumed from DEF debt note</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDECEC; color: #991B1B">requires_verification</span></td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap; color: #475467">Open</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0108</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">DEF term debt C$968,730 at FY2025 ties to the balance sheet; C$450,000 bank loan renewable Mar 2026</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985">management_provided_unreconciled</span></td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap; color: #475467">Ties (C-36 to C-38)</td>
+</tr>
+
+<tr style="border-top: 1px solid #EEF0F3; background: #FFFFFF">
+<td style="padding: 12px; font-family: 'IBM Plex Mono', monospace; vertical-align: top"><span style="color: #1D4ED8; font-weight: 500">F-0109</span></td>
+<td style="padding: 12px; vertical-align: top; line-height: 1.45">Which entity holds the maintenance contracts: the teaser calls UVW the maintenance division (12.4% of FY2025 revenue) and says DEF installs, repairs and maintains; the 6 Sep 2026 kickoff described maintenance contracts as the larger activity</td>
+<td style="padding: 12px; vertical-align: top; white-space: nowrap">DEF / UVW</td>
+<td style="padding: 12px; vertical-align: top"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDECEC; color: #991B1B">requires_verification</span></td>
+<td style="padding: 12px; vertical-align: top; color: #475467; line-height: 1.45">Open · question for the client. Screens keep the teaser's labels</td>
+</tr>
+
+</tbody>
+</table>
+</section>
+
+<aside aria-labelledby="det-h" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #475467">F-0102 · 04 Financials / QoE</span>
+<h2 id="det-h" style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">FY2025 combined EBITDA is C$737,495 or C$895,407 depending on which amortization the teaser adds back</h2>
+</div>
+<span style="align-self: flex-start; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDECEC; color: #991B1B">requires_verification</span>
+<dl style="margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; font-size: 13px">
+<dt style="color: #475467; font-weight: 600">Source</dt><dd style="margin: 0">Financials p.1 and p.3; teaser p.3 definition</dd>
+<dt style="color: #475467; font-weight: 600">Captured</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace">2026-09-09</dd>
+<dt style="color: #475467; font-weight: 600">Snapshot hash</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace">[pending snapshot]</dd>
+<dt style="color: #475467; font-weight: 600">Extracted by</dt><dd style="margin: 0">Finance engine</dd>
+<dt style="color: #475467; font-weight: 600">Materiality</dt><dd style="margin: 0">High</dd>
+</dl>
+<div style="background: #F9FAFB; border: 1px solid #EEF0F3; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #344054">The two readings</span>
+<span style="font-size: 13px; line-height: 1.5; color: #344054; white-space: pre-line">Narrow: pre-tax + interest + bank charges + opex amortization = 737,495
+Including DEF vehicle amortization in direct costs (157,912) = 895,407
+The teaser definition does not say which; a 21% difference.</span>
+</div>
+<div style="background: #F9FAFB; border: 1px solid #EEF0F3; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #344054">How the ledger settles it</span>
+<span style="font-size: 13px; line-height: 1.5; color: #344054">Working basis (valuation lead, 12 Sep): add back all amortization of owned assets wherever it is booked, then deduct replacement capex in cash flow. At disclosure, the fixed asset register (LR-06) and the general ledger (LR-02) confirm the C$157,912 is depreciation of owned vehicles, not lease or rental payments, which would stay in EBITDA. The accountant's final FY2026 entries (LR-05) must apply the same rule to FY2026 (C$1,012,859 as reported, before amortization).</span>
+<span style="font-size: 12px; color: #475467">Source: MNA_Data_ProjectThermostatDisclosureReview_draft_v01_AP (EBITDAQuestion tab)</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 0; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600">Approve</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Request evidence</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #F3B4B4; background: #FFFFFF; font: inherit; font-weight: 600; color: #991B1B">Reject</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475467; line-height: 1.5">The extracting agent cannot approve its own finding. Approval is recorded to the append-only audit log with reviewer and timestamp.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

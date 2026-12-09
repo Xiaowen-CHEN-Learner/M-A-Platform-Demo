@@ -1,0 +1,216 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-02T00:00:00Z"
+ },
+ "title": "Project Intermission \u2014 UI Prototype",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "title": "Deal overview",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "HowItWorks.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3000,
+   "title": "How it works",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Evidence.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5200,
+   "title": "Research and evidence",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Documents.dc.html": {
+   "x": 0,
+   "y": 4080,
+   "w": 1440,
+   "h": 2700,
+   "title": "Documents",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Financials.dc.html": {
+   "x": 1520,
+   "y": 4080,
+   "w": 1440,
+   "h": 9600,
+   "title": "Financials and QoE",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Leadership.dc.html": {
+   "x": 3040,
+   "y": 4080,
+   "w": 1440,
+   "h": 1300,
+   "title": "Leadership and key people",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Model.dc.html": {
+   "x": 0,
+   "y": 8160,
+   "w": 1440,
+   "h": 11500,
+   "title": "Valuation and model",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Comparables.dc.html": {
+   "x": 1520,
+   "y": 8160,
+   "w": 1440,
+   "h": 2700,
+   "title": "Comparables",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Legal.dc.html": {
+   "x": 3040,
+   "y": 8160,
+   "w": 1440,
+   "h": 1700,
+   "title": "Legal and regulatory",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Geography.dc.html": {
+   "x": 0,
+   "y": 12340,
+   "w": 1440,
+   "h": 3700,
+   "title": "Reputation and geography",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Workforce.dc.html": {
+   "x": 1520,
+   "y": 12340,
+   "w": 1440,
+   "h": 1100,
+   "title": "Workforce",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Approvals.dc.html": {
+   "x": 3040,
+   "y": 12340,
+   "w": 1440,
+   "h": 1200,
+   "title": "Gates and approvals",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Reports.dc.html": {
+   "x": 0,
+   "y": 15220,
+   "w": 1440,
+   "h": 1100,
+   "title": "Reports and IC memo",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Dashboard.dc.html": {
+   "x": 1520,
+   "y": 15220,
+   "w": 1440,
+   "h": 1900,
+   "title": "Adjustable dashboard",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "QA.dc.html": {
+   "x": 3040,
+   "y": 15220,
+   "w": 1440,
+   "h": 800,
+   "title": "Q&A",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Sources.dc.html": {
+   "x": 0,
+   "y": 17600,
+   "w": 1440,
+   "h": 1800,
+   "title": "Sources",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Requests.dc.html": {
+   "x": 0,
+   "y": 19580,
+   "w": 1440,
+   "h": 3000,
+   "title": "Request tracker",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Ask.dc.html": {
+   "x": 0,
+   "y": 22700,
+   "w": 1440,
+   "h": 3520,
+   "title": "Ask the evidence",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Questions.dc.html": {
+   "x": 0,
+   "y": 26340,
+   "w": 1440,
+   "h": 2400,
+   "title": "Questions to ask (appendix)",
+   "expand": "fill",
+   "is_interactive": false
+  },
+  "Scenarios.dc.html": {
+   "x": 3040,
+   "y": 17600,
+   "w": 1440,
+   "h": 2350,
+   "title": "Three scenarios",
+   "expand": "fill",
+   "is_interactive": false
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HowItWorks.dc.html",
+  "Evidence.dc.html",
+  "Documents.dc.html",
+  "Financials.dc.html",
+  "Leadership.dc.html",
+  "Model.dc.html",
+  "Comparables.dc.html",
+  "Legal.dc.html",
+  "Geography.dc.html",
+  "Workforce.dc.html",
+  "Approvals.dc.html",
+  "Reports.dc.html",
+  "Scenarios.dc.html",
+  "Dashboard.dc.html",
+  "Requests.dc.html",
+  "Ask.dc.html",
+  "QA.dc.html",
+  "Sources.dc.html",
+  "Questions.dc.html"
+ ]
+}

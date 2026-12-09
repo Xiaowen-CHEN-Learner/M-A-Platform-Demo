@@ -1,0 +1,305 @@
+<section id="case-switch" aria-label="Case switch" style="position: sticky; top: 0; z-index: 5; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08)">
+<span style="font-size: 13px; font-weight: 600">Estimates shown for:</span>
+<div role="group" aria-label="Case" style="display: flex; gap: 6px">
+<button type="button" data-pick="base" aria-pressed="true" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid #101828; background: #FFFFFF; color: #101828; box-shadow: inset 0 0 0 2px #101828">Base case</button>
+<button type="button" data-pick="bull" aria-pressed="false" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid #166534; background: #DCFCE7; color: #166534">Bull case</button>
+<button type="button" data-pick="bear" aria-pressed="false" style="min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid #991B1B; background: #FDE7E7; color: #991B1B">Bear case</button>
+</div>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 4px 12px; border-radius: 8px; background: #EFF4FF; border: 1px solid #C7D7FE" aria-live="polite"><span style="font-size: 12px; font-weight: 600; color: #344054">Price target</span><span data-case="base" style="font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #1E40AF">%CUR%3,671,443</span><span data-case="bull" hidden style="font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #1E40AF">%CUR%4,606,072</span><span data-case="bear" hidden style="font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #1E40AF">%CUR%2,450,522</span></span>
+<a data-mine href="Dashboard.html" style="display: none; padding: 6px 12px; border-radius: 8px; background: #E0F2FE; border: 1px solid #BAE0F7; color: #075985; font-size: 13px; font-weight: 600; text-decoration: none"></a>
+<span style="font-size: 12px; color: #475467">Switches the price target, the charts and the shaded FY2027 (Est), FY2028 (Est) and FY2029 (Est) columns in the tables below. FY2026 is the seller's actual and stays the same.</span>
+</section>
+<script>
+(function () {
+  var bar = document.getElementById('case-switch');
+  if (!bar) return;
+  var SKIN = {   // base white, bull green, bear red (client, 4 Oct 2026)
+    base: { off: ['#FFFFFF', '#101828', '#D0D5DD'], on: ['#FFFFFF', '#101828', '#101828'] },
+    bull: { off: ['#DCFCE7', '#166534', '#166534'], on: ['#166534', '#FFFFFF', '#166534'] },
+    bear: { off: ['#FDE7E7', '#991B1B', '#991B1B'], on: ['#991B1B', '#FFFFFF', '#991B1B'] }
+  };
+  function show(c) {
+    document.querySelectorAll('[data-case]').forEach(function (el) { el.hidden = el.getAttribute('data-case') !== c; });
+    bar.querySelectorAll('[data-pick]').forEach(function (b) {
+      var k = b.getAttribute('data-pick'), on = k === c, s = SKIN[k][on ? 'on' : 'off'];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = s[0]; b.style.color = s[1]; b.style.border = '1px solid ' + s[2];
+      b.style.boxShadow = on ? 'inset 0 0 0 2px ' + s[2] : 'none';
+    });
+  }
+  /* The reader's own case, if the dashboard kept one for this browser tab: the statements below stay on the three workpaper cases. */
+  function mine() {
+    var link = bar.querySelector('[data-mine]'), m = window.mnaCarry ? window.mnaCarry.get().mine : null;
+    link.style.display = m ? 'inline-block' : 'none';   // not the hidden attribute: an inline display would override it
+    if (m) link.textContent = 'Your case ' + (m.price < 0 ? '−' : '') + '%CUR%' + window.mnaCarry.grp(m.price) + ' · open the dashboard';
+  }
+  document.addEventListener('mna:carry', mine);
+  mine();
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pick]');
+    if (b) show(b.getAttribute('data-pick'));
+  });
+  show('base');
+})();
+</script>
+<script>
+/* FY2026 interactive charts. Reads the tables already on the page (cost structure and cash flow statement); holds no data,
+   makes no network calls and stores nothing. Without this script the page shows the same two charts as plain SVG. */
+(function () {
+  function init() {
+    var host = document.getElementById('fy26-viz');
+    var pnl = document.querySelector('table[data-viz="pnl"]'), cf = document.querySelector('table[data-viz="cf"]');
+    if (!host || !pnl || !cf) return;
+    var BLUE = '#1E40AF', DOWN = '#9A3412', UP = '#217346', LINE = '#98A2B3', INK = '#101828', MUTED = '#475467';
+    var MONO = "IBM Plex Mono, monospace";
+    // Any deal: rows marked data-step (total, delta, sub; data-sign -1 for costs shown positive) and headings marked data-col
+    // give the steps and the choices. A table without them is read the original way, row keys and columns fixed below.
+    var GEN = !!pnl.querySelector('tr[data-step]');
+    var COLS = [[3, 'Combined'], [1, 'DEF'], [2, 'UVW']], ENT = {};
+    if (GEN) COLS = Array.prototype.map.call(pnl.querySelectorAll('thead th'), function (th, i) { return th.hasAttribute('data-col') ? [i, th.getAttribute('data-col')] : null; })
+      .filter(Boolean).reverse();
+    COLS.forEach(function (c) { ENT[c[0]] = c[1]; });
+    var state = { view: 'pnl', entity: COLS[0][0], unit: 'cad', layout: 'bridge' };
+
+    function num(t) {
+      t = String(t).replace(/−/g, '-').trim();
+      var neg = /^\(.*\)$/.test(t) || t.charAt(0) === '-';
+      var v = parseFloat(t.replace(/[^0-9.]/g, ''));
+      return isNaN(v) ? 0 : (neg ? -v : v);
+    }
+    function rowsOf(table) {
+      var o = {};
+      table.querySelectorAll('tr[data-k]').forEach(function (tr) { o[tr.getAttribute('data-k')] = tr; });
+      return o;
+    }
+    function col(table, label) {
+      var ths = table.querySelectorAll('thead th');
+      for (var i = 0; i < ths.length; i++) { if (ths[i].textContent.trim() === label) return i; }
+      return -1;
+    }
+    var P = rowsOf(pnl), C = rowsOf(cf), cfCol = col(cf, cf.getAttribute('data-col') || 'FY2026');
+    function genSteps(table, idx) {
+      return Array.prototype.map.call(table.querySelectorAll('tr[data-step]'), function (tr) {
+        var kind = tr.getAttribute('data-step'), v = (tr.children[idx] ? num(tr.children[idx].textContent) : 0) * (parseFloat(tr.getAttribute('data-sign')) || 1);
+        var s = { k: tr.getAttribute('data-k'), label: tr.getAttribute('data-label') || tr.children[0].textContent.trim() };
+        if (kind === 'delta') s.delta = v; else { s.total = v; if (kind === 'sub') s.sub = true; }
+        return s;
+      });
+    }
+    function pv(k, idx) { return P[k] && P[k].children[idx] ? num(P[k].children[idx].textContent) : 0; }
+    function cv(k) { return C[k] && cfCol > 0 && C[k].children[cfCol] ? num(C[k].children[cfCol].textContent) : 0; }
+    function full(v) { return (v < -0.5 ? '−' : '') + '%CUR%' + Math.round(Math.abs(v)).toLocaleString('en-CA'); }
+    function thou(v) { var s = Math.round(Math.abs(v) / 1000).toLocaleString('en-CA'); return v <= -500 ? '(' + s + ')' : s; }
+    function pctf(v) { var s = (Math.abs(v) * 100).toFixed(1) + '%'; return v < -0.0005 ? '(' + s + ')' : s; }
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function pnlSteps(e) {
+      if (GEN) return genSteps(pnl, e);
+      var rev = pv('rev', e), fin = pv('fin', e), tax = pv('tax', e), ni = pv('ni', e);
+      return [
+        { k: 'rev', label: 'Revenue', total: rev },
+        { k: 'cogs', label: 'Cost of goods sold', delta: -pv('cogs', e) },
+        { k: 'pay', label: 'Payroll', delta: -pv('pay', e) },
+        { k: 'ga', label: 'General and admin.', delta: -pv('ga', e) },
+        { k: 'ebitda', label: 'EBITDA', total: ni + tax + fin, sub: true },
+        { k: 'fin', label: 'Interest and bank', delta: -fin },
+        { k: 'tax', label: 'Income taxes', delta: -tax },
+        { k: 'ni', label: 'Net income', total: ni }
+      ];
+    }
+    function cfSteps() {
+      if (GEN) return genSteps(cf, cfCol);
+      return [
+        { k: 'ni', label: 'Net income', total: cv('ni') },
+        { k: 'd_ar', label: 'Receivables', delta: cv('d_ar') },
+        { k: 'd_wip', label: 'Work in progress', delta: cv('d_wip') },
+        { k: 'd_inv', label: 'Inventory', delta: cv('d_inv') },
+        { k: 'd_ap', label: 'Payables', delta: cv('d_ap') + cv('d_tax') },
+        { k: 'cfo', label: 'Cash from operations', total: cv('cfo'), sub: true },
+        { k: 'capex', label: 'Fixed assets', delta: cv('capex') },
+        { k: 'fcf', label: 'Free cash flow', total: cv('fcf'), sub: true },
+        { k: 'd_term', label: 'New debt', delta: cv('d_loc') + cv('d_term') },
+        { k: 'd_rel', label: 'Related parties and owners', delta: cv('d_rel') + cv('wd') },
+        { k: 'eqdiff', label: 'Opening equity difference', delta: cv('eqdiff') },
+        { k: 'net', label: 'Net change in cash', total: cv('net') }
+      ];
+    }
+    function wrap(label, max) {
+      var words = label.split(' '), lines = [''];
+      for (var i = 0; i < words.length; i++) {
+        var cur = lines[lines.length - 1];
+        if (cur && (cur + ' ' + words[i]).length > max) lines.push(words[i]);
+        else lines[lines.length - 1] = cur ? cur + ' ' + words[i] : words[i];
+      }
+      return lines;
+    }
+    function waterfall(steps, rev, title) {
+      var n = steps.length, W = Math.max(760, n * 76 + 20), H = 330, L = 10, R = 10, T = 28, B = 66, slot = (W - L - R) / n, bw = Math.min(58, slot * 0.64);
+      var level = 0, levels = [0], i, s, parts = [];
+      for (i = 0; i < n; i++) {
+        s = steps[i];
+        if ('total' in s) { s.from = 0; s.to = s.total; } else { s.from = level; s.to = level + s.delta; }
+        level = s.to; levels.push(s.from, s.to);
+        var v0 = 'total' in s ? s.total : s.delta;
+        parts.push(s.label + ' ' + (rev ? pctf(v0 / rev) : thou(v0)));
+      }
+      var hi = Math.max.apply(null, levels), lo = Math.min.apply(null, levels), span = (hi - lo) || 1, ph = H - T - B;
+      var y = function (v) { return T + (hi - v) / span * ph; };
+      var o = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" style="width: 100%; min-width: 620px; max-width: 900px; height: auto; display: block; margin: 0 auto">',
+        '<title>' + esc(title) + '</title>', '<desc>' + esc(parts.join('; ')) + '.</desc>',
+        '<line x1="' + L + '" y1="' + y(0).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(0).toFixed(1) + '" stroke="' + LINE + '" stroke-width="1"></line>'];
+      for (i = 0; i < n; i++) {
+        s = steps[i];
+        var x = L + i * slot + (slot - bw) / 2, cx = x + bw / 2, yt = y(Math.max(s.from, s.to)), yb = y(Math.min(s.from, s.to)), h = Math.max(1.5, yb - yt);
+        var isT = 'total' in s, val = isT ? s.total : s.delta, fill = isT ? BLUE : (val >= 0 ? UP : DOWN);
+        var tip = s.label + ': ' + full(val) + (rev ? ' · ' + pctf(Math.abs(val) / rev) + ' of revenue' : '');
+        var below = isT && val < 0, ly = below ? yb + 14 : yt - 6;
+        if (i < n - 1) {
+          o.push('<line x1="' + (x + bw).toFixed(1) + '" y1="' + y(s.to).toFixed(1) + '" x2="' + (x + slot).toFixed(1) + '" y2="' + y(s.to).toFixed(1) +
+            '" stroke="' + LINE + '" stroke-width="1" stroke-dasharray="3 3"></line>');
+        }
+        o.push('<g data-k="' + s.k + '" tabindex="0" style="cursor: pointer"><title>' + esc(tip) + '</title>' +
+          '<rect x="' + x.toFixed(1) + '" y="' + yt.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + fill + '"' +
+          (s.sub ? ' fill-opacity="0.72"' : '') + '></rect>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="12" font-family="' + MONO + '" fill="' + INK + '">' +
+          (rev ? pctf(val / rev) : thou(val)) + '</text></g>');
+        var lines = wrap(s.label, Math.max(9, Math.floor(slot / 6.2)));
+        for (var j = 0; j < lines.length; j++) {
+          o.push('<text x="' + cx.toFixed(1) + '" y="' + (H - B + 18 + j * 13) + '" text-anchor="middle" font-size="12" fill="' + (isT ? INK : MUTED) + '"' +
+            (isT ? ' font-weight="600"' : '') + '>' + esc(lines[j]) + '</text>');
+        }
+      }
+      o.push('</svg>');
+      return o.join('\n');
+    }
+    function sourcesUses() {
+      var st = cfSteps(), src = [], use = [], i, last = st[st.length - 1], net = GEN ? last.total : cv('net');
+      for (i = 0; i < st.length; i++) {
+        var s = st[i];
+        if (s.sub || s.k === 'net' || s === last) continue;
+        var v = 'total' in s ? s.total : s.delta;
+        if (Math.abs(v) >= 0.5) (v >= 0 ? src : use).push({ k: s.k, label: s.label, v: Math.abs(v) });
+      }
+      (net >= 0 ? use : src).push({ k: 'net', label: net >= 0 ? 'Increase in cash' : 'Decrease in cash', v: Math.abs(net) });
+      var by = function (a, b) { return b.v - a.v; };
+      src.sort(by); use.sort(by);
+      var sum = function (a) { return a.reduce(function (t, x) { return t + x.v; }, 0); };
+      var top = Math.max(src[0] ? src[0].v : 0, use[0] ? use[0].v : 0) || 1, rows = Math.max(src.length, use.length);
+      var W = 760, RH = 30, T = 34, H = T + rows * RH + 34, PW = 370, LBL = 150, BAR = 150;
+      var title = 'Where the cash came from and where it went, ' + (GEN ? cf.getAttribute('data-col') : 'FY2026') + ', %CUR% thousands';
+      var desc = 'Came from: ' + src.map(function (x) { return x.label + ' ' + thou(x.v); }).join(', ') + '. Went to: ' +
+        use.map(function (x) { return x.label + ' ' + thou(x.v); }).join(', ') + '.';
+      var o = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" style="width: 100%; min-width: 620px; max-width: 900px; height: auto; display: block; margin: 0 auto">', '<title>' + esc(title) + '</title>', '<desc>' + esc(desc) + '</desc>'];
+      [[src, 0, 'Where the cash came from', UP], [use, PW + 20, 'Where it went', DOWN]].forEach(function (p) {
+        var list = p[0], x0 = p[1];
+        o.push('<text x="' + x0 + '" y="16" font-size="12" font-weight="600" fill="' + INK + '">' + p[2] + ' · %CUR% thousands</text>');
+        list.forEach(function (it, r) {
+          var yy = T + r * RH, w = Math.max(2, it.v / top * BAR);
+          o.push('<g data-k="' + it.k + '" tabindex="0" style="cursor: pointer"><title>' + esc(it.label + ': ' + full(it.v)) + '</title>' +
+            '<text x="' + (x0 + LBL - 8) + '" y="' + (yy + 15) + '" text-anchor="end" font-size="12" fill="' + MUTED + '">' + esc(it.label) + '</text>' +
+            '<rect x="' + (x0 + LBL) + '" y="' + (yy + 3) + '" width="' + w.toFixed(1) + '" height="18" rx="3" fill="' + (it.k === 'net' ? BLUE : p[3]) + '"></rect>' +
+            '<text x="' + (x0 + LBL + w + 6).toFixed(1) + '" y="' + (yy + 16) + '" font-size="12" font-family="' + MONO + '" fill="' + INK + '">' + thou(it.v) + '</text></g>');
+        });
+        o.push('<text x="' + (x0 + LBL - 8) + '" y="' + (T + rows * RH + 20) + '" text-anchor="end" font-size="12" font-weight="600" fill="' + INK + '">Total</text>' +
+          '<text x="' + (x0 + LBL) + '" y="' + (T + rows * RH + 20) + '" font-size="12" font-weight="600" font-family="' + MONO + '" fill="' + INK + '">' + thou(sum(list)) + '</text>');
+      });
+      o.push('</svg>');
+      return o.join('\n');
+    }
+    function svgFor(view, entity, unit, layout) {
+      if (view === 'pnl') {
+        var st = pnlSteps(entity);
+        return waterfall(st, unit === 'pct' ? st[0].total : 0, (GEN ? pnl.getAttribute('data-title') + ', ' : 'Income statement, FY2026, ') + ENT[entity] + ', ' + (unit === 'pct' ? 'percent of revenue' : '%CUR% thousands'));
+      }
+      return layout === 'su' ? sourcesUses() : waterfall(cfSteps(), 0, (GEN ? cf.getAttribute('data-title') : 'From net income to the change in cash, FY2026, combined') + ', %CUR% thousands');
+    }
+    host.fy26svg = svgFor;  // the build uses this to write the two plain charts into the page
+
+    var BTN = 'min-height: 36px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ';
+    function group(label, key, opts) {
+      return '<div role="group" aria-label="' + label + '" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; color: ' + MUTED + '">' + label + '</span>' +
+        opts.map(function (o) {
+          var on = String(state[key]) === String(o[0]);
+          return '<button type="button" data-set="' + key + '" data-val="' + o[0] + '" aria-pressed="' + on + '" style="' + BTN + 'border: 1px solid ' + (on ? BLUE : '#D0D5DD') +
+            '; background: ' + (on ? BLUE : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : INK) + '">' + o[1] + '</button>';
+        }).join('') + '</div>';
+    }
+    var live = document.createElement('div');
+    live.style.cssText = 'display: flex; flex-direction: column; gap: 10px';
+    host.querySelectorAll('[data-viz-static]').forEach(function (el) { el.style.display = 'none'; });
+    host.appendChild(live);
+    function caption() {
+      if (GEN) {
+        var g = state.view === 'pnl' ? pnlSteps(state.entity) : cfSteps(), a = g[0], z = g[g.length - 1], subs = g.filter(function (x) { return x.sub; });
+        var lc = function (t) { return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };   // keeps EBITDA as written
+        var parts = subs.concat([z]).map(function (x) { return lc(x.label) + ' of ' + full(x.total); });
+        return (state.view === 'pnl' ? ENT[state.entity] + ': ' : '') + a.label + ' of ' + full(a.total) + ' gave ' +
+          (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' : '') + parts[parts.length - 1] +
+          (state.view === 'pnl' && a.total ? ' (' + pctf(z.total / a.total) + ' of ' + lc(a.label) + ').' : '.');
+      }
+      if (state.view === 'pnl') {
+        var e = state.entity, rev = pv('rev', e), ni = pv('ni', e), eb = ni + pv('tax', e) + pv('fin', e);
+        return ENT[e] + ': ' + full(rev) + ' of revenue left ' + full(eb) + ' of EBITDA (' + pctf(rev ? eb / rev : 0) + ') and ' + full(ni) + ' of net income (' + pctf(rev ? ni / rev : 0) + ').';
+      }
+      return 'Net income of ' + full(cv('ni')) + ' became ' + full(cv('cfo')) + ' of cash from operations and ' + full(cv('fcf')) + ' of free cash flow. Cash rose by ' + full(cv('net')) + '.';
+    }
+    function render() {
+      var c = group('Chart', 'view', [['pnl', 'Income statement'], ['cf', 'Cash flow']]);
+      if (state.view === 'pnl') {
+        c += group(GEN ? (pnl.getAttribute('data-cols') || 'Column') : 'Company', 'entity', COLS) + group('Show', 'unit', [['cad', '%CUR% thousands'], ['pct', '% of revenue']]);
+      } else {
+        c += group('Layout', 'layout', [['bridge', 'Bridge'], ['su', 'Sources and uses']]);
+      }
+      live.innerHTML = '<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">' + c + '</div>' +
+        '<div data-chart style="position: relative; background: #F8FAFC; border: 1px solid #E3E6EB; border-radius: 8px; padding: 12px">' +
+        '<div style="overflow-x: auto">' + svgFor(state.view, state.entity, state.unit, state.layout) + '</div>' +
+        '<div data-tip hidden style="position: absolute; pointer-events: none; background: #101828; color: #FFFFFF; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; z-index: 2"></div></div>' +
+        '<p style="margin: 0; font-size: 13px; color: #344054; line-height: 1.5" aria-live="polite">' + esc(caption()) + '</p>' +
+        '<p style="margin: 0; font-size: 12px; color: ' + MUTED + '">Blue bars are totals, green adds, brown takes away. Hover or focus a bar for its figure; click it to jump to its row in the table. Every bar is read from the tables on this page.</p>';
+      live.querySelectorAll('g[data-k]').forEach(function (g) {   // own tooltip in place of the browser's delayed one
+        var t = g.querySelector('title');
+        if (t) { g.setAttribute('data-tip-text', t.textContent); g.setAttribute('aria-label', t.textContent); g.removeChild(t); }
+      });
+    }
+    function tipFor(g, ev) {
+      var box = live.querySelector('[data-chart]'), tip = live.querySelector('[data-tip]');
+      if (!box || !tip) return;
+      if (!g) { tip.hidden = true; return; }
+      tip.textContent = g.getAttribute('data-tip-text') || '';
+      tip.hidden = false;
+      var b = box.getBoundingClientRect(), r = g.getBoundingClientRect();
+      var x = (ev && ev.clientX ? ev.clientX : r.left + r.width / 2) - b.left + 12, yy = (ev && ev.clientY ? ev.clientY : r.top) - b.top - 34;
+      tip.style.left = Math.max(4, Math.min(x, b.width - tip.offsetWidth - 4)) + 'px';
+      tip.style.top = Math.max(4, yy) + 'px';
+    }
+    live.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-set]');
+      if (b) {
+        var k = b.getAttribute('data-set'), v = b.getAttribute('data-val');
+        state[k] = k === 'entity' ? parseInt(v, 10) : v;
+        render();
+        var again = live.querySelector('[data-set="' + k + '"][data-val="' + v + '"]');
+        if (again) again.focus();
+        return;
+      }
+      var g = e.target.closest('g[data-k]');
+      if (!g) return;
+      var tr = (state.view === 'pnl' ? P : C)[g.getAttribute('data-k')];
+      if (!tr) return;
+      tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var old = tr.style.background;
+      tr.style.background = '#FFF4E5';
+      setTimeout(function () { tr.style.background = old; }, 1800);
+    });
+    live.addEventListener('mousemove', function (e) { tipFor(e.target.closest('g[data-k]'), e); });
+    live.addEventListener('mouseleave', function () { tipFor(null); });
+    live.addEventListener('focusin', function (e) { tipFor(e.target.closest('g[data-k]')); });
+    live.addEventListener('focusout', function () { tipFor(null); });
+    live.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-k]')) { e.preventDefault(); e.target.closest('g[data-k]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+    });
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

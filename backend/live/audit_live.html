@@ -1,0 +1,81 @@
+<section id="audit-log" aria-labelledby="audit-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="audit-h" style="margin: 0; font-size: 16px; font-weight: 600">Audit log</h2>
+<span style="font-size: 13px; color: #475467">Who did what, from the locked audit log: sign-ins, views, downloads, exports and AI requests. Never file contents. Only auditors can see it: members of the Auditor group (Google sign-in) or people given the Auditor role by their Microsoft admin; everyone else gets a short message. The last 7 days unless you pick dates.</span>
+</div>
+<form data-audit-form style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">User (email)<input name="user" type="text" autocomplete="off" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px; width: 220px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Action<select name="action" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px; background: #FFFFFF; font-weight: 400">
+<option value="">Any</option>
+<option value="auth.start">auth.start</option>
+<option value="auth.signin">auth.signin</option>
+<option value="auth.denied">auth.denied</option>
+<option value="auth.signout">auth.signout</option>
+<option value="auth.required">auth.required</option>
+<option value="app.session">app.session</option>
+<option value="page.view">page.view</option>
+<option value="drive.list">drive.list</option>
+<option value="drive.view">drive.view</option>
+<option value="drive.download">drive.download</option>
+<option value="drive.upload">drive.upload</option>
+<option value="workbook.open">workbook.open</option>
+<option value="workbook.download">workbook.download</option>
+<option value="export.model">export.model</option>
+<option value="ai.request">ai.request</option>
+<option value="ai.status">ai.status</option>
+<option value="ai.compliance">ai.compliance</option>
+<option value="audit.view">audit.view</option>
+<option value="other">other</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Deal<input name="deal" type="text" autocomplete="off" placeholder="e.g. thermostat" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px; width: 140px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">From<input name="since" type="date" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #344054; font-weight: 600">Before<input name="until" type="date" style="min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 400"></label>
+<button type="submit" style="min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #1D4ED8; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Show</button>
+</form>
+<p data-audit-msg aria-live="polite" style="margin: 0; font-size: 13px; color: #344054">Choose filters and select Show.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #475467; text-align: left"><th scope="col" style="padding: 8px; font-weight: 600">Time (UTC)</th><th scope="col" style="padding: 8px; font-weight: 600">User</th><th scope="col" style="padding: 8px; font-weight: 600">Action</th><th scope="col" style="padding: 8px; font-weight: 600">Result</th><th scope="col" style="padding: 8px; font-weight: 600">Deal</th><th scope="col" style="padding: 8px; font-weight: 600">File</th></tr></thead>
+<tbody data-audit-rows></tbody>
+</table>
+</div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('audit-log');
+  if (!box) return;
+  var form = box.querySelector('[data-audit-form]'), msg = box.querySelector('[data-audit-msg]'), rows = box.querySelector('[data-audit-rows]');
+  function say(text, link, linkText) {  // text only: nothing from the server is ever inserted as HTML
+    msg.textContent = text;
+    if (link) {
+      var a = document.createElement('a');
+      a.href = link; a.textContent = linkText || 'Continue';
+      a.setAttribute('style', 'margin-left: 8px; color: #1D4ED8; font-weight: 600');
+      msg.appendChild(a);
+    }
+  }
+  function cell(tr, text) { var td = document.createElement('td'); td.textContent = text == null ? '' : String(text); td.setAttribute('style', 'padding: 8px; border-top: 1px solid #EAECF0; vertical-align: top'); tr.appendChild(td); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var q = new URLSearchParams();
+    ['user', 'action', 'deal', 'since', 'until'].forEach(function (k) { var v = form.elements[k].value.trim(); if (v) q.set(k, v); });
+    say('Loading…');
+    while (rows.firstChild) rows.removeChild(rows.firstChild);
+    fetch('/api/audit?' + q.toString(), { credentials: 'same-origin' }).then(function (r) {
+      return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+    }).then(function (res) {
+      if (!res.ok) { say(res.body.error || res.body.detail || 'Could not read the audit log.', res.body.allow, res.body.allowText); return; }
+      var ev = res.body.events || [];
+      ev.forEach(function (e) {
+        var tr = document.createElement('tr');
+        cell(tr, (e.time || '').replace('T', ' ').replace('Z', ''));
+        cell(tr, e.user); cell(tr, e.action);
+        cell(tr, (e.result || '') + (e.http_status ? ' (' + e.http_status + ')' : ''));
+        cell(tr, e.deal); cell(tr, e.file_name || e.file_id);
+        rows.appendChild(tr);
+      });
+      say(ev.length ? ev.length + ' events, newest first.' : 'No events match.');
+    }).catch(function (err) { say('Could not read the audit log (' + err.message + ').'); });
+  });
+})();
+</script>

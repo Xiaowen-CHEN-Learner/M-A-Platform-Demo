@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports &amp; IC memo — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Project Thermostat / Reports &amp; IC memo</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Reports &amp; investment committee memo</h1>
+<span style="font-size: 12px; color: #475467; font-family: 'IBM Plex Mono', monospace">Release gated at G4 · for Building Controls Company</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 600; color: #101828">Export workpapers</button><button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #D0D5DD; font: inherit; font-weight: 600; color: #475467">Generate IC memo (after G4)</button></div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>The IC memo cannot be written yet.</b> Valuation has not run, facts are unreviewed and 13 QoE questions are open. Sections fill as gates close.</span>
+</div>
+
+<section aria-labelledby="s1-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s1-h" style="margin: 0; font-size: 16px; font-weight: 600">IC memo readiness</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Section</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Inputs</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Gate</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Executive summary and recommendation</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">All sections below</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G4</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDE7E7; color: #9F1239; white-space: nowrap">Blocked</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Business and market</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Teaser, Building Controls Company profile, comparables v01</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G2</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Fit with Building Controls Company</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Building Controls Company profile; target services; stated rationale: expand into commercial HVAC service and take on the platform DEF / UVW has built (Deal overview)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G2</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Historical financials</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Data pack v01 (512 facts, 40 / 40 checks)</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G2</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Quality of earnings</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">13 open questions; seller answers needed</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G3</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDE7E7; color: #9F1239; white-space: nowrap">Blocked</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Valuation</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Two-entity model not run; no Alberta deal multiples</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G3</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDE7E7; color: #9F1239; white-space: nowrap">Blocked</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Comparables</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">15 peers, 7 transactions; context only</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G2</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Legal and regulatory</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Registry searches need target identity</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G3</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #475467; white-space: nowrap">Not started</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Workforce</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Salary lines only; no headcount</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G2</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Risks and mitigants</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">QoE, debt, owner flows</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">G3</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">Partial</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s2-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s2-h" style="margin: 0; font-size: 16px; font-weight: 600">Workpapers produced</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">File</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Stage</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">MNA_Data_ProjectThermostatFinancials_draft_v01_MK</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Draft</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">MNA_Data_ProjectThermostatComparables_draft_v01_MK</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Draft</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">MNA_Platform_DataResidencySpec_draft_v01_MK</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Draft</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">MNA_Platform_HostingOptions_review_v03_MK</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985; white-space: nowrap">Review</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">MNA_Platform_Phase0Preflight_review_v04_MK</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #E0F2FE; color: #075985; white-space: nowrap">Review</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #DCFCE7; color: #166534; white-space: nowrap">Ready</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Seller question and document list (13 questions)</th><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">Draft</span></td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FFF4E5; color: #9A3412; white-space: nowrap">To raise at the 13 Sep 2026 client meeting</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s3-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="s3-h" style="margin: 0; font-size: 16px; font-weight: 600">Release rules</h2>
+<ul style="margin: 0; padding-left: 18px; line-height: 1.6; color: #344054"><li>Every figure in the memo links to a fact ID and its source page.</li><li>Claims keep their evidence status; company_claim is never shown as fact.</li><li>No private multiple is invented; undisclosed deal terms stay undisclosed.</li><li>Nothing in the memo attempts to identify the target.</li><li>Release needs G1–G3 closed and red-team sign-off (G4).</li></ul>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>

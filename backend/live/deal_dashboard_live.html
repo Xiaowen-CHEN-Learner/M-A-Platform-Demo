@@ -1,0 +1,242 @@
+<section id="live-dash" aria-labelledby="live-dash-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<!-- The adjustable dashboard for any deal with a `dashboard` block in backend/app/deals/<deal>.json. tools/build_static.py
+     puts that block below as JSON (%DEAL_DASHBOARD%) and the deal's currency in %CUR%. The arithmetic is backend/app/deal_engine.py's;
+     the Excel export repeats it as formulas. What the reader types stays in this browser tab (carry_live.html). -->
+<script type="application/json" data-deal-dashboard>%DEAL_DASHBOARD%</script>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<h2 id="live-dash-h" style="margin: 0; font-size: 16px; font-weight: 600">Adjust the assumptions · everything updates as you type</h2>
+<div data-no-source data-out="presets" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 13px; color: #475467">Start from:</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #F6F7F9; border-radius: 8px">
+<span style="font-size: 13px; font-weight: 600">Download to Excel:</span>
+<button type="button" data-export style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #1D4ED8; font: inherit; font-weight: 600; color: #FFFFFF; cursor: pointer">Your case: three statements, DCF and LBO</button>
+<a href="/api/workbook/model" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font-weight: 600; color: #101828; text-decoration: none; display: inline-flex; align-items: center">The price workbook</a>
+<a href="/api/workbook/data-pack" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font-weight: 600; color: #101828; text-decoration: none; display: inline-flex; align-items: center">The seller data pack</a>
+<span data-out="exportmsg" style="font-size: 12px; color: #475467"></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div data-out="pricecard" style="flex: 1 1 220px; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid #101828"><span data-out="pricelabel" style="font-size: 12px; color: #475467">Price · base case</span><span data-out="price" style="font-size: 28px; font-weight: 700; font-family: 'IBM Plex Mono', monospace"></span></div>
+<div style="flex: 1 1 170px; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Enterprise value</span><span data-out="ev" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace"></span></div>
+<div style="flex: 1 1 170px; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Deducted to reach the price</span><span data-out="ded" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace"></span></div>
+<div style="flex: 1 1 170px; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #475467">Against the client's price</span><span data-out="gap" style="font-size: 20px; font-weight: 600; font-family: 'IBM Plex Mono', monospace"></span><span data-out="gapnote" style="font-size: 12px; color: #475467"></span></div>
+</div>
+<p data-out="warn" style="display: none; margin: 0; font-size: 13px; color: #7A2E0E; background: #FFF4E5; border-radius: 8px; padding: 8px 12px"></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div data-out="inputs" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px"></div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">How the price is built · %CUR%</span>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px"><thead><tr style="color: #475467"><th scope="col" style="padding: 6px 8px; text-align: left; font-weight: 600">Step</th><th scope="col" style="padding: 6px 8px; text-align: right; font-weight: 600">Value</th><th scope="col" style="padding: 6px 8px; text-align: right; font-weight: 600">Weight or share</th></tr></thead><tbody data-out="build"></tbody></table>
+<span data-out="dcfhead" style="font-size: 13px; font-weight: 600; margin-top: 6px"></span>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px"><tbody data-out="dcf"></tbody></table>
+<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Forecast for this case · %CUR%</span>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 13px"><thead><tr data-out="fchead" style="color: #475467"></tr></thead><tbody data-out="fc"></tbody></table></div>
+</div>
+</div>
+<p data-out="note" style="margin: 0; font-size: 12px; color: #475467"></p>
+<script>
+(function () {
+  var root = document.getElementById('live-dash');
+  var cfg = JSON.parse(root.querySelector('[data-deal-dashboard]').textContent);
+  var q = function (s) { return root.querySelector(s); };
+  var CUR = cfg.currency || '%CUR%';
+  var grp = function (v) { return Math.round(Math.abs(v)).toLocaleString('en-US'); };
+  var cur = function (v) { return isFinite(v) ? (v < -0.5 ? '−' : '') + CUR + grp(v) : 'n/a'; };
+  var num = function (t) { var x = parseFloat(String(t).replace(/[^0-9.\-]/g, '')); return isFinite(x) ? x : 0; };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var C = window.mnaCarry || { get: function () { return {}; }, set: function () {}, money: function (el, on) {
+    el.addEventListener('input', function () { if (on) on(num(el.value)); });
+    return { set: function (v) { el.value = grp(v); }, get: function () { return num(el.value); } }; } };
+  var out = function (k, t) { q('[data-out="' + k + '"]').textContent = t; };
+  var SKIN = { base: ['#FFFFFF', '#101828'], bull: ['#ECFDF3', '#067647'], bear: ['#FEF3F2', '#B42318'], mine: ['#E0F2FE', '#075985'] };
+  var CASES = Object.keys(cfg.cases), ORDER = ['base', 'bull', 'bear'].filter(function (c) { return CASES.indexOf(c) >= 0; });
+
+  /* engine: the same steps as backend/app/deal_engine.py */
+  function defaults() {
+    var a = { case: 'base', client: cfg.client, adj: cfg.years.map(function () { return 0; }) };
+    cfg.methods.forEach(function (m) {
+      a['w_' + m.key] = m.weight;
+      ['rate', 'growth', 'exit', 'multiple', 'units', 'per'].forEach(function (f) { if (f in m) a[m.key + '_' + f] = m[f]; });
+      if (m.terminal) a[m.key + '_terminal'] = m.terminal;
+    });
+    cfg.deductions.forEach(function (d) { a['d_' + d.key] = d.share; });
+    return a;
+  }
+  function price(a) {
+    var L = {}, t = (cfg.tax || 0) / 100;
+    Object.keys(cfg.cases[a.case].lines).forEach(function (k) { L[k] = cfg.cases[a.case].lines[k].slice(); });
+    a.adj.forEach(function (p, i) {
+      if (!p || !L['Adjusted EBITDA']) return;
+      var d = L['Adjusted EBITDA'][i] * p / 100;
+      L['Adjusted EBITDA'][i] += d;
+      if (L['Unlevered free cash flow']) L['Unlevered free cash flow'][i] += d * (1 - t);
+    });
+    var ms = [], wsum = 0, ev = 0;
+    cfg.methods.forEach(function (m) {
+      var k = m.key, v, det = {};
+      if (m.kind === 'dcf') {
+        var r = a[k + '_rate'] / 100, g = a[k + '_growth'] / 100, fcf = L[m.fcf].slice(m.first, m.last + 1);
+        var pv = fcf.map(function (x, i) { return x / Math.pow(1 + r, i + 1); });
+        var tv = a[k + '_terminal'] === 'exit' ? L[m.ebitda][m.last] * a[k + '_exit'] : (r > g ? fcf[fcf.length - 1] * (1 + g) / (r - g) : NaN);
+        var pvtv = tv / Math.pow(1 + r, fcf.length);
+        v = pv.reduce(function (s, x) { return s + x; }, 0) + pvtv;
+        det = { fcf: fcf, pv: pv, tv: tv, pv_tv: pvtv };
+      } else if (m.kind === 'multiple') v = L[m.line][m.year] * a[k + '_multiple'];
+      else v = a[k + '_units'] * a[k + '_per'];
+      var w = a['w_' + k];
+      ms.push({ m: m, ev: v, w: w, det: det }); wsum += w; ev += w * v;
+    });
+    ev = wsum ? ev / wsum : NaN;
+    var ds = cfg.deductions.map(function (d) { return { d: d, share: a['d_' + d.key], value: d.amount * a['d_' + d.key] / 100 }; });
+    var ded = ds.reduce(function (s, x) { return s + x.value; }, 0);
+    return { L: L, ms: ms, wsum: wsum, ev: ev, ds: ds, ded: ded, eq: ev - ded };
+  }
+
+  /* inputs, drawn from the settings */
+  var lab = 'display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: #344054';
+  var box = 'font: inherit; font-size: 14px; min-height: 40px; padding: 0 10px; border: 1px solid #D0D5DD; border-radius: 8px';
+  var grid = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">';
+  var field = function (k, label, v, step) { return '<label style="' + lab + '; font-weight: 600">' + esc(label) + '<input data-in="' + k + '" type="number" step="' + step + '" value="' + v + '" style="' + box + '"></label>'; };
+  var h = [];
+  h.push('<span style="font-size: 13px; font-weight: 600">Adjusted EBITDA by year · % above or below the case</span>' + grid +
+    cfg.years.map(function (y, i) { return field('adj' + i, y + ' (%)', 0, 1); }).join('') + '</div>' +
+    '<span style="font-size: 12px; color: #475467">Free cash flow moves by the change after tax at ' + cfg.tax + '%, the workpaper\'s rate.</span>');
+  cfg.methods.forEach(function (m) {
+    var k = m.key, f = [];
+    if (m.kind === 'dcf') {
+      f.push('<label style="' + lab + '; font-weight: 600">Terminal value by<select data-in="' + k + '_terminal" style="' + box + '"><option value="growth">Growth in perpetuity</option><option value="exit">Exit multiple of EBITDA</option></select></label>');
+      f.push(field(k + '_rate', 'Discount rate (%)', m.rate, 0.5), field(k + '_growth', 'Long-run growth (%)', m.growth, 0.25), field(k + '_exit', 'Exit multiple on ' + cfg.years[m.last] + ' EBITDA (x)', m.exit, 0.5));
+    } else if (m.kind === 'multiple') f.push(field(k + '_multiple', m.label + ' (x)', m.multiple, 0.1));
+    else f.push(field(k + '_units', 'Number of ' + m.unit_name, m.units, 1), field(k + '_per', 'Value per ' + m.unit_name.replace(/s$/, '') + ' (' + CUR + ')', m.per, 10000));
+    f.push(field('w_' + k, 'Weight (%)', Math.round(m.weight * 10) / 10, 1));
+    h.push('<span style="font-size: 13px; font-weight: 600; margin-top: 6px">' + esc(m.label) + '</span>' + grid + f.join('') + '</div>');
+  });
+  h.push('<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Deducted from enterprise value · share of each (%)</span>' + grid +
+    cfg.deductions.map(function (d) { return field('d_' + d.key, d.label + ' · ' + cur(d.amount), d.share, 5); }).join('') + '</div>');
+  h.push('<span style="font-size: 13px; font-weight: 600; margin-top: 6px">Client</span>' + grid +
+    '<label style="' + lab + '; font-weight: 600">Client\'s indicative price (' + CUR + ')<input data-in="client" type="text" inputmode="numeric" autocomplete="off" style="' + box + '"></label></div>');
+  q('[data-out="inputs"]').innerHTML = h.join('\n');
+  var bstyle = 'min-height: 40px; padding: 0 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer';
+  q('[data-out="presets"]').insertAdjacentHTML('beforeend', ORDER.map(function (c) {
+    return '<button type="button" data-preset="' + c + '" aria-pressed="false" style="' + bstyle + '">' + esc(cfg.cases[c].name) + '</button>';
+  }).join('') + '<span data-out="casechip" style="display: none; padding: 6px 12px; border-radius: 8px; background: #E0F2FE; border: 1px solid #BAE0F7; color: #075985; font-size: 13px; font-weight: 600">Your case</span>');
+
+  var state = defaults();
+  var client = C.money(q('[data-in="client"]'), function (v) { C.set({ client: (v > 0 && Math.abs(v - cfg.client) > 0.5) ? v : null }); });
+  function show(a) {
+    root.querySelectorAll('[data-in]').forEach(function (el) {
+      var k = el.getAttribute('data-in');
+      if (k === 'client') return;
+      if (/^adj\d+$/.test(k)) el.value = a.adj[+k.slice(3)];
+      else if (k in a) el.value = typeof a[k] === 'number' ? Math.round(a[k] * 100) / 100 : a[k];
+    });
+  }
+  function read() {
+    var a = { case: state.case, adj: [] };
+    root.querySelectorAll('[data-in]').forEach(function (el) {
+      var k = el.getAttribute('data-in');
+      if (k === 'client') return;
+      if (/^adj\d+$/.test(k)) a.adj[+k.slice(3)] = num(el.value);
+      else if (el.tagName === 'SELECT') a[k] = el.value;
+      else a[k] = (Math.abs(num(el.value) - Math.round(state[k] * 100) / 100) < 1e-9) ? state[k] : num(el.value);  // keep 33.333...
+    });
+    a.client = client.get() || cfg.client;
+    return a;
+  }
+  function isPreset(a) {
+    var d = defaults();
+    return Object.keys(d).every(function (k) { return k === 'case' || k === 'client' || (k === 'adj' ? a.adj.every(function (x) { return !x; }) : a[k] === d[k]); });
+  }
+
+  function render() {
+    var a = read(), p = price(a), std = isPreset(a), sk = SKIN[std ? a.case : 'mine'];
+    var card = q('[data-out="pricecard"]'); card.style.background = sk[0]; card.style.borderColor = sk[1];
+    out('pricelabel', 'Price · ' + (std ? cfg.cases[a.case].name.toLowerCase() + ' case' : 'your case, from the ' + cfg.cases[a.case].name.toLowerCase() + ' case'));
+    out('price', cur(p.eq)); out('ev', cur(p.ev)); out('ded', cur(p.ded));
+    var gap = p.eq - a.client, known = isFinite(gap);
+    out('gap', known ? cur(Math.abs(gap)) + (gap >= 0 ? ' above' : ' below') : 'n/a');
+    out('gapnote', 'The client\'s price is ' + cur(a.client) + (known ? ' (' + (gap >= 0 ? '+' : '−') + (Math.abs(gap) / a.client * 100).toFixed(1) + '%).' : '.'));
+    root.querySelectorAll('[data-preset]').forEach(function (b) {
+      var on = std && b.getAttribute('data-preset') === a.case, s = SKIN[b.getAttribute('data-preset')];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = on ? s[1] : s[0]; b.style.color = on ? '#FFFFFF' : s[1]; b.style.border = '1px solid ' + s[1];
+    });
+    q('[data-out="casechip"]').style.display = std ? 'none' : 'inline-block';
+    var warn = [];
+    if (Math.abs(p.wsum - 100) > 0.05) warn.push('The weights add up to ' + p.wsum.toFixed(1) + '%; the price divides by that total.');
+    p.ms.forEach(function (x) { if (!isFinite(x.ev)) warn.push(x.m.label + ': the discount rate must be above long-run growth.'); });
+    if (a.adj.some(function (x) { return x < -100 || x > 1000; })) warn.push('A change to adjusted EBITDA must be between −100% and 1,000% for the Excel download.');
+    var w = q('[data-out="warn"]'); w.style.display = warn.length ? 'block' : 'none'; w.textContent = warn.join(' ');
+
+    var td = 'padding: 6px 8px; text-align: right; font-family: \'IBM Plex Mono\', monospace', th = 'padding: 6px 8px; text-align: left; font-weight: 600';
+    var row = function (l, v, s, b) { return '<tr style="border-top: 1px solid #EEF0F3' + (b ? '; font-weight: 600' : '') + '"><th scope="row" style="' + th + '; font-weight: 600">' + esc(l) + '</th><td style="' + td + '">' + v + '</td><td style="' + td + '">' + s + '</td></tr>'; };
+    q('[data-out="build"]').innerHTML = p.ms.map(function (x) { return row(x.m.label, cur(x.ev), x.w.toFixed(1) + '%'); }).join('') +
+      row('Enterprise value, weighted', cur(p.ev), '', true) +
+      p.ds.map(function (x) { return row('Less ' + x.d.label.charAt(0).toLowerCase() + x.d.label.slice(1), cur(-x.value), x.share + '% of ' + cur(x.d.amount)); }).join('') +
+      row('Price (equity value)', cur(p.eq), '', true);
+    var d = p.ms.filter(function (x) { return x.m.kind === 'dcf'; })[0];
+    if (d) {
+      out('dcfhead', d.m.label + ' · ' + (a[d.m.key + '_terminal'] === 'exit' ? a[d.m.key + '_exit'] + 'x exit multiple' : a[d.m.key + '_growth'] + '% growth for ever') + ', ' + a[d.m.key + '_rate'] + '% discount rate');
+      q('[data-out="dcf"]').innerHTML = d.det.fcf.map(function (f, i) { return row(cfg.years[d.m.first + i] + ' free cash flow ' + cur(f) + ', discounted', cur(d.det.pv[i]), ''); }).join('') +
+        row('Terminal value ' + cur(d.det.tv) + ', discounted', cur(d.det.pv_tv), isFinite(d.ev) && d.ev ? (d.det.pv_tv / d.ev * 100).toFixed(0) + '% of the total' : '') +
+        row('Enterprise value', cur(d.ev), '', true);
+    }
+    q('[data-out="fchead"]').innerHTML = '<th scope="col" style="' + th + '; font-weight: 600">Line</th>' + cfg.years.map(function (y) { return '<th scope="col" style="padding: 6px 8px; text-align: right; font-weight: 600">' + y + '</th>'; }).join('');
+    q('[data-out="fc"]').innerHTML = Object.keys(p.L).map(function (k) {
+      return '<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="' + th + '; font-weight: 600">' + esc(k) + '</th>' + p.L[k].map(function (v) { return '<td style="' + td + '">' + cur(v) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    out('note', 'Defaults are those of ' + cfg.workbook + '; with them each case gives the workpaper\'s price to within a few dollars (the workpaper prints rounded figures). What you type stays in this browser tab only.');
+
+    /* what the deal overview shows as "Your case" */
+    var dash = { case: a.case, a: a }, mine = std ? null : {
+      price: p.eq, ev: p.ev, evx: 0, generic: true,
+      evtext: 'Enterprise value ' + cur(p.ev) + ' · deductions ' + cur(p.ded),
+      items: p.ms.map(function (x) { return [x.m.label, cur(x.ev) + ', weight ' + x.w.toFixed(1) + '%']; })
+        .concat(a.adj.some(function (x) { return x; }) ? [['EBITDA moved', cfg.years.map(function (y, i) { return y + ' ' + (a.adj[i] > 0 ? '+' : '') + a.adj[i] + '%'; }).join(', ')]] : [])
+        .concat([['Deductions', p.ds.map(function (x) { return x.share + '% of ' + x.d.label.charAt(0).toLowerCase() + x.d.label.slice(1); }).join(', ')]])
+    };
+    C.set({ dash: dash, mine: mine });
+  }
+
+  root.addEventListener('input', function (e) { if (e.target.closest('[data-in]') && e.target.getAttribute('data-in') !== 'client') render(); });
+  root.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') render(); });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-preset]'); if (!b) return;
+    state = defaults(); state.case = b.getAttribute('data-preset'); show(state); render();
+  });
+  document.addEventListener('mna:carry', function (e) {
+    var c = (e.detail && typeof e.detail.client === 'number' && e.detail.client > 0) ? e.detail.client : cfg.client;
+    if (Math.abs(client.get() - c) > 0.5 && document.activeElement !== q('[data-in="client"]')) { client.set(c); render(); }
+  });
+  q('[data-in="client"]').addEventListener('input', render);
+  q('[data-export]').addEventListener('click', function () {
+    var a = read(), project = document.body.getAttribute('data-project') || '';
+    out('exportmsg', 'Preparing the workbook…');
+    fetch('/api/export/model?project=' + encodeURIComponent(project), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) })
+      .then(function (r) {
+        if (r.status === 401) { location.href = '/auth/login?next=' + encodeURIComponent(location.pathname); throw new Error('sign in'); }
+        if (r.status === 400) throw new Error('an input is out of range');
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.href = url; link.download = 'Project_' + project + '_your_case_model_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        out('exportmsg', 'Downloaded.');
+      })
+      .catch(function (e) { out('exportmsg', 'Could not build the workbook (' + e.message + ').'); });
+  });
+
+  /* start: the base case, then whatever this browser tab last held */
+  var st = C.get();
+  if (st.dash && st.dash.a && cfg.cases[st.dash.a.case]) { var d0 = defaults(); for (var k in d0) if (k in st.dash.a) d0[k] = st.dash.a[k]; state = d0; }
+  show(state);
+  client.set(typeof st.client === 'number' && st.client > 0 ? st.client : cfg.client);
+  render();
+})();
+</script>
+</section>

@@ -1,0 +1,33 @@
+{
+ "_about": "What each deal declares for AI compliance (backend/app/compliance.py explains the rule). Set on Settings > Project settings: pick the project, change the dropdowns, and Propose this change opens a pull request that replaces this file; git history shows who changed what and when. Leave a setting out until someone can state it (users: MK presumed the current buyers sign in from Quebec, 8 Dec 2026); an undeclared setting counts against the deal. Country codes are the keys of COUNTRIES in compliance.py (CA-QC Canada: Quebec, CA-OTHER Canada: outside Quebec, US United States, and others the rule does not cover yet). storage.service: google-workspace or microsoft-365. users.countries: every country the buyer's people sign in from. no_personal_information and pia take {\"attested_by\": name, \"on\": \"YYYY-MM-DD\"} and {\"acknowledged_by\": name, \"on\": \"YYYY-MM-DD\"}; the app keeps the acknowledgement, not the assessment. data_tier: {\"tier\": T1, T2 or T3, \"note\": ..}.",
+ "deals": {
+  "thermostat": {
+   "storage": {
+    "service": "google-workspace"
+   },
+   "users": {
+    "countries": [
+     "CA-OTHER"
+    ]
+   },
+   "data_tier": {
+    "tier": "T2",
+    "note": "Redacted, no identifiable individuals"
+   }
+  },
+  "intermission": {
+   "storage": {
+    "service": "google-workspace"
+   },
+   "users": {
+    "countries": [
+     "CA-OTHER"
+    ]
+   },
+   "no_personal_information": {
+    "attested_by": "the deal lead",
+    "on": "2026-10-08"
+   }
+  }
+ }
+}

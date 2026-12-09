@@ -1,0 +1,35 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rule checks
+        run: python tools/check.py
+      - name: Backend tests (no network; Drive, sign-in and models are stand-ins)
+        run: |
+          python -m pip install --quiet -r backend/requirements.txt pytest
+          python -m pytest -q backend/tests
+      - name: Build click-through preview
+        run: python tools/build_static.py
+      - name: Build the Project Intermission preview
+        run: python tools/build_static.py --project intermission
+      - name: Upload preview (download from the run's Artifacts section)
+        uses: actions/upload-artifact@v4
+        with:
+          name: prototype-preview
+          path: site/
+          retention-days: 14
+      - name: Upload Project Intermission preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: intermission-preview
+          path: site-intermission/
+          retention-days: 14

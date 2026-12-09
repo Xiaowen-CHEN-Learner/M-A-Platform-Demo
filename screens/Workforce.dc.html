@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workforce — Project Thermostat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Modules" style="flex: 1 1 232px; max-width: 100%; background: #101828; color: #E4E7EC; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93B4FF" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"></path></svg>
+<span style="font-weight: 700; font-size: 15px; color: #FFFFFF">Diligence Workspace</span>
+</div>
+<div style="border: 1px solid #344054; border-radius: 8px; background: #1D2939"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #98A2B3; text-transform: uppercase; letter-spacing: 0.06em">Project</span><span style="font-weight: 600; color: #FFFFFF">Project Thermostat</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; padding: 4px; border-top: 1px solid #344054"><a href="Main.dc.html" onClick="{{closeMenu}}" aria-current="true" style="display: flex; flex-direction: column; padding: 8px; border-radius: 6px; background: #101828; color: #FFFFFF; text-decoration: none"><span style="font-weight: 600">Project Thermostat</span><span style="font-size: 12px; color: #98A2B3">Building Controls Company · demo deal</span></a><a href="Projects.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">All projects</a><a href="Repository.dc.html" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-radius: 6px; color: #93B4FF; text-decoration: none; font-weight: 500">Deal repository</a></div></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="HowItWorks.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">00</span>How it works</a>
+<a href="Main.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">01</span>Deal overview</a>
+<a href="Evidence.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">02</span>Research &amp; evidence</a>
+<a href="Documents.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">03</span>Documents</a>
+<a href="Financials.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">04</span>Financials / QoE</a>
+<a href="Scenarios.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">05</span>Three scenarios</a>
+<a href="Dashboard.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">06</span>Adjustable dashboard</a>
+<a href="Leadership.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">07</span>Leadership &amp; key people</a>
+<a href="Model.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">08</span>Valuation &amp; model</a>
+<a href="Legal.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">09</span>Legal &amp; regulatory</a>
+<a href="Geography.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">10</span>Reputation &amp; geography</a>
+<a href="Workforce.dc.html" aria-current="page" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; background: #1D2939; color: #FFFFFF; text-decoration: none; font-weight: 600"><span style="font-family: 'IBM Plex Mono', monospace; color: #93B4FF">11</span>Workforce</a>
+<a href="Approvals.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">12</span>Gates &amp; approvals</a>
+<a href="Reports.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">13</span>Reports &amp; IC memo</a>
+<span style="padding: 12px 8px 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #98A2B3">Appendix</span>
+<a href="Comparables.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A1</span>Comparables</a>
+<a href="Questions.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A2</span>Questions to ask</a>
+<a href="Requests.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A3</span>Request tracker</a>
+<a href="Ask.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; color: #98A2B3">A4</span>Ask the evidence</a>
+<a href="Settings.dc.html" style="display: flex; gap: 10px; padding: 10px 8px; border-radius: 6px; color: #E4E7EC; text-decoration: none; margin-top: 8px; border-top: 1px solid #344054">Settings &amp; access</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="font-size: 12.5px; color: #9A3412; background: #FFF4E5; border: 1px solid #F7C98B; border-radius: 8px; padding: 6px 12px">Demo data. Building Controls Company, DEF Holdings / UVW, the peers and every figure on this deal are invented to show how the platform works. Any resemblance to a real company is coincidental.</div>
+
+<header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #475467">Project Thermostat / Workforce</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Workforce · DEF + UVW</h1>
+<span style="font-size: 12px; color: #475467; font-family: 'IBM Plex Mono', monospace">Source: data pack v01 (salary lines) · headcount not disclosed</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #217346; background: #217346; font: inherit; font-weight: 600; color: #FFFFFF">Export Data Pack</button><button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #D0D5DD; font: inherit; font-weight: 600; color: #475467">Request staff list</button></div>
+</header>
+
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F7C98B; color: #7A2E0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="line-height: 1.5"><b>No headcount yet.</b> The statements give salary cost only. Headcount, roles, licences and owner pay are not disclosed, so no per-employee figures are shown.</span>
+</div>
+
+<section aria-label="Key figures" style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">DEF salaries and benefits FY2025</span><span style="font-size: 24px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">C$3.69m</span><span style="font-size: 12px; color: #475467">46.4% of DEF revenue</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">In direct costs (field staff)</span><span style="font-size: 24px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #101828">C$2.76m</span><span style="font-size: 12px; color: #475467">34.8% of DEF revenue</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">DEF subcontractors FY2025</span><span style="font-size: 24px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">C$498k</span><span style="font-size: 12px; color: #475467">Up from C$268k in FY2022</span></div>
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #475467; font-weight: 600">UVW salaries</span><span style="font-size: 24px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #9A3412">None reported</span><span style="font-size: 12px; color: #475467">Maintenance costs are subcontracting and materials</span></div>
+</section>
+
+<section aria-labelledby="s1-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s1-h" style="margin: 0; font-size: 16px; font-weight: 600">DEF salary cost · C$</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Line</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2022</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2023</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2024</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right">FY2025</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Salaries and benefits in direct costs</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">2,318,460</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">2,876,915</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">3,041,280</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">2,764,530</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Salaries and benefits in operating expenses</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">742,815</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">851,360</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">893,475</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">921,640</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 700; vertical-align: top">Total salaries and benefits</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 700; white-space: nowrap">3,061,275</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 700; white-space: nowrap">3,728,275</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 700; white-space: nowrap">3,934,755</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 700; white-space: nowrap">3,686,170</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Wage subsidy (CEWS)</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">(31,480)</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">—</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">—</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">—</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Total as % of DEF revenue</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">49.3%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">46.9%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">45.4%</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">46.4%</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Subcontractors (direct costs)</th><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">268,415</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">341,870</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">452,960</td><td style="padding: 10px 8px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 400; white-space: nowrap">498,325</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s2-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s2-h" style="margin: 0; font-size: 16px; font-weight: 600">Benchmarks</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Item</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Value</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Source</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Evidence status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Refrigeration mechanic pay, Calgary</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">C$81,400 to C$104,650 per year</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Peer 8 job posting (comparables AB-08)</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #EEF0F3; color: #344054; white-space: nowrap">company_claim</span></td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top">Owner compensation</th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Not disclosed</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Q-10</td><td style="padding: 10px 8px; vertical-align: top"><span style="padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; background: #FDE7E7; color: #9F1239; white-space: nowrap">Not disclosed</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s3-h" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="s3-h" style="margin: 0; font-size: 16px; font-weight: 600">Questions for the seller</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+<thead><tr style="color: #475467"><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">ID</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Question</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Why it matters</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: left">Issue</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace">W-01</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45; font-weight: 500">Headcount by role and entity, with tenure</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Capacity and key-person risk</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">new</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace">W-02</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45; font-weight: 500">Who performs UVW maintenance visits, given no UVW payroll?</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Maintenance margin may rely on DEF staff or subcontractors</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Q-13</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace">W-03</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45; font-weight: 500">Technician licences and certifications</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Needed to keep the trade certifications and run maintenance contracts</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">new</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace">W-04</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45; font-weight: 500">Owner and family salaries and benefits</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Normalized EBITDA</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Q-10</td></tr>
+<tr style="border-top: 1px solid #EEF0F3"><th scope="row" style="padding: 10px 8px; text-align: left; font-weight: 600; vertical-align: top; white-space: nowrap"><span style="font-family: 'IBM Plex Mono', monospace">W-05</span></th><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45; font-weight: 500">Why subcontractors rose 1.9x since FY2022</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">Labour shortage or capacity limit</td><td style="padding: 10px 8px; vertical-align: top; line-height: 1.45">new</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false }; }
+renderVals() {
+const open = this.state.open;
+return { menuOpen: open, menuExpanded: open ? 'true' : 'false', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }) };
+}
+}
+</script>
+</body>
+</html>
