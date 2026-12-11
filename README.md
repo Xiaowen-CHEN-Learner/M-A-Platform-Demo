@@ -1,5 +1,7 @@
 # M&A Platform Demo
 
+**[Open the live demo site →](https://xiaowen-chen-learner.github.io/M-A-Platform-Demo/)** Click through every screen in your browser; nothing to install.
+
 A demonstration copy of **Diligence Workspace**, an AI-led M&A due-diligence and valuation platform: one place to take a
 deal from the seller's first documents to an investment committee memo, with every figure traced to its source and
 every claim carrying an evidence label.
